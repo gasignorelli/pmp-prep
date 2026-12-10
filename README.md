@@ -5,7 +5,7 @@ Gamified PMP exam study app (2026 ECO). Version 2 lives in its own repository; P
 ## What's new in v2
 - **Phase track:** Kickoff (3 circles), Planning (4), Executing (4), Monitoring & Controlling (5), Exam rehearsal (7) → **Maturity achieved**. The path shows one button per circle (1.1, 1.2, 1.3…). Each circle = 5 mixed lessons of 5 questions (People 8 · Process 10 · Business 7). 23 circles = 575 questions: one circle a day finishes the path in about 23 days. Kickoff has no cutoff; the other phases use hidden cutoffs (70 / 75 / 85 / 90% on first attempts), editable in `app.js` (`PHASES`). Lessons always show the answer and explanation.
 - **One track:** all five phases on a single path, from Kickoff to Maturity achieved, with a checkpoint after every circle.
-- **Agile inside the domains:** the 195 agile questions are mapped to ECO tasks. Scenario ones (65) join the path and the mock; concept ones (130) appear in lessons only. 12 new scenario questions keep the pool at 33/41/26. The Agile tab still offers agile-only practice by topic.
+- **Agile inside the domains:** 200 original agile questions (100 scenarios in the path and mock, 100 concept checks in lessons only), mapped to ECO tasks. Exam pool: 746 questions, 33.0 / 41.0 / 26.0%.
 - **Reviewing:** every question you got wrong, with the right answer and a button to practice them.
 - **Progress:** a ▶ button on every ECO task and agile topic starts a 5-question lesson.
 - **Full mock exam only:** 180 questions, 240 minutes, three sections of 60 with two optional 10-minute breaks (clock paused), flags, section review grid, resume after closing the browser.

@@ -1,3643 +1,3703 @@
-/* Agile questions by the study group, mapped to ECO tasks. learn=true: concept check (lessons only, not in mock). */
+/* 200 original agile questions written for PMP Quest, mapped to ECO tasks. learn=true: concept check (lessons only, not in the mock exam). */
 window.PMP_AGILE=[
 {
-"id": "AG001",
-"t": "1.4",
-"k": "st",
-"q": "You are working as an agile project manager and the executive manager who will own the product would like to focus primarily on only set processes and tools to manage the project. What would you recommend?",
-"o": [
-"Focus on the definition of success as defined by the project manager",
-"Focus primarily on the individuals and interactions involved",
-"Focus primarily on the scope of the project",
-"Focus primarily on the schedule of the project"
-],
-"a": [
-1
-],
-"e": "Agile values individuals and interactions over processes and tools; interactions make or break a project.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1
-},
-{
-"id": "AG002",
-"t": "1.3",
-"k": "tm",
-"q": "Executive management dictated agile use, but there is confusion about product scope and what \"done\" looks like. What do you recommend?",
-"o": [
-"Select a person from each part of the organization to ensure diversity",
-"Have the functional manager select their friends or favorite team members",
-"Encourage a self-organizing team to form including the people who asked for the requirements and the outcomes",
-"Hire external consultants to run the project and create the product"
-],
-"a": [
-2
-],
-"e": "Self-organizing teams built from the people who created the requirements gain ownership and product expertise you can't buy.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG003",
-"t": "2.2",
-"k": "pl",
-"q": "You're running an agile project and meet with the team for the next sprint planning meeting. What will you do next?",
-"o": [
-"Negotiate the scope and costs of the project with the project sponsor",
-"Walk through the three questions with the team: what did I do yesterday, what will I do today, is anything blocking me",
-"The development team demonstrates the working feature to the product owner who marks it as complete",
-"The product owner shares the updated backlog and the team discusses it to ensure a shared understanding"
-],
-"a": [
-3
-],
-"e": "The product owner brings prioritized backlog items and the team discusses them for shared understanding before the sprint.",
-"r": "PMBOK 8 · Schedule",
-"ag": 1
-},
-{
-"id": "AG004",
-"t": "2.3",
-"k": "tm",
-"q": "You want the team to maximize the value they bring to the customer. What can you eliminate?",
-"o": [
-"Daily stand-ups",
-"Unnecessary features",
-"Sprint reviews",
-"Testing"
-],
-"a": [
-1
-],
-"e": "Eliminate unnecessary features; also partially done work, delays, task switching, waiting, defects, handoffs.",
-"r": "PMBOK 8 · Principle Focus on Value",
-"ag": 1
-},
-{
-"id": "AG005",
-"t": "3.6",
-"k": "tm",
-"q": "A team member is confused about what typically happens after the sprint review. What will you tell them?",
-"o": [
-"Hold a sprint retrospective with the team",
-"Perform a backlog refinement with the product owner",
-"Perform a story card elaboration with the three amigos",
-"Hold a daily scrum"
-],
-"a": [
-0
-],
-"e": "Retrospective follows the sprint review and precedes the next sprint planning.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG006",
-"t": "1.3",
-"k": "tm",
-"q": "The team charter answers four questions — why, who benefits, and what are the next two?",
-"o": [
-"When will the project end and what do we do with the product",
-"What does \"done\" mean for the project and how are we going to work together",
-"How much risk is on the project and what's the project scope",
-"How many defects are allowed in the product and how many testers are there"
-],
-"a": [
-1
-],
-"e": "The team charter covers why, who benefits, definition of done, and how the team will work together.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG007",
-"t": "2.3",
-"k": "mt",
-"q": "Which is an example of value-based measurement?",
-"o": [
-"Earned value management",
-"Schedule performance index",
-"Feature burn down chart, features delivered and customer satisfaction",
-"Variance at completion and cost performance index"
-],
-"a": [
-2
-],
-"e": "Agile measures value delivered; the others are predictive/waterfall metrics.",
-"r": "PMBOK 8 · Figure Burnup Chart",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG008",
-"t": "2.1",
-"k": "fw",
-"q": "What is NOT one of the seven key disciplines within an agile unified process release?",
-"o": [
-"Discipline of the high-level model",
-"Discipline in managing stakeholders' expectations",
-"Discipline in testing",
-"Discipline in configuration management"
-],
-"a": [
-1
-],
-"e": "Agile focuses on transparency to meet customer needs rather than \"managing expectations.\"",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG009",
-"t": "2.1",
-"k": "fw",
-"q": "What frameworks will you share as additional agile and lean frameworks?",
-"o": [
-"Project management plan and project charter",
-"Scaled agile framework, large scale scrum",
-"Working group meetings, post-mortem, project meetings",
-"Flow charting and affinity diagrams"
-],
-"a": [
-1
-],
-"e": "SAFe, LeSS, SoS, DSDM, Kanban, XP and Scrum are agile/lean frameworks.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG010",
-"t": "2.1",
-"k": "fw",
-"q": "Which is NOT one of the core beliefs of Crystal?",
-"o": [
-"Technologies change techniques",
-"People change functions",
-"Cultures change norms",
-"Distances change communication"
-],
-"a": [
-1
-],
-"e": "The three beliefs are technologies change techniques, cultures change norms, distances change communication.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG011",
-"t": "2.2",
-"k": "pl",
-"q": "What should the team do in the backlog refinement meeting?",
-"o": [
-"Estimate and refine the work items",
-"Prioritize the work items",
-"Add features to the product backlog",
-"Identify fixes"
-],
-"a": [
-0
-],
-"e": "The product owner prioritizes beforehand; the team estimates and refines the items.",
-"r": "PMBOK 8 · Estimating",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG012",
-"t": "2.1",
-"k": "fw",
-"q": "What is the difference between kanban and scrum?",
-"o": [
-"Kanban teams plan their work in sprints or iterations",
-"There are no work in progress limits in kanban",
-"Kanban teams work on a project as a whole",
-"Kanban teams employ a pull system"
-],
-"a": [
-3
-],
-"e": "Kanban uses a pull system with WIP limits; work is pulled only when the team is ready.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG013",
-"t": "1.3",
-"k": "tm",
-"q": "The team is choosing a scrum master. Jeremy engages the team in decisions, starting with the team charter, and focuses on serving the team. What makes Jeremy a good choice for the role?",
-"o": [
-"He likes to work within set processes",
-"He has been with the company more than five years",
-"He shows servant leadership and engages the team in team decisions",
-"He sticks to the plan and does not change"
-],
-"a": [
-2
-],
-"e": "Servant leadership and engaging the team (starting with the team charter) fits the scrum master role.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG014",
-"t": "1.8",
-"k": "mt",
-"q": "A business representative asks how many defects were found in the latest testing. What should you do?",
-"o": [
-"Guess the number and change the subject",
-"Tell them you will send an email with the information",
-"Take them to the team area where the information radiator is displayed",
-"Ask them to call the scrum master for the answer"
-],
-"a": [
-2
-],
-"e": "Visual management and transparency via the information radiator.",
-"r": "PMBOK 8 · Principle Embed Quality",
-"ag": 1
-},
-{
-"id": "AG015",
-"t": "2.3",
-"k": "pl",
-"q": "Why is agile better prepared to respond to change and meet customer needs?",
-"o": [
-"The agile team works directly with a business owner or representative to constantly prioritize delivered value",
-"The agile team delivers the product all in one go",
-"The agile team is for developers only",
-"The business partners review statuses and ask for recommendations"
-],
-"a": [
-0
-],
-"e": "Working directly with the business almost daily is a key part of agile.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG016",
-"t": "2.8",
-"k": "pl",
-"q": "What is the incorrect description regarding iteration planning and backlog preparation?",
-"o": [
-"The backlog is the ordered list of all the work presented in story form for a team",
-"The coach encourages the team to work alone so no one bothers them",
-"The facilitator encourages the team to work in the triads of developer, tester and product owner or business analyst",
-"The triad discusses, writes and then places enough stories into an iteration and enough features for a first release"
-],
-"a": [
-1
-],
-"e": "Working alone goes against agile; the team collaborates continuously.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG017",
-"t": "2.2",
-"k": "pl",
-"q": "What is the correct description regarding behavior-driven development acceptance criteria?",
-"o": [
-"Make, buy and do",
-"Tell, show and repeat",
-"Find, create and perform",
-"Given, when, then"
-],
-"a": [
-3
-],
-"e": "BDD uses given/when/then to outline user story acceptance criteria.",
-"r": "PMBOK 8 · Scope · Validate Scope",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG018",
-"t": "2.1",
-"k": "lc",
-"q": "What is the correct description for a waterfall approach?",
-"o": [
-"Predictive, fixed requirements, performed once, single big-bang delivery",
-"Predictive, dynamic requirements, repeated until correct, multiple deliveries",
-"Predictive, fixed requirements, performed once, multiple deliveries",
-"Predictive, dynamic requirements, performed once, single delivery"
-],
-"a": [
-0
-],
-"e": "Waterfall is fixed requirements, performed once, in a single delivery.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG019",
-"t": "2.1",
-"k": "lc",
-"q": "What is the correct description for an iterative project approach?",
-"o": [
-"Dynamic requirements, repeated until correct, multiple deliveries",
-"Dynamic requirements, repeated until correct, single delivery",
-"Fixed requirements, performed once, multiple deliveries",
-"Fixed requirements, performed once, single delivery"
-],
-"a": [
-1
-],
-"e": "Iterative repeats dynamic requirements until correct, in a single delivery.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG020",
-"t": "1.3",
-"k": "tm",
-"q": "Which is NOT usually part of an agile team charter?",
-"o": [
-"Team values such as sustainable pace and core hours",
-"Working agreements such as what \"ready\" and \"done\" mean",
-"Ground rules such as one person talking in a meeting",
-"Schedule performance index and cost performance index"
-],
-"a": [
-3
-],
-"e": "SPI/CPI are earned value metrics from predictive methodology, not team charter content.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG021",
-"t": "3.6",
-"k": "fw",
-"q": "What is the difference between a sprint review and a sprint retrospective?",
-"o": [
-"Reviews demonstrate work completed in the sprint; retrospectives look at all work in the project",
-"Reviews discuss what is worked on in the sprint; retrospectives are done at end of project for lessons learned",
-"Reviews review lessons learned; retrospectives look at product history retrospectively",
-"Reviews are for product demonstrations; retrospectives are for lessons learned"
-],
-"a": [
-3
-],
-"e": "Reviews demo the product; retrospectives capture lessons learned each iteration.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG022",
-"t": "2.3",
+"id": "AN001",
+"t": "1.1",
 "k": "mf",
-"q": "What is the first question you should ask when gathering requirements on an agile project?",
+"q": "A product team inherited a long feature list from a previous project. Nobody can explain which customer problem the release is meant to solve, and debates about priorities keep restarting. What should the agile project manager do FIRST?",
 "o": [
-"How long will the project last?",
-"What is the business value?",
-"How much is the budget?",
-"How many team members will participate?"
+"Ask the product owner to order the long feature list by estimated effort, starting with the smallest items, so the team can deliver something visible in the very first sprint",
+"Run a planning session to estimate every feature and build a release plan that fits the team's velocity",
+"Facilitate a short workshop with the product owner, team and key users to agree a product vision and the outcomes the release should achieve",
+"Escalate the priority debates to the sponsor and ask for a final ranking of the features"
 ],
 "a": [
-1
+2
 ],
-"e": "Agile projects center on delivering business value.",
+"e": "Priorities keep restarting because there is no shared goal. A product vision with outcomes gives the team and product owner a common basis for every later ordering decision.",
+"r": "PMBOK 8 · Scope · product vision",
+"ag": 1
+},
+{
+"id": "AN002",
+"t": "1.1",
+"k": "mf",
+"q": "Halfway through a release, the sponsor tells the team that the company's goal has shifted from acquiring new customers to retaining existing ones. What should the project manager do?",
+"o": [
+"Help the product owner revisit the product goal with stakeholders and reorder the backlog toward retention outcomes",
+"Finish the current release exactly as planned to protect the team's commitment, then raise the new company goal with stakeholders at the next quarterly planning event",
+"Ask the team to add retention features on top of the planned scope so both goals are covered",
+"Record the new goal in the risk register and monitor its impact on the release"
+],
+"a": [
+0
+],
+"e": "Adaptive work welcomes changing priorities. The product goal and backlog order should follow the new business direction now, not after the release.",
 "r": "PMBOK 8 · Principle Focus on Value",
 "ag": 1
 },
 {
-"id": "AG023",
-"t": "2.3",
-"k": "lc",
-"q": "How should determined key features be tackled by the team?",
-"o": [
-"Prioritized, tested and delivered incrementally",
-"Delivered quickly whether or not complete to gather feedback",
-"Delivered according to the project plan",
-"All features delivered at end of project"
-],
-"a": [
-0
-],
-"e": "Agile combines incremental delivery and iterative development; quality is everyone's responsibility.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG024",
-"t": "2.3",
-"k": "pl",
-"q": "An iteration has just finished and the team is unsure what to work on next. What should you do?",
-"o": [
-"Follow the project plan developed early",
-"Follow the PMO's predetermined progression",
-"Ask the product owner who continuously prioritizes the backlog",
-"Ask the project coach or team leader to determine the next iteration"
-],
-"a": [
-2
-],
-"e": "The product owner represents the customer and prioritizes the backlog.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1
-},
-{
-"id": "AG025",
-"t": "2.2",
-"k": "st",
-"q": "The customer adds new functionality, but the deadline cannot change. What should you do next?",
-"o": [
-"Tell the team to work overtime to deliver the project",
-"Stand by your team and tell customers the project won't be delivered on time",
-"Ensure customers understand that lower priority features may drop off the project completely",
-"Agree with customers to put all new items in a separate category completed if time allows"
-],
-"a": [
-2
-],
-"e": "Scope can vary while cost/quality/schedule are fixed; a sustainable pace must be maintained.",
-"r": "PMBOK 8 · Scope",
-"ag": 1
-},
-{
-"id": "AG026",
-"t": "2.1",
-"k": "lc",
-"q": "Which is the correct description of an incremental project approach?",
-"o": [
-"Fixed requirements, activities performed once, multiple deliveries",
-"Dynamic requirements, activity repeated until correct, one large delivery",
-"Dynamic requirements, performed once for a given increment, frequent smaller deliveries",
-"Fixed requirements, performed once, single delivery"
-],
-"a": [
-2
-],
-"e": "Incremental: dynamic requirements, activities performed once for each increment, and frequent smaller deliveries.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG027",
-"t": "1.3",
+"id": "AN003",
+"t": "1.1",
 "k": "tm",
-"q": "Which is NOT a core agile practice?",
+"q": "Three newly formed agile teams will build parts of the same customer portal. Each team talks only about 'its' module. What should the project manager do to build a shared sense of purpose?",
 "o": [
-"Team iteration planning",
-"Collaborative user story creation between business, customer, developers and testers",
-"Demonstrations and reviews of the features",
-"Autocratic leadership to ensure the work gets done"
+"Assign a coordinator to each team who reports module progress to the programme manager every week",
+"Ask each team to write its own team charter focused on its module before the first sprint, and appoint one coordinator per team to report module progress to the programme",
+"Create a single integrated schedule that shows how the modules depend on each other",
+"Bring the teams together to agree a common product goal and show how each module contributes to it in joint reviews"
 ],
 "a": [
 3
 ],
-"e": "Agile prefers servant leadership over autocratic leadership.",
+"e": "A shared goal, made visible in joint events, turns separate modules into one product. Reporting lines and schedules coordinate work but do not create common purpose.",
+"r": "PMBOK 8 · Principle Build an Empowered Culture",
+"ag": 1
+},
+{
+"id": "AN004",
+"t": "1.1",
+"k": "mf",
+"q": "A team keeps measuring success by the number of story points completed, while customers complain the app is not getting easier to use. What should the project manager do?",
+"o": [
+"Ask the team to raise its velocity by taking on more story points each sprint, so that more usability fixes can be delivered and customer complaints fall over the next release",
+"Work with the product owner to define outcome measures, such as task completion time, and review them with the team at each sprint review",
+"Add a usability specialist to the team and ask them to approve every story before it is done",
+"Send customers a satisfaction survey at the end of the release to confirm the problem"
+],
+"a": [
+1
+],
+"e": "Output (points) is not value. Outcome measures reviewed regularly connect the team's work to what customers actually experience.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1
+},
+{
+"id": "AN005",
+"t": "1.2",
+"k": "tm",
+"q": "Two developers disagree about whether to refactor a module now or after the release. The discussion has taken over two stand-ups. What should the project manager do?",
+"o": [
+"Decide in favour of releasing first, since the date was committed to stakeholders, and add the refactoring to the backlog so the two developers can stop debating it in the stand-ups",
+"Ask the product owner to choose, since the decision affects the backlog",
+"Let the discussion continue in the stand-ups so the whole team hears both sides",
+"Move the topic out of the stand-up and facilitate a short session where both explain the trade-offs and agree criteria for deciding"
+],
+"a": [
+3
+],
+"e": "The stand-up is for coordination, not debate. A focused session with agreed criteria lets the people involved resolve the conflict themselves.",
 "r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG028",
-"t": "2.2",
-"k": "pl",
-"q": "Which is NOT correct regarding collaborative user story creation?",
-"o": [
-"A user story addresses both functional and non-functional requirements",
-"The project sponsor must sign off on all user stories in advance",
-"Our user story includes acceptance criteria for the feature",
-"Characteristics for acceptance criteria must be estimable, small and testable"
-],
-"a": [
-1
-],
-"e": "The product owner (not the sponsor) grooms and prioritizes the backlog.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG029",
-"t": "2.7",
-"k": "mt",
-"q": "Defects in the code when doing continuous integration are:",
-"o": [
-"Not an issue, making it an ideal method",
-"Detected more quickly because they constantly integrate their work, build and test",
-"Integrated into their work as part of test-driven development",
-"Collected and fixed in an iteration at the end of the project to avoid delay"
-],
-"a": [
-1
-],
-"e": "CI merges code to a test environment with automated regression tests so defects are found quickly.",
-"r": "PMBOK 8 · Principle Embed Quality",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG030",
-"t": "2.1",
-"k": "st",
-"q": "Which is NOT a core practice of agile?",
-"o": [
-"Whole team approach where any needed person is brought into the team",
-"Early and frequent feedback",
-"Daily stand-ups to report progress and raise blockers",
-"Reporting to executives to ensure they're happy with your project"
-],
-"a": [
-3
-],
-"e": "Executive communication is done via demos, reviews and visible information, not as a core practice.",
-"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG031",
-"t": "2.3",
-"k": "pl",
-"q": "Why schedule several MVPs throughout the project?",
-"o": [
-"To show executives that progress is being made",
-"To keep the project duration short",
-"To enable users to test the product for quality and give feedback",
-"To enable the business to get value quickly as the features are delivered"
-],
-"a": [
-3
-],
-"e": "The core reason is delivering business value quickly and gathering feedback.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG032",
-"t": "1.8",
-"k": "tm",
-"q": "A business representative is put off by the team's whiteboard and sticky notes. What will you tell them?",
-"o": [
-"The team are using low-tech tools so that low-tech people can understand them",
-"A whiteboard is actually a complex thing they just don't know it yet",
-"The team is using the principle of visual management",
-"The team will develop a new software-based kanban board to avoid embarrassment"
-],
-"a": [
-2
-],
-"e": "Visual management makes information accessible; kanban boards are low-tech, high-touch tools.",
-"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1
 },
 {
-"id": "AG033",
-"t": "1.6",
-"k": "st",
-"q": "Which is NOT a benefit of demos and reviews?",
+"id": "AN006",
+"t": "1.2",
+"k": "tm",
+"q": "During planning poker, the same senior engineer always estimates first and out loud, and the others then match the number. What should the project manager do?",
 "o": [
-"It enables the team to catch mistakes and mismatched customer expectations early",
-"It keeps everyone busy and gives them something to do",
-"It's easy to manage since there are multiple feedback loops",
-"It reduces cost overruns as mistakes are found early"
-],
-"a": [
-1
-],
-"e": "Busy work doesn't add value.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG034",
-"t": "2.7",
-"k": "mt",
-"q": "How do agile teams shorten the time between identifying and resolving defects?",
-"o": [
-"Continuous integration",
-"Daily build and smoke tests",
-"Usability testing",
-"Exploration testing"
+"Remind the team that everyone reveals their cards at the same time, and invite the highest and lowest estimates to explain their reasoning",
+"Ask the senior engineer to estimate alone, since their experience makes the numbers more accurate",
+"Average the team's estimates after each round to remove individual bias",
+"Ask the product owner to provide the estimates to avoid anchoring by any team member"
 ],
 "a": [
 0
 ],
-"e": "CI merges code and has a working build at least daily, running automated tests quickly.",
-"r": "PMBOK 8 · Principle Embed Quality",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG035",
-"t": "2.2",
-"k": "mt",
-"q": "When should the team determine acceptance test criteria for the feature?",
-"o": [
-"When the first iteration is complete",
-"During the estimation and elaboration of the card with the product owner, business analysts and development team",
-"Before the product or feature is prioritized",
-"At the end of the project"
-],
-"a": [
-1
-],
-"e": "Acceptance criteria are defined during estimation and elaboration.",
+"e": "Simultaneous reveal prevents anchoring, and discussing the outliers surfaces hidden assumptions. Averages or single estimators lose the team's knowledge.",
 "r": "PMBOK 8 · Estimating",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG036",
-"t": "2.1",
-"k": "st",
-"q": "Which is the correct description of an agile approach?",
-"o": [
-"Dynamic requirements, repeated until correct, frequent small deliveries",
-"Fixed requirements, performed once, single large delivery",
-"Dynamic requirements, repeated until correct, single large delivery",
-"Fixed requirements, performed once, multiple deliveries"
-],
-"a": [
-0
-],
-"e": "Agile: dynamic requirements, activities repeated until correct, and small, frequent deliveries.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG037",
-"t": "2.7",
-"k": "mt",
-"q": "What does continuous integration do?",
-"o": [
-"Merges all changes and separates each feature into its own development pool",
-"Ensures no code is changed",
-"Integrates all changed components regularly, at least once a day",
-"Enables new features for the product backlog"
-],
-"a": [
-2
-],
-"e": "CI merges all changes at least once a day and tests automatically.",
-"r": "PMBOK 8 · Principle Embed Quality",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG038",
-"t": "2.1",
-"k": "fw",
-"q": "What are Crystal's core values?",
-"o": [
-"People, interaction and community",
-"Building products, buying products and selling products",
-"Profit, persistence and power",
-"Finding people, building people, leading people"
-],
-"a": [
-0
-],
-"e": "People, interaction and community.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG039",
-"t": "2.1",
-"k": "fw",
-"q": "How does Crystal scale?",
-"o": [
-"Crystal blue, indigo and violet based on number of features",
-"Crystal clear, yellow, orange and red based on the number of people",
-"Crystal metal, wood and water based on flow of story cards",
-"Crystal high, low and medium based on dollars spent"
-],
-"a": [
-1
-],
-"e": "Crystal clear/yellow/orange/red based on people involved (0–8), money and project comfort/risk.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG040",
-"t": "1.8",
-"k": "tm",
-"q": "Which is NOT a reason for daily stand-ups?",
-"o": [
-"To micro-commit to the team",
-"To uncover and remove blockers",
-"To ensure work flows freely through the team",
-"To report to the executive team"
-],
-"a": [
-3
-],
-"e": "Executives are welcome, but stand-ups aren't for reporting to them.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG041",
-"t": "2.9",
-"k": "mt",
-"q": "The sponsor is concerned the project will not finish on time. How should you gather information on progress?",
-"o": [
-"Review the kanban board and current work in progress",
-"Check the product backlog for remaining features",
-"Review team velocity, the product burn down chart and other KPIs",
-"Have a team meeting and log everyone's status"
-],
-"a": [
-2
-],
-"e": "Velocity and burn down chart give the best view of progress against time.",
-"r": "PMBOK 8 · Figure Burnup Chart",
 "ag": 1
 },
 {
-"id": "AG042",
-"t": "2.3",
-"k": "pl",
-"q": "How does MoSCoW prioritize?",
+"id": "AN007",
+"t": "1.2",
+"k": "tm",
+"q": "A team must choose a testing framework. Opinions are split and the decision is blocking work. The team wants to see how strongly people support each option before deciding. Which technique fits BEST?",
 "o": [
-"Using priority one, two, three and four",
-"Using low, medium, high",
-"Using must have, should have, could have, and will not have",
-"Using multiple dots people assign to features"
+"A majority vote by show of hands, so the decision is quick and visible",
+"Ask the most senior developer to decide, since they will maintain the framework",
+"Fist of five, followed by discussion with anyone who shows two fingers or fewer",
+"Postpone the decision until the next retrospective"
 ],
 "a": [
 2
 ],
-"e": "MoSCoW = Must/Should/Could/Won't have.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG043",
-"t": "2.9",
-"k": "tm",
-"q": "The sponsor wants to remove WIP limits so the team delivers faster. What do you tell them?",
-"o": [
-"You'll remove WIP limits to push as much work through as possible",
-"You'll dictate overtime and no holidays for the team",
-"WIP limits ensure the team focuses on one main thing at a time and avoids the time cost of switching tasks",
-"WIP can be seen on the kanban board so the limit doesn't matter"
-],
-"a": [
-2
-],
-"e": "Research shows multitasking/task switching reduces effectiveness.",
-"r": "PMBOK 8 · Schedule; measurement",
-"ag": 1
-},
-{
-"id": "AG044",
-"t": "1.4",
-"k": "tm",
-"q": "Stakeholders have valid concerns about agile methods. What do you do as servant leader?",
-"o": [
-"Educate them, address their concerns and keep them engaged",
-"Tell them it worked in the past so it will work here",
-"Dictate to them that this is how all future projects must be executed",
-"Go back to a waterfall method"
-],
-"a": [
-0
-],
-"e": "Servant leaders grow the team through education and coaching.",
+"e": "Fist of five shows the level of support and invites people with concerns to speak, which builds real agreement rather than a quick but fragile majority.",
 "r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
-"id": "AG045",
-"t": "1.6",
-"k": "pl",
-"q": "Why incorporate multiple touch points before, during and after iterations?",
-"o": [
-"To raise and manage changes, and identify potential risks and issues",
-"To inform stakeholders of the development team's direction",
-"To ensure executives hear about the team's value",
-"To have them invest more time in the project"
-],
-"a": [
-0
-],
-"e": "Frequent touch points ensure changes and risks are raised early.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG046",
-"t": "1.8",
+"id": "AN008",
+"t": "1.2",
 "k": "tm",
-"q": "What is NOT true about stand-ups?",
+"q": "A tester and a developer have a long-running conflict about who should write automated tests. Their arguments are now affecting the whole team. What should the project manager do FIRST?",
 "o": [
-"They're often time boxed to 15 minutes",
-"The team walks through the kanban or the task board",
-"The team facilitator or anyone in the team can facilitate",
-"Only people in the project team can attend"
-],
-"a": [
-3
-],
-"e": "Anyone can attend; agile is open and transparent.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG047",
-"t": "1.6",
-"k": "st",
-"q": "When do sprint reviews or feature demonstrations occur?",
-"o": [
-"Only at the end of a project when stakeholders are available",
-"At the end of an iteration or when enough features have been completed into a coherent set",
-"At the start of a project",
-"When the team wants to, as they're so busy"
+"Report the behaviour to both functional managers and ask them to intervene",
+"Meet both privately to understand their concerns, then help the team agree a working agreement on test ownership",
+"Assign automated testing to the tester, since testing is their specialty",
+"Split the two into different sub-teams so they no longer have to work together, and ask each sub-team to agree its own approach to automated testing in its next retrospective"
 ],
 "a": [
 1
 ],
-"e": "Reviews occur at iteration end, or when enough features are complete to showcase.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG048",
-"t": "2.1",
-"k": "fw",
-"q": "Which principle is NOT part of disciplined agile?",
-"o": [
-"People first, enumerating roles and organization elements at various levels",
-"Learning oriented",
-"Self-promotion, working to improve your own personal brand",
-"Goal driven, tailoring processes to achieve specific outcomes"
-],
-"a": [
-2
-],
-"e": "Agile serves the team; self-promotion is not part of it.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG049",
-"t": "2.1",
-"k": "fw",
-"q": "Which principles are from disciplined agile?",
-"o": [
-"Learning oriented, goal driven and scalable",
-"Implementing, iterating and integrating",
-"Excellence, guidance and cadence",
-"Making, doing and being"
-],
-"a": [
-0
-],
-"e": "Learning oriented, goal driven and scalable.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG050",
-"t": "2.1",
-"k": "fw",
-"q": "Which is a DSDM principle?",
-"o": [
-"Focus on the business need and deliver on time",
-"Add every feature and stop when we're done",
-"Find all the defects or don't approve the release",
-"Push fast delivery over quality so we can learn from our mistakes"
-],
-"a": [
-0
-],
-"e": "DSDM: focus on the business need and deliver on time; scope is variable.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG051",
-"t": "2.7",
-"k": "fw",
-"q": "What does red-green-refactor refer to?",
-"o": [
-"Where no code is developed during red, some during green, new features during refactor",
-"A traffic light approach to bringing in new features",
-"Only releasing features when given the green light",
-"Where a test is written first that fails, then passes once the solution is developed, then can be refactored/streamlined"
-],
-"a": [
-3
-],
-"e": "TDD: test fails (red), code passes (green), then refactor.",
-"r": "PMBOK 8 · Principle Embed Quality",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG052",
-"t": "2.3",
-"k": "lc",
-"q": "What will the agile team do next with the backlog?",
-"o": [
-"All deliverables go live only at the end of the project",
-"Tasks should be delivered but not tested to get value quickly",
-"Tasks should be prioritized, developed and tested incrementally",
-"Tasks should be planned carefully and delivered according to plan"
-],
-"a": [
-2
-],
-"e": "Agile delivers in features/increments with testing each increment.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG053",
-"t": "2.3",
-"k": "pl",
-"q": "Why break features into increments and deliver them ASAP?",
-"o": [
-"To get all the work out of the way so the team can relax",
-"So the project life cycle can be shortened",
-"So the product owner can report to her executive manager",
-"To reduce the risk of the feature no longer providing value for the customer"
-],
-"a": [
-3
-],
-"e": "The longer a feature takes, the higher the risk it loses value.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG054",
-"t": "3.5",
-"k": "pl",
-"q": "How should the team address a major risk?",
-"o": [
-"Ensure the team notes and schedules high-risk activities early so they are mitigated quickly",
-"Identify risks, place them in a register, mitigate by end of project",
-"Keep the risk registered to itself so stakeholders don't think less of the project",
-"Ensure risk is only captured around people because agile prefers individuals over processes"
-],
-"a": [
-0
-],
-"e": "Agile prioritizes high-risk features early to reduce future risk.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG055",
-"t": "2.5",
-"k": "st",
-"q": "Contract with an external third party. What do you do next?",
-"o": [
-"Request that the contract accommodates changes to product scope",
-"Go back to the business and ask them to deliver the feature",
-"Raise a risk to the delivery of your project based on the external vendor",
-"Find an existing time and materials contract from the organization's OPAs"
-],
-"a": [
-0
-],
-"e": "Agile works with changing scope, so contracts must accommodate change.",
-"r": "PMBOK 8 · Procurement",
+"e": "Start by understanding the interests behind the conflict, then make the solution a team agreement. Escalating or separating people does not fix the underlying issue.",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
-"id": "AG056",
-"t": "2.1",
-"k": "fw",
-"q": "What does DSDM constraint-driven delivery describe?",
+"id": "AN009",
+"t": "1.2",
+"k": "tm",
+"q": "In a retrospective, a team member says they never disagree in meetings because the last time they did, they were mocked. What does this indicate, and what should the project manager do?",
 "o": [
-"Variable scope while cost, quality and time are fixed",
-"Single delivery ensuring everything is correct and approved before go-live",
-"Stakeholders ensuring everyone is involved in gathering scope, quality and cost",
-"Cost ensuring the project closes once funds are depleted"
-],
-"a": [
-0
-],
-"e": "Agile: variable scope; cost/quality/schedule fixed.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG057",
-"t": "1.6",
-"k": "st",
-"q": "Which is NOT a benefit of frequent customer feedback?",
-"o": [
-"Avoiding requirements misunderstandings",
-"Clarifying customer feature requests, making them available early",
-"Discovering, isolating and resolving quality problems early",
-"Having one big release at the end of the project everyone can celebrate"
+"The team member lacks confidence; offer them assertiveness training",
+"Healthy conflict is not needed in agile teams; continue as before",
+"The team is performing well, since there is no open conflict in meetings; the project manager should keep the current approach and simply check in with the member privately",
+"Psychological safety is low; agree respectful norms with the team and model how to welcome disagreement"
 ],
 "a": [
 3
 ],
-"e": "Agile releases in increments; a single big release is waterfall.",
+"e": "Constructive disagreement needs psychological safety. The leader restores it with clear norms and by modelling how to receive opposing views.",
+"r": "PMBOK 8 · Principle Build an Empowered Culture",
+"ag": 1
+},
+{
+"id": "AN010",
+"t": "1.2",
+"k": "st",
+"q": "Two business stakeholders send the team conflicting requests for the same screen, and each insists theirs is the priority. What should the project manager do?",
+"o": [
+"Bring both stakeholders and the product owner together so the product owner can decide using agreed value criteria",
+"Build both versions of the screen and let users choose the one they prefer",
+"Ask the team to build the request from the more senior stakeholder first",
+"Ask both stakeholders to submit formal change requests so the change control board can compare the two requests and approve the one with the higher business impact"
+],
+"a": [
+0
+],
+"e": "The product owner owns backlog decisions; the PM facilitates a joint conversation so the decision is transparent and based on value, not seniority.",
 "r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG058",
-"t": "3.7",
-"k": "fw",
-"q": "What is NOT part of leadership within enterprise scrum?",
-"o": [
-"Extending the use of scrum across all aspects of the organization",
-"Role playing the role of scrum master before the first iteration",
-"Generalizing the scrum techniques to apply easily at various levels",
-"Scaling the scrum method with supplemental techniques as necessary"
-],
-"a": [
-1
-],
-"e": "Enterprise scrum is about scaling, not role playing before the first iteration.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG059",
-"t": "3.7",
-"k": "tm",
-"q": "Which would you NOT do when moving your organization to agile?",
-"o": [
-"Treat the change as an agile project with its own backlog of changes",
-"Treat each change as an experiment tested for a short period",
-"Use kanban boards to track progress",
-"Direct the teams to take on agile in one go, moving ahead without wavering"
-],
-"a": [
-3
-],
-"e": "Agile implementation should itself be incremental, not a big-bang directive.",
-"r": "PMBOK 8 · Stakeholders; change",
 "ag": 1
 },
 {
-"id": "AG060",
-"t": "2.1",
-"k": "fw",
-"q": "Which is a primary XP practice?",
-"o": [
-"To sit together in the whole team approach in an informative workplace",
-"To write reports for the executive team",
-"Rotating the roles so everyone gets experience",
-"Developing all changes for a single release"
-],
-"a": [
-0
-],
-"e": "The whole team in an informative workplace is a primary XP practice.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG061",
+"id": "AN011",
 "t": "1.3",
 "k": "tm",
-"q": "What does the team charter capture versus the project charter?",
+"q": "A new agile team keeps waiting for the project manager to assign tasks at the start of each day. What should the project manager do?",
 "o": [
-"Team values, communication guidelines and decision-making process separately to project purpose, requirements and summary schedule",
-"A project plan with scope, schedule, cost and quality",
-"Take over from the project sponsor and direct the team",
-"Defer all queries to the team as servant leader"
-],
-"a": [
-0
-],
-"e": "The team charter focuses on how the team operates; the project charter covers business case, requirements, etc.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG062",
-"t": "1.3",
-"k": "tm",
-"q": "The team charter now includes the vision, mission, meeting times and agreed behaviours. What should be added next?",
-"o": [
-"Ask the team to get to work straight away",
-"Send the team charter to the project sponsor for sign-off",
-"Agree on and include the definition of done",
-"Set a meeting in two weeks to continue developing the charter iteratively"
+"Continue assigning tasks until the team has more experience, then stop",
+"Ask the most experienced developer to assign tasks on the PM's behalf",
+"Coach the team to pull work from the sprint backlog themselves and step back gradually from task assignment",
+"Publish a fixed task allocation for the whole sprint at sprint planning, so each developer knows exactly what to do every day and the team no longer waits for instructions"
 ],
 "a": [
 2
 ],
-"e": "Definition of done tells the team when a task is complete and when to pull the next.",
+"e": "Self-organizing teams pull their own work. The servant leader coaches this behaviour instead of creating dependence on a task assigner.",
 "r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
-"id": "AG063",
+"id": "AN012",
+"t": "1.3",
+"k": "tm",
+"q": "The team is blocked because it needs approval from a security team in another department for every deployment. What is the servant leader's MOST appropriate role here?",
+"o": [
+"Ask the team to find a way to deploy without the security approval",
+"Work with the security team to remove or streamline the obstacle so the team can keep delivering",
+"Add the security approval delay to every story estimate, so the sprint plan stays realistic and the team stops committing to more work than it can actually deploy",
+"Report the delay to the sponsor in the next monthly status report"
+],
+"a": [
+1
+],
+"e": "Removing impediments outside the team's control is a core servant-leadership responsibility. Bypassing controls or simply reporting the delay does not fix it.",
+"r": "PMBOK 8 · Impediments",
+"ag": 1
+},
+{
+"id": "AN013",
+"t": "1.3",
+"k": "tm",
+"q": "A team that has worked together for a year now plans, estimates and solves problems on its own. How should the project manager adapt their leadership?",
+"o": [
+"Focus on removing obstacles, protecting the team's focus and supporting its further growth",
+"Increase daily status checks to make sure performance does not drop",
+"Move the team back to detailed task assignment to keep standards high",
+"Step away from the team completely, since it no longer needs any leadership"
+],
+"a": [
+0
+],
+"e": "A high-performing team needs a servant leader who removes obstacles and supports growth, not more control and not abandonment.",
+"r": "PMBOK 8 · Resources · Lead the Team",
+"ag": 1
+},
+{
+"id": "AN014",
+"t": "1.3",
+"k": "tm",
+"q": "A developer says the team's work feels meaningless because they never see how customers use what they build. What should the project manager do?",
+"o": [
+"Offer the developer a different project with more visible results",
+"Ask the product owner to send the team a summary of customer feedback every quarter",
+"Remind the team that delivering the backlog on time is what matters to stakeholders",
+"Invite real users to sprint reviews and share usage data so the team sees the impact of its work"
+],
+"a": [
+3
+],
+"e": "Purpose is a strong motivator. Direct contact with users and evidence of impact connect daily work to the people it serves.",
+"r": "PMBOK 8 · Principle Build an Empowered Culture",
+"ag": 1
+},
+{
+"id": "AN015",
+"t": "1.3",
+"k": "tm",
+"q": "A team member is struggling with a new technology and is falling behind. The team is under pressure to finish the sprint. What should the project manager encourage?",
+"o": [
+"Reassign the struggling member's stories to faster colleagues until the sprint is over, and plan formal training on the new technology for the period after the release",
+"Ask the team member to work extra hours to catch up with the others",
+"Encourage pairing with a teammate who knows the technology, so the work moves and skills spread",
+"Remove the stories that use the new technology from the sprint"
+],
+"a": [
+2
+],
+"e": "Pairing keeps work flowing and builds T-shaped skills. Reassigning or overtime solves today's problem but leaves the skill gap in place.",
+"r": "PMBOK 8 · Resources · Lead the Team",
+"ag": 1
+},
+{
+"id": "AN016",
+"t": "1.3",
+"k": "tm",
+"q": "The team skips retrospectives when sprints are busy. Problems such as unclear stories keep repeating. What should the project manager do?",
+"o": [
+"Agree to skip retrospectives during busy sprints and hold one longer retrospective at the end of the release, when the team has more time to discuss every repeated problem",
+"Explain the value of the retrospective, keep it short and focused, and make sure each one produces one or two owned actions",
+"Replace retrospectives with an anonymous online survey sent after each sprint",
+"Ask the product owner to list the problems and give the team solutions"
+],
+"a": [
+1
+],
+"e": "Retrospectives are how teams stop repeating problems. A short, focused event with owned actions shows its value even in busy periods.",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
+"ag": 1
+},
+{
+"id": "AN017",
+"t": "1.3",
+"k": "tm",
+"q": "A newly formed team is polite in meetings but avoids discussing problems. Hidden tensions are starting to affect delivery. In which stage of team development is the team likely to be, and what should the project manager do?",
+"o": [
+"Performing; keep the current approach since there is no conflict",
+"Adjourning; prepare the team for the end of the project",
+"Norming; the team has already agreed its rules, so the project manager should let it continue without intervention and wait for the tensions to resolve themselves over time",
+"Forming moving into storming; make it safe to raise issues and help the team agree working norms"
+],
+"a": [
+3
+],
+"e": "Avoided conflict is typical of early stages. The leader helps the team surface issues safely and agree norms so it can move toward norming.",
+"r": "PMBOK 8 · Resources · Lead the Team",
+"ag": 1
+},
+{
+"id": "AN018",
+"t": "1.3",
+"k": "tm",
+"q": "An agile team wants to change its sprint length from two weeks to one week. What should the project manager do?",
+"o": [
+"Support the team in trying it as an experiment for a few sprints and reviewing the result in a retrospective",
+"Refuse, since the sprint length was set in the project plan",
+"Ask the sponsor to approve the change before the team tries it",
+"Agree to the change only if the team commits to delivering the same scope per week as before, and ask the sponsor to approve the new cadence before the first one-week sprint"
+],
+"a": [
+0
+],
+"e": "Teams own their way of working. Trying a change as a time-boxed experiment and inspecting the result is the agile approach to process improvement.",
+"r": "PMBOK 8 · Tailoring",
+"ag": 1
+},
+{
+"id": "AN019",
+"t": "1.3",
+"k": "tm",
+"q": "A functional manager wants to move one of the agile team's developers to another project for two days each week. What should the project manager do?",
+"o": [
+"Accept the request, since the developer's time belongs to the functional manager, and ask the team to reduce its sprint commitment so that the two lost days do not affect the goal",
+"Refuse, since agile team members must always be fully dedicated",
+"Explain the impact of splitting the developer's time on the team's flow and agree an arrangement with the manager and the team",
+"Ask the developer to decide which project they prefer to work on"
+],
+"a": [
+2
+],
+"e": "Multitasking and partial allocation reduce flow. The PM makes the impact visible and negotiates, rather than simply accepting or refusing.",
+"r": "PMBOK 8 · Resources · Acquire Resources",
+"ag": 1
+},
+{
+"id": "AN020",
+"t": "1.3",
+"k": "tm",
+"q": "A team member keeps working on tasks that are not in the sprint backlog because they find them more interesting. What should the project manager do FIRST?",
+"o": [
+"Remove the team member from the team at the end of the sprint",
+"Talk with the team member to understand why, and remind them of the sprint goal the team committed to",
+"Add the extra tasks to the sprint backlog so the work becomes visible",
+"Report the behaviour to the product owner and ask them to intervene"
+],
+"a": [
+1
+],
+"e": "Understand the reason first, then reconnect the person to the team's commitment. Formal action or hiding the issue in the backlog comes too early.",
+"r": "PMBOK 8 · Resources · Lead the Team",
+"ag": 1
+},
+{
+"id": "AN021",
+"t": "1.4",
+"k": "st",
+"q": "A senior executive who will fund the next phase has never attended a sprint review and rarely reads the reports. What should the project manager do?",
+"o": [
+"Send the executive more detailed reports so they have all the information",
+"Wait until the funding decision to present the results in a formal meeting",
+"Ask the product owner to stop inviting the executive to sprint reviews, since they never attend, and send them the formal report on results just before the funding decision",
+"Find out what the executive cares about and offer a short, focused demo of the increments that matter most to them"
+],
+"a": [
+3
+],
+"e": "Engagement follows interest. A short demo tailored to what the executive values is more effective than more documents.",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
+"ag": 1
+},
+{
+"id": "AN022",
+"t": "1.4",
+"k": "st",
+"q": "Operations staff will support the product after launch, but they have not been involved so far. They are worried about receiving software they do not understand. What should the project manager do?",
+"o": [
+"Invite operations representatives to sprint reviews now and include their needs in the backlog",
+"Plan a full handover workshop for operations in the last sprint before launch, with complete documentation, so they receive everything they need at the moment they take over",
+"Ask the team to write detailed operating manuals during the final sprint",
+"Tell operations they will receive training after launch"
+],
+"a": [
+0
+],
+"e": "Involving the people who will support the product early lets their needs shape the product and avoids a late, risky handover.",
+"r": "PMBOK 8 · Stakeholders · Plan Stakeholder Engagement",
+"ag": 1
+},
+{
+"id": "AN023",
+"t": "1.4",
+"k": "st",
+"q": "A sponsor used to predictive projects keeps asking for a fixed date when all features will be finished. The team works with a changing backlog. What should the project manager do?",
+"o": [
+"Give the sponsor a fixed date and ask the team to work overtime to meet it",
+"Explain that agile projects cannot provide dates of any kind, and invite the sponsor to every sprint review so they can judge progress for themselves as the work evolves",
+"Explain how scope flexes within fixed time and cost, and show a release burnup with a forecast range",
+"Freeze the backlog so that a fixed completion date can be committed"
+],
+"a": [
+2
+],
+"e": "Coaching the sponsor on adaptive planning and showing forecasts based on real data sets realistic expectations without freezing scope.",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
+"ag": 1
+},
+{
+"id": "AN024",
+"t": "1.4",
+"k": "st",
+"q": "A key user group is enthusiastic about the product but has very little time. How should the project manager keep them engaged?",
+"o": [
+"Send them the full sprint backlog every week and ask for written comments",
+"Agree a short, regular slot where they try new features and give feedback on what matters most",
+"Wait until the product is complete before asking for their feedback",
+"Ask the product owner to collect their opinions in one detailed interview at the start of the project, so the user group does not have to spend any more time on it later"
+],
+"a": [
+1
+],
+"e": "Short, regular feedback loops respect the users' time while keeping their input flowing into the product.",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
+"ag": 1
+},
+{
+"id": "AN025",
+"t": "1.4",
+"k": "st",
+"q": "Several stakeholders are surprised by what was delivered in the last increment, although the backlog was always available online. What should the project manager do?",
+"o": [
+"Remind stakeholders that the backlog is public and that they are responsible for reading it",
+"Send stakeholders an email summary of the backlog before every sprint",
+"Ask the team to explain each story in more detail in the backlog tool",
+"Invite the stakeholders to sprint reviews and backlog conversations so they see and shape the work as it evolves"
+],
+"a": [
+3
+],
+"e": "Availability is not engagement. Agile relies on regular face-to-face inspection of working increments to keep expectations aligned.",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
+"ag": 1
+},
+{
+"id": "AN026",
+"t": "1.4",
+"k": "st",
+"q": "A stakeholder attends every daily stand-up and uses it to ask for status and new features. The team feels interrupted. What should the project manager do?",
+"o": [
+"Ask the stakeholder to stop attending, since stand-ups are only for the team",
+"Let the stakeholder continue, since transparency is an agile value",
+"Explain the purpose of the stand-up, invite them to observe only, and offer the sprint review and the product owner for questions and requests",
+"Shorten the stand-up to five minutes so that there is less time for interruptions"
+],
+"a": [
+2
+],
+"e": "Stand-ups are open but belong to the developers. Redirecting requests to the right forum protects the team while keeping the stakeholder engaged.",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
+"ag": 1
+},
+{
+"id": "AN027",
 "t": "1.5",
 "k": "st",
-"q": "Stakeholders have different understandings of what a feature will look like. What do you do?",
+"q": "Stakeholders describe the same feature in very different ways, and the team cannot estimate it. What should the project manager suggest?",
 "o": [
-"Ask stakeholders to elaborate better and set another meeting in a week",
-"Park the feature and begin work on a better-elaborated feature",
-"Draw a storyboard prototype so all stakeholders can see it, adjust it on the fly and agree",
-"Give your understanding and ask stakeholders to agree or disagree"
+"Create a quick low-fidelity prototype and review it with the stakeholders to agree what they need",
+"Ask each stakeholder to write a detailed specification of the feature, then merge the documents into one version and ask the team to estimate the combined specification",
+"Build the feature as the product owner understands it and adjust after release",
+"Ask the team to estimate each stakeholder's version separately"
 ],
 "a": [
-2
+0
 ],
-"e": "A wireframe/storyboard is an increment everyone can see, feel, touch and agree on.",
+"e": "A tangible prototype makes different expectations visible quickly and cheaply, so stakeholders can converge before the team builds.",
 "r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
 "ag": 1
 },
 {
-"id": "AG064",
-"t": "1.8",
-"k": "tm",
-"q": "The sponsor prefers email only and sits on another floor. What will you do?",
+"id": "AN028",
+"t": "1.5",
+"k": "st",
+"q": "A customer expects every feature on the roadmap to be delivered by the end of the year. The roadmap was meant as a forecast. What should the project manager do?",
 "o": [
-"Communicate by email only with the project sponsor",
-"Stop communicating with the project sponsor until they attend a few meetings",
-"Ask the sponsor to co-locate with the team a few days a week for face-to-face communication and access to visual information",
-"Set meetings with the project sponsor to update them personally"
+"Commit to the full roadmap to protect the customer relationship",
+"Explain that the roadmap is a forecast that will be updated as the team learns, and review it with the customer regularly",
+"Remove the dates from the roadmap so that the customer cannot rely on them",
+"Ask the team to deliver the highest-effort roadmap features first to reduce the risk of missing them, and confirm to the customer that every feature will arrive by year end"
+],
+"a": [
+1
+],
+"e": "A roadmap is a forecast, not a contract. Making that clear and reviewing it regularly keeps expectations realistic as the product evolves.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN029",
+"t": "1.5",
+"k": "st",
+"q": "Before the first sprint, how can the project manager BEST align stakeholders on what 'done' means for features?",
+"o": [
+"Ask the testers to define done at the end of each sprint based on what they found, since they are closest to quality, and share their definition with stakeholders at the review",
+"Let each stakeholder define done for their own features",
+"Use the definition of done from a previous project without discussion",
+"Facilitate an agreement between the product owner, team and key stakeholders on a shared definition of done and make it visible"
+],
+"a": [
+3
+],
+"e": "A shared, visible definition of done avoids disputes at review time. It should be agreed by the people who build and accept the work.",
+"r": "PMBOK 8 · Scope · Validate Scope",
+"ag": 1
+},
+{
+"id": "AN030",
+"t": "1.5",
+"k": "st",
+"q": "A stakeholder asks why a feature they requested was not in the last release, although it is in the backlog. What should the project manager do?",
+"o": [
+"Add the feature to the current sprint to satisfy the stakeholder",
+"Tell the stakeholder that the team was too busy to work on it",
+"Walk the stakeholder through how the backlog is ordered by value and connect them with the product owner to discuss its priority",
+"Ask the team to estimate the requested feature again so that it can fit in the next sprint, and confirm to the stakeholder that it will be included in the following release"
 ],
 "a": [
 2
 ],
-"e": "Face-to-face communication is the most efficient and effective method.",
+"e": "Transparency about how priorities are set, plus access to the product owner, aligns expectations without bypassing the backlog process.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN031",
+"t": "1.6",
+"k": "st",
+"q": "After two sprints, user feedback shows the main workflow is confusing. Changing it will delay some planned features. What should the project manager do?",
+"o": [
+"Share the feedback with stakeholders and the product owner, and agree how to re-prioritize the backlog",
+"Keep the planned features on schedule and fix the workflow after launch",
+"Ask the team to fix the confusing workflow in overtime so that the plan does not change, and inform stakeholders only once the new workflow has been tested and released",
+"Hide the feedback until more users have tried the product"
+],
+"a": [
+0
+],
+"e": "Feedback is the reason for iterating. Sharing it openly and re-prioritizing with stakeholders keeps expectations aligned with what users need.",
+"r": "PMBOK 8 · Stakeholders · Monitor Stakeholder Engagement",
+"ag": 1
+},
+{
+"id": "AN032",
+"t": "1.6",
+"k": "st",
+"q": "Stakeholder satisfaction has dropped, although the team delivers every sprint. Sprint reviews are mostly slide presentations. What should the project manager change?",
+"o": [
+"Add more slides with detailed metrics to the sprint review",
+"Hold the sprint review only once per release instead of every sprint, so that stakeholders see a larger and more impressive set of features and attend more willingly",
+"Ask the team to send a written report instead of holding a review",
+"Turn the review into a hands-on session where stakeholders use the working increment and give feedback"
+],
+"a": [
+3
+],
+"e": "Reviews are for inspecting working product and adapting the backlog. Hands-on use generates real feedback and engagement; slides do not.",
+"r": "PMBOK 8 · Scope · Validate Scope",
+"ag": 1
+},
+{
+"id": "AN033",
+"t": "1.7",
+"k": "tm",
+"q": "Only one team member understands the payment integration. She will be on holiday for three weeks next month. What should the project manager do NOW?",
+"o": [
+"Ask her to write a full, detailed document of the payment integration before she leaves, and store it in the team wiki so anyone can follow it during her three-week holiday",
+"Encourage pair work on payment stories so others learn the integration before her holiday",
+"Plan payment stories for after her return to avoid any risk",
+"Hire a contractor who already knows payment integrations"
+],
+"a": [
+1
+],
+"e": "Pairing spreads tacit knowledge in the flow of work and reduces single points of failure; a document alone rarely transfers it.",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
+"ag": 1
+},
+{
+"id": "AN034",
+"t": "1.7",
+"k": "tm",
+"q": "Several agile teams in the organization keep solving the same technical problems separately. What should the project manager suggest?",
+"o": [
+"Create a community of practice where people from the teams share solutions and lessons regularly",
+"Ask the PMO to write a standard technical manual for all teams",
+"Merge the teams into one large team so knowledge is shared automatically, and ask the PMO to write a standard technical manual that every developer must follow",
+"Ask each team to document its solutions in its own wiki"
+],
+"a": [
+0
+],
+"e": "Communities of practice connect people across teams so knowledge spreads; isolated documents or giant teams do not achieve this.",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
+"ag": 1
+},
+{
+"id": "AN035",
+"t": "1.8",
+"k": "st",
+"q": "A team is split between two cities with a two-hour time difference. Decisions made in calls are often misunderstood by the remote half. What should the project manager do?",
+"o": [
+"Move all communication to email so there is a written record of every decision",
+"Hold all meetings at a time that suits the larger group",
+"Agree overlap hours for live collaboration, use video for discussions, and keep decisions visible on a shared digital board",
+"Ask the remote half to appoint one person to attend all meetings in the main office's time zone and brief the others afterwards, so every decision reaches the whole team"
+],
+"a": [
+2
+],
+"e": "Distributed teams need deliberate overlap, rich communication and shared visible information to replace what co-location gives naturally.",
 "r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1
 },
 {
-"id": "AG065",
-"t": "1.7",
-"k": "pl",
-"q": "How will you encourage knowledge sharing throughout the project?",
-"o": [
-"Tell your team what to do during work hours so they can learn from you",
-"Write process documents for the team to read in their spare time",
-"Make key information visible in the team area and ensure all impacted stakeholders are invited to stand-ups, retrospectives and iteration planning",
-"Form a key group of executive stakeholders to share project information with"
-],
-"a": [
-2
-],
-"e": "Agile teams prefer people and interactions; visible information supports this.",
-"r": "PMBOK 8 · Schedule",
-"ag": 1
-},
-{
-"id": "AG066",
-"t": "2.1",
-"k": "fw",
-"q": "An XP team has delivered consistently for a year with the same members and a customer representative working with them every day. Which XP primary practices most likely contributed to this?",
-"o": [
-"Real customer involvement, team continuity and a sustainable pace",
-"Ensuring executive reports, testing, continually raising defects",
-"Pivoting frequently, ensuring long meetings and one final delivery",
-"Finding the right product, finding the right people, finding the right price"
-],
-"a": [
-0
-],
-"e": "Real customer involvement, team continuity, sustainable pace.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1
-},
-{
-"id": "AG067",
-"t": "2.1",
-"k": "fw",
-"q": "What is NOT a primary XP practice?",
-"o": [
-"Planning with user stories",
-"Test-first programming",
-"Incremental design",
-"\"First in, best rest\" / \"last in, best rest\""
-],
-"a": [
-3
-],
-"e": "Not an XP practice; XP has 12 primary principles including planning with user stories, test-first, incremental design.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG068",
-"t": "2.7",
-"k": "fw",
-"q": "An XP team has had no defects reach end users for several releases. Which practices most likely led to this?",
-"o": [
-"Regular refactoring and daily deployment of an integrated code base",
-"Having real users test the product when it's released",
-"Moving team members around to different roles",
-"Ensuring the team does exactly what the scrum master says"
-],
-"a": [
-0
-],
-"e": "Continuous integration with automated regression tests plus regular refactoring catches and prevents defects.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1
-},
-{
-"id": "AG069",
-"t": "2.8",
-"k": "fw",
-"q": "The coach advises building slack into the sprint. What does this mean?",
-"o": [
-"Use the messaging service Slack to communicate as a team",
-"Allow the best performers to slack off as a reward",
-"Add a card for refactoring code that can be replaced if an emergency comes up",
-"Create a burn down chart and burn up chart together"
-],
-"a": [
-2
-],
-"e": "A refactoring card can be swapped out for an emergency card.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG070",
-"t": "2.8",
-"k": "mt",
-"q": "How do you ensure you can plan future sprints correctly?",
-"o": [
-"Find the best performer in the team",
-"Find your team's velocity over the next few sprints so you can set a sustainable pace",
-"Set a working group meeting to gain executive buy-in",
-"Create the project management plan and draw out the schedule in advance"
-],
-"a": [
-1
-],
-"e": "Velocity (average completed work per sprint) underpins sustainable planning.",
-"r": "PMBOK 8 · Schedule; measurement",
-"ag": 1
-},
-{
-"id": "AG071",
-"t": "1.3",
-"k": "pl",
-"q": "How will you embody \"individuals and interactions over processes and tools\"?",
-"o": [
-"Create ceremonies such as stand-up, iteration planning, demos/reviews, retrospectives that encourage team interaction",
-"Create a process for the team",
-"Ask the project sponsor to interact with the team by sharing some of their journey",
-"Ensure the tools the team has are state-of-the-art software"
-],
-"a": [
-0
-],
-"e": "Ceremonies are the vehicles for team interaction.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1
-},
-{
-"id": "AG072",
-"t": "1.3",
-"k": "tm",
-"q": "What leadership style will you embody as agile lead?",
-"o": [
-"Servant leadership",
-"Directive leadership",
-"Visionary leadership",
-"Laissez-faire leadership"
-],
-"a": [
-0
-],
-"e": "Servant leadership is the primary agile leadership style.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG073",
-"t": "1.3",
-"k": "tm",
-"q": "Team members are despondent and skipping meetings. What will you do?",
-"o": [
-"Raise a risk in the risk register and ask the project sponsor to mitigate",
-"Have a coaching session with the team teaching the what and why behind agile ceremonies, and ensure each meeting has a clear outcome, time and agenda",
-"Cancel all meetings and write documentation",
-"Make decisions yourself and dictate them to the team"
-],
-"a": [
-1
-],
-"e": "Coaching plus structure keeps ceremonies valuable.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG074",
-"t": "1.3",
-"k": "tm",
-"q": "What is one thing you can change to move to a more servant leadership style?",
-"o": [
-"Ensure the executive team makes all the decisions",
-"Ensure stakeholders collectively agree on and share decisions",
-"Defer to the product owner and business for all decisions",
-"Find an extremely competent person and delegate all decisions to them"
-],
-"a": [
-1
-],
-"e": "Servant leadership fosters collective/shared decision-making.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG075",
-"t": "1.2",
-"k": "tm",
-"q": "Why object to a show-of-hands vote?",
-"o": [
-"Agile is about software; the team should use software to vote",
-"The decision may not go in your favor so it's best to do it yourself",
-"Decisions should take time to work through and not be voted on quickly",
-"By making decisions visible, team members may be influenced by others (especially executives) without discussion"
-],
-"a": [
-3
-],
-"e": "Anonymous voting (e.g., fist of five) lets people voice concerns without being swayed.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG076",
-"t": "2.1",
-"k": "tm",
-"q": "A team uses root cause analysis, revenue-focused features and daily deployment among its practices. Which agile method are these secondary practices typically associated with?",
-"o": [
-"Scrum",
-"Extreme programming",
-"Kanban",
-"Iteration planning"
-],
-"a": [
-1
-],
-"e": "These are among XP's 14 secondary practices.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG077",
-"t": "2.1",
-"k": "fw",
-"q": "Which FDD core engineering practices will the team start with?",
-"o": [
-"Feature releases, feature celebrations and feature iterations",
-"Developing by feature, feature teams, and visibility of progress and results",
-"Finding features, developing features, testing features",
-"Ensuring executive features are allocated and developed"
-],
-"a": [
-1
-],
-"e": "FDD's core engineering practices include developing by feature, feature teams and visibility.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG078",
-"t": "2.1",
-"k": "fw",
-"q": "What FDD practice can the team add next?",
-"o": [
-"Ask the product owner for more features in the backlog",
-"Hold a retrospective",
-"Incorporate configuration management and individual class ownership",
-"Send key representatives to the scrum of scrums"
-],
-"a": [
-2
-],
-"e": "Configuration management, individual class ownership and domain object modeling are additional FDD engineering practices.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG079",
-"t": "3.7",
-"k": "fw",
-"q": "Executive wants to \"test and learn\" FDD. What does this mean?",
-"o": [
-"Rely on previous feature designs",
-"Feature certain abilities and showcase them to other teams",
-"Enjoy working with agile in an agile organization",
-"Trial developing an overall model, then planning, designing and building by those features"
-],
-"a": [
-3
-],
-"e": "FDD starts with an overall model, then plans/designs/builds by feature.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1
-},
-{
-"id": "AG080",
-"t": "2.9",
-"k": "fw",
-"q": "Kanban story cards that provide an increment of value are:",
-"o": [
-"A primary driver of executive behavior",
-"A primary measure of progress",
-"A primary way to pay for the cost of an agile team",
-"A primary enabler of people's engagement"
-],
-"a": [
-1
-],
-"e": "Making progress visible is the key to kanban and improves engagement.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG081",
-"t": "1.2",
-"k": "tm",
-"q": "What does a thumb sideways mean in a vote?",
-"o": [
-"The team member doesn't mind about the decision either way",
-"The team member has a concern or conflict that needs further discussion",
-"The team member defers to the executive sponsor",
-"The decision is outside the team member's expertise and they choose not to vote"
-],
-"a": [
-1
-],
-"e": "Sideways = concern/conflict requiring discussion.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG082",
-"t": "1.4",
+"id": "AN036",
+"t": "1.8",
 "k": "st",
-"q": "Why involve all stakeholders in decision-making?",
+"q": "Managers keep asking the team for status updates by email. The team loses focus answering them. What should the project manager do?",
 "o": [
-"So you can keep an eye on what they're doing",
-"So business representatives can report back to their managers",
-"So the team feels important with lots of stakeholders present",
-"So project stakeholders don't reject a decision that wasn't theirs"
+"Assign one team member to answer status emails every afternoon",
+"Make progress visible on an information radiator, such as a board or dashboard, and point managers to it",
+"Ask managers to send their questions only on Fridays",
+"Send managers a detailed weekly status report prepared by the project manager, with a summary per team member, so they stop emailing the developers for updates"
+],
+"a": [
+1
+],
+"e": "Information radiators make status available to anyone at any time, which reduces interruptions and increases transparency.",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
+"ag": 1
+},
+{
+"id": "AN037",
+"t": "1.8",
+"k": "st",
+"q": "The project manager wants the team to benefit from overhearing each other's conversations and solving problems faster. What should they encourage?",
+"o": [
+"Daily written summaries of each person's work",
+"Individual offices so that people can concentrate",
+"A shared chat channel, used only for urgent questions, with notifications turned on for everyone",
+"Co-location in a shared team space with visible boards"
 ],
 "a": [
 3
 ],
-"e": "Involvement gives ownership and buy-in.",
-"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG083",
-"t": "1.4",
-"k": "tm",
-"q": "How do you ensure stakeholders stay engaged?",
-"o": [
-"Remove any team member who is not engaged",
-"Give extra work to better engaged team members",
-"Ensure visibility, transparency and progress of the work through charts and information in the common team area",
-"Offer a promotion to the most engaged team member"
-],
-"a": [
-2
-],
-"e": "Visible progress via information radiators maintains engagement.",
-"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
+"e": "Co-location enables osmotic communication: people pick up useful information from conversations around them and help each other quickly.",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1
 },
 {
-"id": "AG084",
-"t": "2.4",
-"k": "fw",
-"q": "An agile team of eight people is working on a large deliverable, and a manager asks why the team is not bigger. What is the best explanation?",
+"id": "AN038",
+"t": "2.1",
+"k": "lc",
+"q": "A bank will replace its loan approval software. Regulations are stable, but users are unsure how the new screens should work. Which delivery approach fits BEST?",
 "o": [
-"The agile methodology is being trialled as a cross-discipline self-forming team",
-"One person was selected for each role necessary and no more",
-"Agile methods recommend the delivery team to be 12 or fewer members",
-"The organization has a hiring freeze"
+"Predictive for the whole project, with all regulatory requirements and every screen specified and approved by users before any development starts",
+"Hybrid: predictive planning for regulatory requirements and iterative delivery with user feedback for the screens",
+"Adaptive for the whole project, with regulatory requirements discovered sprint by sprint",
+"Iterative prototypes only, with a single release at the end after all users approve"
+],
+"a": [
+1
+],
+"e": "Stable, known parts suit predictive control; uncertain parts benefit from iteration. Hybrid tailoring uses each where it fits.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1
+},
+{
+"id": "AN039",
+"t": "2.1",
+"k": "lc",
+"q": "A team is building a new mobile game for a market it does not know. Requirements will change after every user test. Which approach fits BEST?",
+"o": [
+"Predictive, with a detailed design approved before any coding starts",
+"Incremental with fixed requirements, delivering one complete and fully specified game level at a time",
+"Iterative with a single release after the final prototype is approved",
+"Agile, delivering small increments frequently and adapting the backlog to user feedback"
+],
+"a": [
+3
+],
+"e": "High uncertainty and frequent learning call for an approach that is both iterative and incremental: agile.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1
+},
+{
+"id": "AN040",
+"t": "2.1",
+"k": "lc",
+"q": "An organization builds a new office. The design is fixed, the procedures are well known and late changes are very costly. Which life cycle fits BEST?",
+"o": [
+"Predictive, with detailed planning and formal change control",
+"Agile, with two-week sprints and a product backlog",
+"Iterative, with repeated prototypes of the building",
+"Kanban, with continuous flow of construction tasks"
+],
+"a": [
+0
+],
+"e": "Well-defined work with costly late changes suits a predictive life cycle.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1
+},
+{
+"id": "AN041",
+"t": "2.1",
+"k": "fw",
+"q": "A support team receives a continuous stream of requests with different sizes and urgency. Fixed sprints keep being disrupted. What should the project manager suggest?",
+"o": [
+"Increase the sprint length to four weeks so that the incoming requests can be absorbed in each sprint",
+"Freeze all new requests until the current sprint ends",
+"Use a Kanban flow with WIP limits and classes of service for urgent items",
+"Create a separate team for every type of request"
 ],
 "a": [
 2
 ],
-"e": "12 or fewer (typically 3–9) keeps communication channels small.",
+"e": "Continuous, unpredictable demand fits a flow-based approach like Kanban, where WIP limits and service classes manage priority without fixed sprints.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1
+},
+{
+"id": "AN042",
+"t": "2.1",
+"k": "fw",
+"q": "Eight agile teams work on one large product. Their sprints are not aligned and integration problems appear late. What should the project manager suggest?",
+"o": [
+"Ask each team to keep its own sprint calendar and integrate its work only once, at the end of the release, with a dedicated integration test phase",
+"Apply a scaling approach: common cadence, joint planning and a single integrated increment each sprint",
+"Merge the eight teams into one large team with one daily stand-up",
+"Assign an integration manager who tests all teams' work at the end"
+],
+"a": [
+1
+],
+"e": "Scaling frameworks such as SAFe or LeSS synchronize cadence, plan together and integrate continuously so problems surface early.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1
+},
+{
+"id": "AN043",
+"t": "2.1",
+"k": "lc",
+"q": "A company mandates its standard 60-page plan template for every project, including a small four-week agile pilot. What should the project manager do?",
+"o": [
+"Complete the full 60-page template, since it is mandatory, and update it after every sprint so that the PMO always has a current version",
+"Ignore the template and work without any plan",
+"Ask the sponsor to cancel the pilot until the template is updated",
+"Propose a tailored, lighter plan to the PMO that keeps the information governance really needs"
+],
+"a": [
+3
+],
+"e": "Tailoring adapts process to the project's size and approach, agreed with governance, rather than ignoring or blindly following the template.",
+"r": "PMBOK 8 · Tailoring",
+"ag": 1
+},
+{
+"id": "AN044",
+"t": "2.1",
+"k": "lc",
+"q": "In a hybrid project, the hardware is built with a predictive plan and the software in sprints. The software team needs a hardware interface earlier than planned. What should the project manager do?",
+"o": [
+"Analyze the dependency with both teams and adjust the plans, using change control for the predictive part",
+"Ask the software team to wait for the hardware milestone",
+"Ask the hardware team to switch to sprints so that both use the same cadence",
+"Let the software team build the hardware interface itself, without telling the hardware team, so the sprint plan stays on track"
+],
+"a": [
+0
+],
+"e": "Hybrid projects need explicit management of dependencies between parts; changes to the predictive baseline still follow change control.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1
+},
+{
+"id": "AN045",
+"t": "2.1",
+"k": "fw",
+"q": "A team using Scrum wants to deliver small fixes to production several times a day instead of only at the end of the sprint. What should the project manager say?",
+"o": [
+"This breaks Scrum, since increments may only be released after the product owner accepts them at the sprint review",
+"Releases must wait for the product owner's approval at the end of each sprint",
+"Releasing done increments during the sprint is allowed; the sprint review still inspects the outcome",
+"Continuous delivery is only possible if the team abandons Scrum for Kanban"
+],
+"a": [
+2
+],
+"e": "An increment can be released whenever it is done. The sprint review is an inspection event, not a release gate.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1
+},
+{
+"id": "AN046",
+"t": "2.2",
+"k": "pl",
+"q": "The product owner adds large, vague items such as 'improve reporting' to the top of the backlog. The team cannot plan them. What should the project manager do?",
+"o": [
+"Ask the team to estimate the vague items as they are, using large point values, so that sprint planning stays on schedule and the details can be clarified during the sprint",
+"Help the product owner refine them with the team into smaller stories with acceptance criteria before planning",
+"Move the vague items to the bottom of the backlog",
+"Ask the sponsor to write detailed specifications for each item"
+],
+"a": [
+1
+],
+"e": "Items at the top of the backlog should be small, clear and testable. Regular refinement with the team makes them ready.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN047",
+"t": "2.2",
+"k": "pl",
+"q": "A story says: 'As a user, I want the search to be fast.' The team cannot agree when it is done. What should happen?",
+"o": [
+"Accept the story when the testers feel the search is fast enough, since speed is subjective and can only be judged once the feature is built",
+"Remove the story, since performance cannot be specified in agile",
+"Ask the developers to decide what fast means after building it",
+"Refine it with the product owner into measurable acceptance criteria, such as results in under two seconds"
+],
+"a": [
+3
+],
+"e": "Acceptance criteria must be testable. A measurable threshold turns a vague wish into something the team can build and verify.",
+"r": "PMBOK 8 · Scope · Validate Scope",
+"ag": 1
+},
+{
+"id": "AN048",
+"t": "2.2",
+"k": "pl",
+"q": "Stories often enter sprints without acceptance criteria or with open dependencies, and they roll over. What should the team agree?",
+"o": [
+"A definition of ready that stories must meet before they are pulled into a sprint",
+"A longer sprint, so that the team has enough time to clarify each story with the product owner during the sprint",
+"A rule that the product owner writes all acceptance criteria during the sprint",
+"A rule that unfinished stories are always accepted at the sprint review"
+],
+"a": [
+0
+],
+"e": "A definition of ready keeps unclear or blocked work out of the sprint, reducing rollovers.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN049",
+"t": "2.2",
+"k": "pl",
+"q": "During a sprint, a stakeholder asks a developer directly to add a small extra field to a form. What should happen?",
+"o": [
+"The developer adds the field, since it is small, takes less than an hour and keeps an important stakeholder satisfied",
+"The project manager raises a formal change request to the CCB",
+"The developer directs the stakeholder to the product owner, who decides whether and when it enters the backlog",
+"The team adds it to the current sprint and removes nothing else"
+],
+"a": [
+2
+],
+"e": "Changes go through the product owner and the backlog. Adding work quietly undermines the sprint goal and transparency.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN050",
+"t": "2.2",
+"k": "pl",
+"q": "A feature is too large to finish in one sprint. How should the team handle it?",
+"o": [
+"Start it in this sprint and continue it in the next, showing partial work at the review",
+"Split it into smaller stories that each deliver usable value and fit in a sprint",
+"Extend this sprint until the feature is finished",
+"Move it to a separate hardening sprint at the end of the release"
+],
+"a": [
+1
+],
+"e": "Splitting into thin vertical slices delivers value each sprint and keeps the cadence intact.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN051",
+"t": "2.2",
+"k": "pl",
+"q": "At the sprint review, the product owner rejects a story because it does not meet one acceptance criterion. What should happen to the story?",
+"o": [
+"It is marked done, since most of the criteria were met",
+"It is removed from the backlog, since it failed the review",
+"The team fixes the missing criterion right after the review and marks the story as done in the same sprint",
+"It returns to the product backlog, and the product owner decides when the remaining work is done"
+],
+"a": [
+3
+],
+"e": "Work that does not meet the definition of done is not done; it returns to the backlog for the product owner to prioritize.",
+"r": "PMBOK 8 · Scope · Validate Scope",
+"ag": 1
+},
+{
+"id": "AN052",
+"t": "2.2",
+"k": "pl",
+"q": "The backlog has grown to 600 items, many outdated, and refinement sessions waste time. What should the project manager help the product owner do?",
+"o": [
+"Regularly remove or merge outdated items and keep only the near-term items detailed",
+"Refine all 600 items in detail so that the backlog is complete and nothing is forgotten later",
+"Freeze the backlog and stop accepting new items",
+"Split the backlog into one backlog per stakeholder group"
+],
+"a": [
+0
+],
+"e": "A healthy backlog is ordered, pruned and detailed only near the top. Detailing everything creates waste.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN053",
+"t": "2.3",
+"k": "pl",
+"q": "Two features compete for the next sprint. One brings high value with low effort; the other is a stakeholder favourite with low value and high effort. How should the product owner decide?",
+"o": [
+"Start with the stakeholder favourite to protect the relationship",
+"Start with the higher-effort feature, since it carries more risk",
+"Use a value-versus-effort comparison and start with the high-value, low-effort feature",
+"Ask the team to vote on the feature they prefer to build"
+],
+"a": [
+2
+],
+"e": "Value-based ordering, considering cost and risk, maximizes the value delivered per sprint.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1
+},
+{
+"id": "AN054",
+"t": "2.3",
+"k": "pl",
+"q": "A start-up is not sure customers will pay for its new service. It has budget for three months. What should the team deliver first?",
+"o": [
+"A minimum viable product that tests the key assumption with real customers",
+"A complete, polished product with every planned feature, so customers judge the full service",
+"A detailed market study before any development",
+"A prototype shown only to investors"
+],
+"a": [
+0
+],
+"e": "An MVP tests the riskiest assumption with real users early, so the team learns before spending the whole budget.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1
+},
+{
+"id": "AN055",
+"t": "2.3",
+"k": "pl",
+"q": "Stakeholders cannot agree which features are essential for the first release. Which technique helps them prioritize together?",
+"o": [
+"Delivering the features in the order they were requested",
+"Asking the team to choose the features that are easiest and quickest to build first",
+"Including all features and extending the release date",
+"MoSCoW: classifying features as must, should, could and won't have this time"
+],
+"a": [
+3
+],
+"e": "MoSCoW makes trade-offs explicit and helps stakeholders agree on what the release must contain.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN056",
+"t": "2.3",
+"k": "pl",
+"q": "Analytics show customers rarely use half of the features delivered in the last releases. What should the project manager do?",
+"o": [
+"Ask the team to improve the design of the unused features",
+"Work with the product owner to validate assumptions with users before building, and reorder the backlog by measured value",
+"Remove all unused features immediately",
+"Continue with the approved roadmap, since the features were agreed, and measure usage again after the next three releases"
+],
+"a": [
+1
+],
+"e": "Value must be validated, not assumed. Usage data and user validation should drive what gets built next.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1
+},
+{
+"id": "AN057",
+"t": "2.3",
+"k": "pl",
+"q": "The team proposes to build a risky integration in the last sprint because its business value is low. What should the project manager recommend?",
+"o": [
+"Keep the integration in the last sprint, since the backlog is ordered by business value only and risk is the team's concern",
+"Remove the integration from scope to eliminate the risk",
+"Consider risk when ordering the backlog and tackle the integration, or a spike on it, early",
+"Add a buffer sprint at the end in case the integration fails"
+],
+"a": [
+2
+],
+"e": "A risk-adjusted backlog brings risky work forward so problems surface while there is time to respond.",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
+"ag": 1
+},
+{
+"id": "AN058",
+"t": "2.3",
+"k": "pl",
+"q": "A product owner wants to wait until all features are complete before releasing anything to users. What should the project manager advise?",
+"o": [
+"Release valuable increments early to start delivering benefits and gather feedback",
+"Agree with the product owner, since a complete release creates a better first impression with users",
+"Release only to internal testers until the final sprint",
+"Release only after the sponsor signs off the full scope"
+],
+"a": [
+0
+],
+"e": "Early, frequent releases deliver value sooner and reduce the risk of building the wrong thing.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1
+},
+{
+"id": "AN059",
+"t": "2.4",
+"k": "tm",
+"q": "A team of 14 people finds its stand-ups and planning slow and unfocused. What should the project manager consider?",
+"o": [
+"Shorten each event so that the large group finishes on time, and limit who may speak in each event",
+"Add a second facilitator to manage the large group",
+"Hold events only once a week to save time",
+"Split into two smaller cross-functional teams that coordinate on one backlog"
+],
+"a": [
+3
+],
+"e": "Smaller teams communicate better; splitting into cross-functional teams with coordination keeps one product focus.",
 "r": "PMBOK 8 · Resources",
 "ag": 1
 },
 {
-"id": "AG085",
+"id": "AN060",
 "t": "2.4",
 "k": "tm",
-"q": "What is a t-shaped person?",
+"q": "A team often waits for a database specialist from another department, and work stalls. What should the project manager do?",
 "o": [
-"A person with flat knowledge up top and long knowledge down the bottom",
-"A person with a wide range of general skills and one deep skill or knowledge area",
-"A person with a wide range of leadership skills",
-"A person with more contacts in management layers and a few in the team layer"
+"Add the waiting time to every estimate",
+"Work with the specialist's manager to bring the skill into the team, and encourage others to build basic database skills",
+"Ask the team to skip database tasks until the specialist is available",
+"Escalate each delay to the sponsor"
 ],
 "a": [
 1
 ],
-"e": "T-shaped = generalizing specialist (broad skills + one deep specialty).",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
+"e": "Cross-functional teams minimize external dependencies; T-shaped skills reduce single points of failure.",
+"r": "PMBOK 8 · Resources",
+"ag": 1
 },
 {
-"id": "AG086",
-"t": "1.1",
-"k": "mf",
-"q": "What did the agile manifesto value?",
+"id": "AN061",
+"t": "2.4",
+"k": "tm",
+"q": "When forming a new agile team, which type of member should the project manager look for?",
 "o": [
-"Individuals and interactions over processes and tools",
-"Executive reporting over bottom-up reporting",
-"Scrum masters over project managers",
-"Doing the work over reviewing the work"
+"Specialists who focus only on their own discipline, so that each skill is covered by an expert",
+"Managers who can supervise the work of others",
+"T-shaped people with deep skill in one area and the ability to help in others",
+"Generalists with no deep skill in any area"
+],
+"a": [
+2
+],
+"e": "T-shaped members combine depth with breadth, so the team can swarm on work and cover gaps.",
+"r": "PMBOK 8 · Resources",
+"ag": 1
+},
+{
+"id": "AN062",
+"t": "2.5",
+"k": "pl",
+"q": "A buyer wants an external agile team to build a product whose scope will evolve. What contract approach fits BEST?",
+"o": [
+"A contract that fixes time and cost per increment and allows the backlog to be reprioritized",
+"A firm fixed-price contract for a fully specified scope",
+"A time-and-materials contract with no cap and no reporting",
+"A contract that pays only after the whole product is accepted"
 ],
 "a": [
 0
 ],
-"e": "One of the four core values.",
+"e": "Agile contracts keep flexibility in scope while controlling cost, for example by fixing increments and allowing reprioritization.",
+"r": "PMBOK 8 · Procurement",
+"ag": 1
+},
+{
+"id": "AN063",
+"t": "2.5",
+"k": "pl",
+"q": "An agile vendor asks the buyer's product owner to attend every sprint review, but the buyer wants only a final acceptance at the end. What should the project manager recommend?",
+"o": [
+"Agree to final acceptance only, since the contract defines the deliverables",
+"Ask the vendor to send written reports instead of reviews",
+"Recommend the buyer attends reviews so feedback shapes the product and acceptance risk drops",
+"Ask the vendor to deliver the full product earlier to allow more acceptance time"
+],
+"a": [
+2
+],
+"e": "Customer collaboration through regular reviews reduces the risk of a late mismatch between what is built and what is needed.",
+"r": "PMBOK 8 · Procurement",
+"ag": 1
+},
+{
+"id": "AN064",
+"t": "2.6",
+"k": "pl",
+"q": "Leadership funds an agile product quarterly and asks how it will know whether the money is well spent. What should the project manager propose?",
+"o": [
+"Reporting the percentage of the budget spent each month",
+"Reporting the team's velocity and story points completed each quarter against the original estimate",
+"Reporting the number of features delivered per quarter",
+"Reviewing value delivered against cost each quarter, with evidence such as usage and outcomes"
+],
+"a": [
+3
+],
+"e": "Incremental funding should follow evidence of value; output or spending alone does not show whether money is well spent.",
+"r": "PMBOK 8 · Finance",
+"ag": 1
+},
+{
+"id": "AN065",
+"t": "2.6",
+"k": "pl",
+"q": "An agile team has a stable cost per sprint. Leadership asks how much the remaining 120 story points will cost. Velocity is about 30 points. What is a reasonable forecast?",
+"o": [
+"About 2 sprints of cost, since the team can work faster at the end",
+"About 4 sprints of cost, refined as velocity and scope change",
+"About 12 sprints of cost, one sprint per 10 points",
+"It is impossible to forecast cost in agile"
+],
+"a": [
+1
+],
+"e": "120 ÷ 30 ≈ 4 sprints; with a stable cost per sprint, cost can be forecast and updated as velocity or scope changes.",
+"r": "PMBOK 8 · Finance",
+"ag": 1
+},
+{
+"id": "AN066",
+"t": "2.7",
+"k": "mt",
+"q": "Defects keep reaching production even though a test phase runs at the end of each release. What should the team change?",
+"o": [
+"Build quality in: automated tests, continuous integration and testing within every sprint",
+"Extend the test phase at the end of each release",
+"Add more testers to the end-of-release test phase and extend it by two weeks to catch every defect",
+"Ask users to report defects faster after release"
+],
+"a": [
+0
+],
+"e": "Quality is built in, not inspected at the end. Testing continuously within each sprint catches defects early, when they are cheaper to fix.",
+"r": "PMBOK 8 · Principle Embed Quality",
+"ag": 1
+},
+{
+"id": "AN067",
+"t": "2.7",
+"k": "mt",
+"q": "Story estimates keep growing because each change breaks old code in unexpected places. What is the MOST likely cause, and what should the team do?",
+"o": [
+"Poor estimating; use a different estimating technique",
+"Low velocity; add more developers to the team",
+"Technical debt; make it visible and plan regular refactoring in the backlog",
+"Changing requirements; freeze the scope until the release so that the code stops breaking"
+],
+"a": [
+2
+],
+"e": "Growing effort and fragile code point to technical debt. Making it visible and refactoring regularly restores a sustainable pace.",
+"r": "PMBOK 8 · Principle Embed Quality",
+"ag": 1
+},
+{
+"id": "AN068",
+"t": "2.7",
+"k": "mt",
+"q": "Developers integrate their code only once a week, and every integration takes a full day to fix. What should the team adopt?",
+"o": [
+"A dedicated integration specialist who merges everyone's code once a week and fixes all conflicts",
+"Longer sprints so that integration happens less often",
+"A code freeze two days before each integration",
+"Continuous integration with automated builds and tests several times a day"
+],
+"a": [
+3
+],
+"e": "Integrating small changes frequently, with automated tests, finds conflicts early when they are small and easy to fix.",
+"r": "PMBOK 8 · Principle Embed Quality",
+"ag": 1
+},
+{
+"id": "AN069",
+"t": "2.7",
+"k": "mt",
+"q": "A developer wants to write the test for a function before writing the function itself. Which practice is this?",
+"o": [
+"Behaviour-driven acceptance testing",
+"Test-driven development",
+"Exploratory testing",
+"Regression testing"
+],
+"a": [
+1
+],
+"e": "Test-driven development writes a failing test first, then the code to pass it, then refactors.",
+"r": "PMBOK 8 · Principle Embed Quality",
+"ag": 1
+},
+{
+"id": "AN070",
+"t": "2.7",
+"k": "mt",
+"q": "Security tests are only run once a year, and issues found in production are costly. What should the agile team do?",
+"o": [
+"Add security checks to the definition of done so they run for every increment",
+"Run the annual security test twice a year",
+"Ask the security team to approve each release at the end",
+"Log the issues as technical debt and fix them in a later release"
+],
+"a": [
+0
+],
+"e": "Including security in the definition of done makes it part of every increment instead of a late, expensive inspection.",
+"r": "PMBOK 8 · Principle Embed Quality",
+"ag": 1
+},
+{
+"id": "AN071",
+"t": "2.8",
+"k": "pl",
+"q": "The team's last three sprint velocities were 18, 22 and 20 points. How many points should the team plan for the next sprint?",
+"o": [
+"25 points, to push the team to improve",
+"18 points, using the lowest value to be safe",
+"About 20 points, based on the average, adjusted for known capacity changes",
+"As many points as the product owner needs for the release, so the release date can be protected"
+],
+"a": [
+2
+],
+"e": "Average velocity, adjusted for capacity such as holidays, is the best basis for a realistic sprint commitment.",
+"r": "PMBOK 8 · Schedule; measurement",
+"ag": 1
+},
+{
+"id": "AN072",
+"t": "2.8",
+"k": "pl",
+"q": "The team must estimate a feature in a technology nobody has used before. What should it do first?",
+"o": [
+"Run a time-boxed spike to learn enough to estimate",
+"Estimate the feature as large and start building it",
+"Ask the product owner to estimate it",
+"Copy the estimate of a similar feature from another company"
+],
+"a": [
+0
+],
+"e": "A spike is a time-boxed investigation that reduces uncertainty so the team can estimate with more confidence.",
+"r": "PMBOK 8 · Estimating",
+"ag": 1
+},
+{
+"id": "AN073",
+"t": "2.8",
+"k": "pl",
+"q": "Team members find it hard to estimate stories in hours and argue over small differences. What should the project manager suggest?",
+"o": [
+"Estimate in days instead of hours, to allow more variation, and let the most senior developer decide",
+"Let the most experienced developer estimate alone",
+"Skip estimating and start the stories in backlog order",
+"Use relative sizing, such as story points or T-shirt sizes, comparing stories with each other"
+],
+"a": [
+3
+],
+"e": "Relative sizing is faster and avoids false precision; teams are better at comparing work than predicting hours.",
+"r": "PMBOK 8 · Estimating",
+"ag": 1
+},
+{
+"id": "AN074",
+"t": "2.8",
+"k": "pl",
+"q": "The product owner wants to know when the remaining 150 points of the release backlog will be done. Average velocity is 25 points per two-week sprint. What should the project manager answer?",
+"o": [
+"In about 3 sprints, assuming the team can increase velocity",
+"In about 6 sprints, or roughly 12 weeks, updated each sprint as velocity and scope change",
+"In about 12 sprints, since estimates are uncertain",
+"It cannot be forecast until all stories are finished"
+],
+"a": [
+1
+],
+"e": "150 ÷ 25 = 6 sprints (≈12 weeks). The forecast should be updated each sprint as actual velocity and scope evolve.",
+"r": "PMBOK 8 · Schedule; measurement",
+"ag": 1
+},
+{
+"id": "AN075",
+"t": "2.8",
+"k": "pl",
+"q": "A sprint has started, and a developer finds that a story is twice as big as estimated. What should happen?",
+"o": [
+"Extend the sprint so the story can be finished",
+"Ask the team to work overtime to finish it",
+"Raise it with the team and product owner to adjust the sprint plan while protecting the sprint goal",
+"Leave the plan as it is, keep working on the story, and explain the delay at the sprint review"
+],
+"a": [
+2
+],
+"e": "New information is raised early; the team and product owner adapt the sprint backlog while keeping the sprint goal intact.",
+"r": "PMBOK 8 · Schedule",
+"ag": 1
+},
+{
+"id": "AN076",
+"t": "2.9",
+"k": "mt",
+"q": "A sprint burndown chart has been flat for four days in the middle of the sprint. What should the project manager do FIRST?",
+"o": [
+"Ask the team what is blocking progress and help remove it",
+"Add more stories to the sprint so that the burndown line starts moving down again",
+"Extend the sprint by four days",
+"Report the delay to the sponsor"
+],
+"a": [
+0
+],
+"e": "A flat burndown signals that work is stuck. The first step is to find and remove the blocker with the team.",
+"r": "PMBOK 8 · Figure Burnup Chart",
+"ag": 1
+},
+{
+"id": "AN077",
+"t": "2.9",
+"k": "mt",
+"q": "A release burnup shows completed work rising steadily, but the total scope line keeps rising faster. What does this indicate?",
+"o": [
+"The team's velocity is too low and must be increased",
+"The team is estimating stories too high",
+"The release will finish earlier than planned",
+"Scope is growing faster than the team delivers, so the date or scope must be discussed"
+],
+"a": [
+3
+],
+"e": "A burnup separates progress from scope change. Scope growing faster than delivery means the release will not converge without a decision.",
+"r": "PMBOK 8 · Figure Burnup Chart",
+"ag": 1
+},
+{
+"id": "AN078",
+"t": "2.9",
+"k": "mt",
+"q": "On a Kanban board, the 'testing' column is always full while development waits. Lead time is increasing. What should the team do?",
+"o": [
+"Add more developers to the team so that more finished work enters the testing column each day",
+"Respect the WIP limit on testing and have developers help clear the testing queue",
+"Remove the WIP limit on testing so more items fit",
+"Skip testing for low-risk items"
+],
+"a": [
+1
+],
+"e": "A full column is a bottleneck. Limiting WIP and swarming on the bottleneck improves flow and lead time.",
+"r": "PMBOK 8 · Schedule; measurement",
+"ag": 1
+},
+{
+"id": "AN079",
+"t": "2.9",
+"k": "mt",
+"q": "A Kanban team without sprints is asked when a new request will be delivered. What data is MOST useful to answer?",
+"o": [
+"Story points completed per sprint",
+"The number of team members",
+"Historical cycle time and throughput, giving a forecast range",
+"The percentage of the backlog completed so far, compared with the time already spent"
+],
+"a": [
+2
+],
+"e": "Flow teams forecast from cycle time and throughput, which describe how long items actually take and how many finish per period.",
+"r": "PMBOK 8 · Schedule; measurement",
+"ag": 1
+},
+{
+"id": "AN080",
+"t": "2.9",
+"k": "mt",
+"q": "A cumulative flow diagram shows the 'in progress' band widening week after week. What should the project manager suggest?",
+"o": [
+"Stop starting new work and focus on finishing items in progress, with tighter WIP limits",
+"Start more items in parallel to use the team's capacity",
+"Add a new column to the board for items waiting",
+"Extend the deadline to reflect the larger amount of work that is now in progress"
+],
+"a": [
+0
+],
+"e": "A widening WIP band means work enters faster than it finishes. Limiting WIP and finishing work restores flow.",
+"r": "PMBOK 8 · Schedule; measurement",
+"ag": 1
+},
+{
+"id": "AN081",
+"t": "3.1",
+"k": "st",
+"q": "An agile team keeps waiting a month for steering committee approval of small changes to its release plan. What should the project manager propose?",
+"o": [
+"Stop informing the steering committee about release plan changes",
+"Agree with governance which decisions the product owner can take within set limits, and escalate only larger changes",
+"Ask the steering committee to meet every day during the release",
+"Freeze the release plan so that no approvals are needed"
+],
+"a": [
+1
+],
+"e": "Lean governance delegates decisions within clear thresholds and keeps escalation for changes beyond them.",
+"r": "PMBOK 8 · Governance",
+"ag": 1
+},
+{
+"id": "AN082",
+"t": "3.1",
+"k": "st",
+"q": "A regulated company starts its first agile project. Auditors need to see who approved each release. What should the project manager set up?",
+"o": [
+"Formal phase gates with a full document package for every sprint",
+"No extra records, since agile values working software over documentation",
+"A single approval by the sponsor at the end of the project",
+"A lightweight record of release decisions and approvals that fits the team's cadence"
+],
+"a": [
+3
+],
+"e": "Agile does not remove governance. Lightweight, traceable approvals meet audit needs without slowing every sprint.",
+"r": "PMBOK 8 · Governance",
+"ag": 1
+},
+{
+"id": "AN083",
+"t": "3.1",
+"k": "st",
+"q": "A programme runs both agile and predictive projects. Leadership wants a consistent view of progress. What should the project manager propose?",
+"o": [
+"Agree a small set of outcome-based measures that both kinds of project can report",
+"Require the agile teams to report earned value, CPI and SPI each month, like the predictive projects",
+"Require predictive projects to report velocity like the agile teams",
+"Report each project in its own format and let leadership compare them"
+],
+"a": [
+0
+],
+"e": "Outcome-based measures give leadership a comparable view without forcing one approach's metrics onto the other.",
+"r": "PMBOK 8 · Governance",
+"ag": 1
+},
+{
+"id": "AN084",
+"t": "3.3",
+"k": "pl",
+"q": "In the middle of a sprint, the sponsor asks the team to switch to an urgent new feature. The sprint goal is still valid. What should happen?",
+"o": [
+"The team switches immediately, since the sponsor is the most senior stakeholder",
+"The team works overtime to deliver both the sprint goal and the new feature",
+"The product owner adds the feature to the product backlog and orders it, usually for the next sprint",
+"The project manager raises a formal change request to the change control board"
+],
+"a": [
+2
+],
+"e": "The sprint goal is protected; new work goes through the product owner and the backlog. Only the product owner can cancel a sprint if the goal becomes obsolete.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1
+},
+{
+"id": "AN085",
+"t": "3.3",
+"k": "pl",
+"q": "A new regulation makes the current sprint goal obsolete. What can happen?",
+"o": [
+"The product owner can cancel the sprint, and the team replans with the new priority",
+"The team must finish the sprint as planned, since sprints cannot be changed once they have started",
+"The project manager extends the sprint to include the regulation",
+"The team continues and addresses the regulation in the next release"
+],
+"a": [
+0
+],
+"e": "When the sprint goal becomes obsolete, the product owner may cancel the sprint so the team can replan.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1
+},
+{
+"id": "AN086",
+"t": "3.3",
+"k": "pl",
+"q": "In a hybrid project, a change to the agile part would move a contractual milestone of the predictive part. How should it be handled?",
+"o": [
+"Only through the backlog, since the change started in the agile part",
+"Through the backlog for the agile part and through formal change control for the milestone impact",
+"Only through formal change control, since the contract is affected",
+"By asking the vendor to absorb the change informally"
+],
+"a": [
+1
+],
+"e": "Each part keeps its own change mechanism; impacts on baselined or contracted elements still need formal change control.",
+"r": "PMBOK 8 · Governance · Assess and Implement Changes",
+"ag": 1
+},
+{
+"id": "AN087",
+"t": "3.4",
+"k": "tm",
+"q": "In the stand-up, a developer says she has been blocked for two days waiting for test data from another team. What should the project manager do?",
+"o": [
+"Ask her to keep waiting and work on documentation meanwhile",
+"Record the blocker in the issue log for the weekly review",
+"Discuss the blocker in detail during the stand-up with the whole team",
+"Take ownership of removing the blocker right after the stand-up by working with the other team"
+],
+"a": [
+3
+],
+"e": "The stand-up surfaces blockers; the servant leader acts on them immediately afterwards rather than letting them wait.",
+"r": "PMBOK 8 · Impediments",
+"ag": 1
+},
+{
+"id": "AN088",
+"t": "3.4",
+"k": "tm",
+"q": "The same type of blocker, unclear environment access, appears in almost every sprint. What should the project manager do?",
+"o": [
+"Resolve each occurrence quickly when it is raised",
+"Add a buffer to every sprint to absorb the delay",
+"Look for the root cause with the team and the IT department and fix the underlying process",
+"Ask the team to stop raising this blocker in the stand-up, since it is already known to everyone"
+],
+"a": [
+2
+],
+"e": "Recurring impediments need root-cause action, not repeated quick fixes.",
+"r": "PMBOK 8 · Impediments",
+"ag": 1
+},
+{
+"id": "AN089",
+"t": "3.4",
+"k": "tm",
+"q": "Team members say they stopped raising blockers because 'nothing ever happens'. What should the project manager do?",
+"o": [
+"Make blockers visible on the board, act on each one and report back on what was done",
+"Remind the team that raising blockers is mandatory",
+"Collect blockers in a monthly report for management",
+"Ask the team to solve blockers on their own from now on, since they are a self-organizing team"
+],
+"a": [
+0
+],
+"e": "Trust comes from visible action. Showing blockers and reporting back on actions encourages people to raise them again.",
+"r": "PMBOK 8 · Impediments",
+"ag": 1
+},
+{
+"id": "AN090",
+"t": "3.4",
+"k": "tm",
+"q": "A story depends on an external API that is down. The provider gives no date for the fix. What should the team do?",
+"o": [
+"Stop all work on the sprint until the external API is available again, to avoid rework",
+"Make the blocker visible, escalate to the provider, and work on other valuable stories meanwhile",
+"Remove the story from the backlog permanently",
+"Build its own replacement for the external API"
+],
+"a": [
+1
+],
+"e": "Keep the blocker visible and escalated, and keep delivering value with other work instead of idling.",
+"r": "PMBOK 8 · Impediments",
+"ag": 1
+},
+{
+"id": "AN091",
+"t": "3.5",
+"k": "pl",
+"q": "Early in a project, the team identifies a high-risk integration with a legacy system. How should an agile team handle it?",
+"o": [
+"Record it in the risk register and review it at the end of the release",
+"Schedule the integration last so the team gains experience first",
+"Transfer the risk to the legacy system's owner",
+"Add risk-response work to the backlog and tackle the integration early"
+],
+"a": [
+3
+],
+"e": "Agile teams reduce risk by bringing high-risk work forward, as part of the backlog, so they learn early.",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
+"ag": 1
+},
+{
+"id": "AN092",
+"t": "3.5",
+"k": "pl",
+"q": "A business representative wants to understand the risks of a new feature before approving it. What could the team run?",
+"o": [
+"A pre-mortem, imagining the feature has failed and listing the reasons why",
+"A sprint retrospective on the previous feature, to see what went wrong last time",
+"A velocity review of the last three sprints",
+"A burndown analysis of the current sprint"
+],
+"a": [
+0
+],
+"e": "A pre-mortem surfaces risks by imagining failure in advance, which helps plan responses before work starts.",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
+"ag": 1
+},
+{
+"id": "AN093",
+"t": "3.5",
+"k": "pl",
+"q": "How are risks typically managed in an agile project?",
+"o": [
+"In a separate risk register reviewed only by the project manager, once a month, with the sponsor",
+"In a risk workshop held once at the start of the project",
+"Continuously, visible on the board or backlog, and discussed in planning, reviews and retrospectives",
+"By a dedicated risk manager outside the team"
+],
+"a": [
+2
+],
+"e": "Risk is everyone's responsibility in agile and is handled continuously through the backlog and events.",
+"r": "PMBOK 8 · Risk",
+"ag": 1
+},
+{
+"id": "AN094",
+"t": "3.5",
+"k": "pl",
+"q": "The team is unsure whether a new framework can handle the expected load. Choosing wrongly would be costly. What should it do?",
+"o": [
+"Choose the framework the team prefers and hope it performs well enough under the real load",
+"Run a short spike with a load test to reduce the uncertainty before committing",
+"Ask the vendor for written assurance and proceed",
+"Postpone the decision until the last sprint"
+],
+"a": [
+1
+],
+"e": "A spike buys information cheaply and early, reducing technical risk before a costly commitment.",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
+"ag": 1
+},
+{
+"id": "AN095",
+"t": "3.6",
+"k": "tm",
+"q": "Retrospectives produce many actions, but few are ever completed. What should the project manager do?",
+"o": [
+"Help the team choose one or two actions, give each an owner and add them to the backlog",
+"Ask the team to record even more actions in each retrospective",
+"Hold retrospectives less often to save time",
+"Ask management to enforce the completion of the actions"
+],
+"a": [
+0
+],
+"e": "Few, owned actions tracked in the backlog are more likely to be completed and reviewed.",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
+"ag": 1
+},
+{
+"id": "AN096",
+"t": "3.6",
+"k": "tm",
+"q": "Retrospectives have become routine and nobody speaks. What should the project manager try?",
+"o": [
+"Cancel retrospectives until the team asks for them",
+"Run the retrospective alone and send the agreed actions to the team by email after each sprint",
+"Shorten them to five minutes",
+"Vary the format, focus on one theme and make it safe to speak, for example with anonymous input"
+],
+"a": [
+3
+],
+"e": "Changing format and building safety re-engage a team; dropping retrospectives removes the improvement loop.",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
+"ag": 1
+},
+{
+"id": "AN097",
+"t": "3.6",
+"k": "mt",
+"q": "A defect keeps reappearing after being fixed. The team wants to find its underlying cause. Which technique fits BEST?",
+"o": [
+"A burndown chart",
+"Planning poker",
+"Five whys or a cause-and-effect (fishbone) diagram",
+"A MoSCoW prioritization of the possible causes"
+],
+"a": [
+2
+],
+"e": "Root-cause techniques such as five whys and fishbone diagrams find the underlying cause so the defect stops recurring.",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
+"ag": 1
+},
+{
+"id": "AN098",
+"t": "3.6",
+"k": "tm",
+"q": "A team believes a new code review tool could speed up delivery, but it is not sure. What is the agile way to decide?",
+"o": [
+"Adopt the tool for all teams immediately",
+"Run a time-boxed experiment, measure the effect and decide at a retrospective",
+"Ask the PMO to evaluate the tool for six months",
+"Reject the tool until another company in the industry proves that it works"
+],
+"a": [
+1
+],
+"e": "Agile improvement is empirical: small experiments, measured results, then a decision.",
+"r": "PMBOK 8 · Tailoring",
+"ag": 1
+},
+{
+"id": "AN099",
+"t": "3.7",
+"k": "st",
+"q": "An organization wants to move all teams to agile in one step next month. What should the project manager recommend?",
+"o": [
+"Treat the transition itself as an agile effort: start with pilots, learn and expand step by step",
+"Move all teams to agile at once, since a clear and fixed deadline creates commitment",
+"Wait until every team is fully trained before changing anything",
+"Let each team decide whether to adopt agile at all"
+],
+"a": [
+0
+],
+"e": "Agile adoption works best incrementally, learning from pilots and adapting, rather than as a big-bang mandate.",
+"r": "PMBOK 8 · Stakeholders; change",
+"ag": 1
+},
+{
+"id": "AN100",
+"t": "3.7",
+"k": "st",
+"q": "Middle managers resist an agile transformation because they fear losing control over their teams. What should the project manager do?",
+"o": [
+"Ask senior leadership to remove the managers who resist",
+"Exclude the managers from agile events to avoid interference, and let the teams work without them",
+"Keep the managers assigning tasks so they feel in control",
+"Involve the managers in shaping their new role, such as coaching, capacity planning and removing impediments"
+],
+"a": [
+3
+],
+"e": "People support what they help shape. Giving managers a clear, valuable new role reduces resistance.",
+"r": "PMBOK 8 · Stakeholders; change",
+"ag": 1
+},
+{
+"id": "AN101",
+"t": "1.1",
+"k": "mf",
+"q": "Which pair matches a value from the Agile Manifesto?",
+"o": [
+"Processes and tools over individuals and interactions",
+"Following a plan over responding to change",
+"Working software over comprehensive documentation",
+"Contract negotiation over customer collaboration"
+],
+"a": [
+2
+],
+"e": "The Manifesto values working software over comprehensive documentation. The items on the right still have value, but less than those on the left.",
 "r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG087",
-"t": "2.8",
-"k": "mt",
-"q": "The number of stories selected for an iteration is based on:",
+"id": "AN102",
+"t": "1.1",
+"k": "mf",
+"q": "How should the phrase 'responding to change over following a plan' be understood?",
 "o": [
-"What the scrum master says",
-"The team's velocity, which is the rate at which a team can complete work",
-"The feature driven development model",
-"What the team wants to work on to ensure individuals work within their strengths"
+"Plans still have value, but adapting to new information is valued more",
+"Agile teams should not make plans at all",
+"Plans are needed only for the first sprint",
+"Change requests must always be approved before work changes"
 ],
 "a": [
-1
+0
 ],
-"e": "Velocity determines how much work can be completed per iteration.",
-"r": "PMBOK 8 · Schedule; measurement",
+"e": "The Manifesto does not reject plans; it values the ability to adapt more than sticking to an outdated plan.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG088",
-"t": "1.8",
-"k": "tm",
-"q": "Team members answer in turn: what I did, what I will do, and any blockers. What is the team doing?",
+"id": "AN103",
+"t": "1.1",
+"k": "mf",
+"q": "According to the agile principles, what is the primary measure of progress?",
 "o": [
-"A launch meeting",
-"A working group meeting",
-"The daily stand-up",
-"A retrospective"
-],
-"a": [
-2
-],
-"e": "The daily stand-up.",
-"r": "PMBOK 8 · Impediments",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG089",
-"t": "2.1",
-"k": "lc",
-"q": "Features of an overall product are delivered on a regular basis. Which life cycle is this?",
-"o": [
-"Waterfall",
-"Agile",
-"Iterative",
-"Incremental"
+"The percentage of the plan completed",
+"The number of hours worked by the team",
+"The number of documents approved",
+"Working software, or a working product"
 ],
 "a": [
 3
 ],
-"e": "Incremental (though agile combines iterative and incremental).",
+"e": "Agile principles treat a working product as the primary measure of progress.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN104",
+"t": "1.1",
+"k": "mf",
+"q": "Which statement reflects an agile principle about simplicity?",
+"o": [
+"Simplicity means delivering with the smallest possible team and the fewest tools and meetings",
+"Simplicity, the art of maximizing the amount of work not done, is essential",
+"Simplicity means skipping tests to deliver faster",
+"Simplicity means using only one tool for all work"
+],
+"a": [
+1
+],
+"e": "Agile principles value maximizing the work not done: build only what adds value.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN105",
+"t": "1.1",
+"k": "mf",
+"q": "How do the agile principles describe the most effective way to convey information within a development team?",
+"o": [
+"Detailed written specifications shared in a repository",
+"Formal weekly status meetings with minutes",
+"Face-to-face conversation",
+"Email, so that there is always a written record"
+],
+"a": [
+2
+],
+"e": "Face-to-face conversation is described as the most efficient and effective method of conveying information.",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN106",
+"t": "1.1",
+"k": "mf",
+"q": "Which statement reflects the agile principle about pace?",
+"o": [
+"Agile processes promote sustainable development at a constant pace",
+"Teams should work overtime near the end of each release",
+"Pace should increase every sprint to show improvement",
+"Pace is set by the sponsor according to business deadlines, with overtime planned for peak periods"
+],
+"a": [
+0
+],
+"e": "Sponsors, developers and users should be able to maintain a constant pace indefinitely.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN107",
+"t": "1.1",
+"k": "mf",
+"q": "According to the agile principles, how often should working software be delivered?",
+"o": [
+"Only once, at the end of the project",
+"Once per year, after full acceptance testing",
+"Whenever the sponsor or a key stakeholder requests a demonstration of the progress made so far",
+"Frequently, from a couple of weeks to a couple of months, preferring the shorter timescale"
+],
+"a": [
+3
+],
+"e": "Frequent delivery, with a preference for shorter cycles, is one of the agile principles.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN108",
+"t": "1.1",
+"k": "mf",
+"q": "Which statement reflects the agile principle about business people and developers?",
+"o": [
+"They should meet at the start and end of each release",
+"They must work together daily throughout the project",
+"Business people should write all requirements before development",
+"Developers should avoid contact with business people to stay focused"
+],
+"a": [
+1
+],
+"e": "Daily collaboration between business people and developers is an agile principle.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN109",
+"t": "1.1",
+"k": "mf",
+"q": "How do the agile principles treat changing requirements late in development?",
+"o": [
+"They are rejected to protect the schedule",
+"They are accepted only through formal change control, after impact analysis and sponsor approval",
+"They are welcomed, because they can give the customer a competitive advantage",
+"They are postponed to the next project"
+],
+"a": [
+2
+],
+"e": "Agile processes harness change for the customer's competitive advantage, even late in development.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN110",
+"t": "1.1",
+"k": "mf",
+"q": "Which statement reflects the agile principle about teams and their environment?",
+"o": [
+"Build projects around motivated individuals, give them support, and trust them to get the job done",
+"Assign tasks to individuals and check progress daily",
+"Give the most experienced person authority over the others and reward the team for meeting every deadline",
+"Motivate teams mainly through financial rewards"
+],
+"a": [
+0
+],
+"e": "Agile principles emphasize trust, support and motivated individuals.",
+"r": "PMBOK 8 · Principle Build an Empowered Culture",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN111",
+"t": "1.1",
+"k": "mf",
+"q": "Which statement about reflection reflects an agile principle?",
+"o": [
+"The team reflects only at the end of the project",
+"Managers reflect on the team's performance each quarter and send the team a list of improvement actions",
+"Reflection is replaced by daily stand-ups",
+"At regular intervals, the team reflects on how to become more effective and adjusts its behaviour"
+],
+"a": [
+3
+],
+"e": "Regular reflection and adjustment is the principle behind retrospectives.",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN112",
+"t": "1.1",
+"k": "mf",
+"q": "According to the agile principles, where do the best architectures, requirements and designs emerge from?",
+"o": [
+"From the architect assigned by the PMO",
+"From self-organizing teams",
+"From detailed upfront design documents",
+"From the sponsor's initial business case"
+],
+"a": [
+1
+],
+"e": "Agile principles state that the best designs emerge from self-organizing teams.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN113",
+"t": "1.1",
+"k": "mf",
+"q": "Which statement reflects the agile principle about quality?",
+"o": [
+"Quality is checked at the end of each release by an independent test team before anything is delivered",
+"Quality matters less than speed in agile",
+"Continuous attention to technical excellence and good design enhances agility",
+"Quality is the responsibility of the product owner"
+],
+"a": [
+2
+],
+"e": "Technical excellence and good design make it easier to change the product, which supports agility.",
+"r": "PMBOK 8 · Principle Embed Quality",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN114",
+"t": "1.1",
+"k": "mf",
+"q": "What is the highest priority stated in the agile principles?",
+"o": [
+"To satisfy the customer through early and continuous delivery of valuable software",
+"To finish the project on time and within budget, with every requirement delivered as originally agreed",
+"To document all requirements before development",
+"To keep the team fully utilized at all times"
+],
+"a": [
+0
+],
+"e": "The first agile principle puts customer satisfaction through early and continuous delivery of value first.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN115",
+"t": "2.1",
+"k": "lc",
+"q": "Which description fits a predictive (waterfall) life cycle?",
+"o": [
+"Requirements evolve; work repeats until correct; frequent small deliveries",
+"Requirements are fixed early; activities are done once; a single final delivery",
+"Requirements evolve; activities are done once per increment; frequent deliveries",
+"Requirements evolve; work repeats until correct; a single final delivery"
+],
+"a": [
+1
+],
+"e": "Predictive: fixed requirements, activities performed once, one final delivery.",
 "r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG090",
+"id": "AN116",
 "t": "2.1",
 "k": "lc",
-"q": "What does a hybrid approach mean?",
+"q": "Which description fits an iterative life cycle?",
 "o": [
-"A tailored combination of predictive, iterative, incremental and agile approaches",
-"Using a project management plan while delivering features",
-"A combination of reactive and proactive",
-"Using agile only when needed, such as in a software development team"
+"Requirements are fixed early; each activity is performed once; the product is delivered in a single release",
+"Requirements are fixed; work is split into many small deliveries",
+"Requirements evolve; small, frequent deliveries of usable features",
+"Requirements evolve; prototypes are refined until correct, then delivered as one release"
+],
+"a": [
+3
+],
+"e": "Iterative: dynamic requirements refined through repeated cycles, often delivered once at the end.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN117",
+"t": "2.1",
+"k": "lc",
+"q": "Which description fits an incremental life cycle?",
+"o": [
+"Usable pieces of the product are delivered in a series of increments",
+"The whole product is refined through prototypes and released once",
+"All planning is done upfront and the product is released once",
+"The team works in a continuous flow with no planned deliveries"
 ],
 "a": [
 0
 ],
-"e": "Hybrid combines predictive/iterative/incremental/agile as appropriate.",
+"e": "Incremental delivers finished, usable parts of the product step by step.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN118",
+"t": "2.1",
+"k": "lc",
+"q": "An agile life cycle combines which two characteristics?",
+"o": [
+"Predictive and incremental",
+"Predictive and iterative",
+"Iterative and incremental",
+"Incremental and sequential"
+],
+"a": [
+2
+],
+"e": "Agile is both iterative (refining through feedback) and incremental (delivering usable pieces).",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN119",
+"t": "2.1",
+"k": "lc",
+"q": "What does a hybrid approach mean?",
+"o": [
+"Using agile only in the software team and nowhere else",
+"A tailored combination of predictive and adaptive elements to fit the project",
+"Switching between agile and waterfall every few months",
+"Using two project managers, one for each approach"
+],
+"a": [
+1
+],
+"e": "Hybrid combines predictive and adaptive practices where each fits best.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN120",
+"t": "2.1",
+"k": "lc",
+"q": "Which project characteristics favour an adaptive approach?",
+"o": [
+"Stable requirements and very costly late changes",
+"Fixed regulations and a single physical deliverable",
+"A large, distributed team with little customer access and a single deliverable due at the end",
+"High uncertainty, frequent feedback available and value from early delivery"
+],
+"a": [
+3
+],
+"e": "Uncertainty plus available feedback and value in early delivery favour adaptive approaches.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN121",
+"t": "2.1",
+"k": "lc",
+"q": "Which factors are typically assessed when tailoring the delivery approach?",
+"o": [
+"Culture, team experience, requirement stability, customer availability and risk",
+"Only the budget and the deadline that the sponsor has set in the business case for the project",
+"Only the sponsor's preference",
+"Only the size of the PMO"
+],
+"a": [
+0
+],
+"e": "Suitability filters look at culture, team and project factors to choose and tailor the approach.",
 "r": "PMBOK 8 · Tailoring",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG091",
-"t": "1.2",
-"k": "fw",
-"q": "How has a safe environment for disagreement empowered the team?",
+"id": "AN122",
+"t": "2.1",
+"k": "lc",
+"q": "In an iterative life cycle, what is the main purpose of each prototype?",
 "o": [
-"The team is able to create a list of reasons why tasks cannot be completed",
-"The team has no conflict and gets along well",
-"The team leader takes responsibility for all decisions",
-"The team is encouraged to participate in discussion and even disagreement"
-],
-"a": [
-3
-],
-"e": "Constructive disagreement ensures risks and alternative ideas are surfaced.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG092",
-"t": "1.3",
-"k": "tm",
-"q": "The team moved through forming quickly with little conflict. What is the most likely reason?",
-"o": [
-"The team members have worked together on previous projects and are following the same agile ceremonies and methods",
-"You've made all the project decisions yourself so they don't have to worry",
-"The team is in line for a promotion so they really want to get along",
-"The team members really care about the product being delivered"
-],
-"a": [
-0
-],
-"e": "Reusing ceremonies and prior relationships smooths forming/storming.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG093",
-"t": "1.3",
-"k": "tm",
-"q": "You ask questions to draw out needs and help the team solve its own problems. Which role are you playing?",
-"o": [
-"Project director",
-"Project coach",
-"Project support",
-"Project executive"
-],
-"a": [
-1
-],
-"e": "The project coach/servant leader grows the team and removes blockers.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG094",
-"t": "1.3",
-"k": "tm",
-"q": "There was little engagement in the last retrospective. What will you do?",
-"o": [
-"Hold another retrospective to extract more information",
-"Align the project goals to each team member's personal goals",
-"Hold a vote on whether to continue the project",
-"Get executive management involved so team members raise their engagement"
-],
-"a": [
-1
-],
-"e": "Alignment between personal and project goals drives engagement.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1
-},
-{
-"id": "AG095",
-"t": "1.8",
-"k": "tm",
-"q": "The organization is moving from weekly meetings and email to agile. What changes will you make to communication?",
-"o": [
-"Ensure reports are created weekly for executive management",
-"Set up a teleconference with different parts of your project team",
-"Co-locate the team where possible and focus on frequent face-to-face communication",
-"Have frequent one-on-ones with your project team to get their point of view privately"
+"To deliver a finished part of the product to users",
+"To replace the need for requirements",
+"To gather feedback that improves the product before final delivery",
+"To test the team's velocity"
 ],
 "a": [
 2
 ],
-"e": "Face-to-face and co-location are core agile communication preferences.",
-"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
-"ag": 1
-},
-{
-"id": "AG096",
-"t": "1.7",
-"k": "tm",
-"q": "With face-to-face discussions being the recommended method, what is \"osmosis\"?",
-"o": [
-"The team is able to meet more frequently",
-"It's easier to hand off work to someone if it meets their strengths",
-"It's a written process made available to everyone for transparency",
-"The team will overhear conversations and information in the common area that will help them solve future problems"
-],
-"a": [
-3
-],
-"e": "Osmotic communication is a key benefit of co-location.",
-"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
+"e": "Iterations produce prototypes or versions that generate feedback to refine the solution.",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG097",
-"t": "1.8",
-"k": "fw",
-"q": "The team is not co-located. How do you still get the benefits of agile communication?",
+"id": "AN123",
+"t": "2.1",
+"k": "lc",
+"q": "Which situation BEST describes rolling wave planning?",
 "o": [
-"Utilize group messaging, daily teleconference stand-ups, electronic kanban and backlog",
-"Ask the organization to relocate the team",
-"Hire or find new team members from within the organization in the same place",
-"Remove all meetings so people can focus"
+"Planning the whole project in full detail at the start, then rebaselining the plan every few months",
+"Planning near-term work in detail and later work at a high level, refining it over time",
+"Planning only the next day's work",
+"Replanning the whole project every week"
+],
+"a": [
+1
+],
+"e": "Rolling wave planning details near-term work and elaborates later work progressively.",
+"r": "PMBOK 8 · Schedule",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN124",
+"t": "2.1",
+"k": "lc",
+"q": "What is a key benefit of short iterations?",
+"o": [
+"They remove the need for a product owner",
+"They allow the team to skip testing",
+"They guarantee that all scope will be delivered on time, because the team works in smaller steps",
+"They create frequent feedback loops, so problems and misunderstandings surface early"
+],
+"a": [
+3
+],
+"e": "Short cycles shorten feedback loops and expose problems early.",
+"r": "PMBOK 8 · Development approaches",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN125",
+"t": "2.1",
+"k": "lc",
+"q": "Which statement about agile planning is correct?",
+"o": [
+"Planning happens continuously at several levels: product, release, iteration and day",
+"Planning happens only once, in a detailed workshop before the first iteration, and is then frozen",
+"Agile teams do not plan; they react to requests",
+"Only the project manager plans in agile projects"
 ],
 "a": [
 0
 ],
-"e": "Electronic tools provide frequent contact when co-location isn't feasible.",
+"e": "Agile planning is continuous and layered, from vision and roadmap down to daily coordination.",
+"r": "PMBOK 8 · Adaptive approach",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN126",
+"t": "2.1",
+"k": "lc",
+"q": "In adaptive projects, which constraints are usually fixed and which one flexes?",
+"o": [
+"Scope is fixed; time and cost flex",
+"Cost is fixed; time and scope flex",
+"Time and cost are fixed; scope flexes through prioritization",
+"Nothing is fixed; everything flexes"
+],
+"a": [
+2
+],
+"e": "Agile typically fixes time and cost (team and timeboxes) and flexes scope, delivering the most valuable items first.",
+"r": "PMBOK 8 · Adaptive approach",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN127",
+"t": "2.1",
+"k": "fw",
+"q": "Which are the three accountabilities in a Scrum team?",
+"o": [
+"Project manager, team lead and tester",
+"Product owner, Scrum master and developers",
+"Sponsor, product owner and business analyst",
+"Product manager, architect and developers"
+],
+"a": [
+1
+],
+"e": "A Scrum team has a product owner, a Scrum master and developers.",
 "r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1
+"ag": 1,
+"learn": true
 },
 {
-"id": "AG098",
-"t": "1.3",
-"k": "tm",
-"q": "How do you help a distributed team get to know each other and work together?",
+"id": "AN128",
+"t": "2.1",
+"k": "fw",
+"q": "Which of these is a Scrum event?",
 "o": [
-"Have a team board with their backgrounds and pictures",
-"Swap roles throughout the team",
-"Pair up team members on tasks and rotate those pairs for each feature",
-"Have a virtual lunch and learn where team members share something about themselves"
+"Change control board meeting",
+"Phase-gate review",
+"Lessons learned workshop at project closure",
+"Sprint retrospective"
+],
+"a": [
+3
+],
+"e": "Scrum events are the sprint, sprint planning, daily scrum, sprint review and sprint retrospective.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN129",
+"t": "2.1",
+"k": "fw",
+"q": "What is the main purpose of the daily scrum (stand-up)?",
+"o": [
+"To inspect progress toward the sprint goal and plan the next day's work",
+"To report each member's status to managers and stakeholders and to assign the day's tasks",
+"To estimate new backlog items",
+"To demonstrate completed work to users"
+],
+"a": [
+0
+],
+"e": "The daily scrum is a short planning and coordination event for the developers.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN130",
+"t": "2.1",
+"k": "fw",
+"q": "What is the difference between the sprint review and the sprint retrospective?",
+"o": [
+"Both inspect the product; the retrospective adds a demo for users",
+"The review improves the team's process and tools; the retrospective shows the product increment to stakeholders",
+"The review inspects the product increment with stakeholders; the retrospective inspects how the team worked",
+"Both are the same event held at different times"
 ],
 "a": [
 2
 ],
-"e": "Pair programming on tasks gets people talking and working one-on-one.",
-"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
-"ag": 1
+"e": "Review = what was built, with stakeholders. Retrospective = how the team worked, to improve.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
 },
 {
-"id": "AG099",
+"id": "AN131",
+"t": "2.1",
+"k": "fw",
+"q": "Which are the three Scrum artifacts?",
+"o": [
+"Project charter, schedule and risk register",
+"Product backlog, sprint backlog and increment",
+"User stories, burndown chart and Kanban board",
+"Vision, roadmap and release plan"
+],
+"a": [
+1
+],
+"e": "Scrum artifacts are the product backlog, the sprint backlog and the increment.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN132",
+"t": "2.1",
+"k": "fw",
+"q": "In what order do the main Scrum events happen within a sprint?",
+"o": [
+"Retrospective, planning, daily scrums, review",
+"Review, planning, daily scrums, retrospective",
+"Daily scrums, planning, retrospective, review",
+"Planning, daily scrums, review, retrospective"
+],
+"a": [
+3
+],
+"e": "Sprint planning opens the sprint, daily scrums run during it, then the review and finally the retrospective.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN133",
+"t": "2.1",
+"k": "fw",
+"q": "Who is accountable for ordering the product backlog?",
+"o": [
+"The product owner",
+"The Scrum master",
+"The developers",
+"The sponsor"
+],
+"a": [
+0
+],
+"e": "The product owner is accountable for the content and order of the product backlog.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN134",
+"t": "2.1",
+"k": "fw",
+"q": "What is the Scrum master's main role?",
+"o": [
+"To assign tasks to the developers, track individual performance and report it to management",
+"To decide which features are built next",
+"To serve the team by coaching Scrum, removing impediments and facilitating events",
+"To approve the increment before release"
+],
+"a": [
+2
+],
+"e": "The Scrum master is a servant leader who helps the team and organization use Scrum effectively.",
+"r": "PMBOK 8 · Resources · Lead the Team",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN135",
+"t": "2.1",
+"k": "fw",
+"q": "What is a sprint goal?",
+"o": [
+"The full list of stories that the team must finish in the sprint, with no flexibility allowed",
+"A single objective for the sprint that gives the team focus and flexibility",
+"The velocity target for the sprint",
+"The release date agreed with the sponsor"
+],
+"a": [
+1
+],
+"e": "The sprint goal is the one objective that gives coherence to the sprint's work.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN136",
+"t": "2.1",
+"k": "fw",
+"q": "How long is a daily scrum usually time-boxed?",
+"o": [
+"One hour",
+"30 minutes",
+"Until all questions are answered",
+"15 minutes"
+],
+"a": [
+3
+],
+"e": "The daily scrum is a 15-minute event.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN137",
+"t": "2.1",
+"k": "fw",
+"q": "What happens in sprint planning?",
+"o": [
+"The team decides why the sprint is valuable, what can be done and how it will be done",
+"The product owner assigns stories to individual developers and sets a deadline for each one",
+"The team demonstrates the increment to stakeholders",
+"The team reviews its process and agrees improvements"
+],
+"a": [
+0
+],
+"e": "Sprint planning addresses the why (goal), what (selected items) and how (plan) of the sprint.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN138",
+"t": "2.1",
+"k": "fw",
+"q": "Which statement about the increment is correct?",
+"o": [
+"It is any work completed during the sprint, even if it has not been tested or integrated yet",
+"It can only be released at the end of the project",
+"It is a usable step toward the product goal that meets the definition of done",
+"It is the list of items planned for the sprint"
+],
+"a": [
+2
+],
+"e": "An increment is done, usable work; it can be released whenever it is ready.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN139",
+"t": "2.1",
+"k": "fw",
+"q": "Which is a core practice of Extreme Programming (XP)?",
+"o": [
+"Detailed upfront design approved by an architect",
+"Pair programming and test-first development",
+"Monthly releases after a hardening phase",
+"Separate teams for development and testing"
+],
+"a": [
+1
+],
+"e": "XP practices include pair programming, test-first development, continuous integration and small releases.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN140",
+"t": "2.1",
+"k": "fw",
+"q": "In XP, what does 'whole team' mean?",
+"o": [
+"Every person in the company attends the planning meeting, so that all departments are represented",
+"All developers have the same skills",
+"The team works without a customer",
+"Everyone needed for success, including a customer representative, works together as one team"
+],
+"a": [
+3
+],
+"e": "Whole team brings all needed skills and the customer perspective together, ideally in a shared space.",
+"r": "PMBOK 8 · Resources · Lead the Team",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN141",
+"t": "2.1",
+"k": "fw",
+"q": "Which XP practice keeps the code base integrated and tested many times a day?",
+"o": [
+"Continuous integration",
+"Collective ownership",
+"Planning game",
+"Metaphor"
+],
+"a": [
+0
+],
+"e": "Continuous integration merges and tests changes frequently so problems are found early.",
+"r": "PMBOK 8 · Principle Embed Quality",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN142",
+"t": "2.1",
+"k": "fw",
+"q": "In XP, what does 'collective code ownership' mean?",
+"o": [
+"Each module is owned by one developer who approves changes",
+"The customer owns all the code",
+"Any developer can improve any part of the code",
+"The code belongs to the organization's architecture team"
+],
+"a": [
+2
+],
+"e": "Collective ownership lets anyone improve any code, which avoids bottlenecks and spreads knowledge.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN143",
+"t": "2.1",
+"k": "fw",
+"q": "What does 'sustainable pace' mean in XP?",
+"o": [
+"Increasing velocity every iteration",
+"Working at a pace the team can maintain indefinitely without burnout",
+"Keeping a fixed number of stories per iteration",
+"Working overtime only in the last week of a release"
+],
+"a": [
+1
+],
+"e": "Sustainable pace avoids burnout and keeps quality and productivity high over time.",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN144",
+"t": "2.1",
+"k": "fw",
+"q": "In XP, what is refactoring?",
+"o": [
+"Rewriting the whole application from scratch in a newer technology to remove all old code",
+"Adding new features without tests",
+"Changing requirements after a review",
+"Improving the internal structure of code without changing its behaviour"
+],
+"a": [
+3
+],
+"e": "Refactoring improves design and readability while keeping behaviour the same, reducing technical debt.",
+"r": "PMBOK 8 · Principle Embed Quality",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN145",
+"t": "2.1",
+"k": "fw",
+"q": "Which statement BEST describes Kanban?",
+"o": [
+"A flow-based method that visualizes work, limits work in progress and manages flow",
+"A framework with fixed sprints and three roles",
+"A predictive method with detailed upfront plans, fixed phases and a single final delivery",
+"A scaling framework for many teams"
+],
+"a": [
+0
+],
+"e": "Kanban visualizes the workflow, limits WIP and improves flow, without prescribed sprints or roles.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN146",
+"t": "2.1",
+"k": "fw",
+"q": "Why does Kanban use WIP (work in progress) limits?",
+"o": [
+"To keep every team member busy all the time",
+"To control how many people work on the team",
+"To reduce multitasking, expose bottlenecks and improve flow",
+"To set the length of each sprint"
+],
+"a": [
+2
+],
+"e": "Limiting WIP reduces task switching, shows where work gets stuck and shortens lead time.",
+"r": "PMBOK 8 · Schedule; measurement",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN147",
+"t": "2.1",
+"k": "fw",
+"q": "What does 'pull system' mean in Kanban?",
+"o": [
+"Managers push work to team members when it arrives",
+"Team members start new work only when they have capacity",
+"The product owner decides who works on each item",
+"Work is pulled from other teams when needed"
+],
+"a": [
+1
+],
+"e": "In a pull system, work is taken on when capacity frees up, respecting WIP limits.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN148",
+"t": "2.1",
+"k": "fw",
+"q": "Which of these is one of the seven wastes in lean thinking applied to software?",
+"o": [
+"Pair programming",
+"Automated tests",
+"Daily stand-ups",
+"Partially done work"
+],
+"a": [
+3
+],
+"e": "Lean wastes include partially done work, extra features, task switching, waiting, hand-offs, defects and relearning.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN149",
+"t": "2.1",
+"k": "fw",
+"q": "What is a value stream map used for?",
+"o": [
+"To see where time is spent in a process and remove waiting and other waste",
+"To rank features by business value so that the product owner can order the product backlog",
+"To show the project's earned value",
+"To estimate stories in points"
+],
+"a": [
+0
+],
+"e": "Value stream mapping exposes waste, such as waiting between steps, so it can be removed.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN150",
+"t": "2.1",
+"k": "fw",
+"q": "What is the main purpose of a 'Scrum of Scrums'?",
+"o": [
+"To replace each team's daily scrum with one larger meeting attended by every developer",
+"To let the sponsor review all teams' backlogs",
+"To coordinate dependencies between several Scrum teams through representatives",
+"To merge several teams into one large team"
+],
+"a": [
+2
+],
+"e": "A Scrum of Scrums brings representatives together to coordinate work and dependencies across teams.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN151",
+"t": "2.1",
+"k": "fw",
+"q": "What do LeSS (Large-Scale Scrum) teams share?",
+"o": [
+"One product backlog, one product owner and one definition of done",
+"A separate backlog and product owner for each team",
+"One Scrum master who manages all teams' tasks",
+"A single daily scrum for all teams"
+],
+"a": [
+0
+],
+"e": "LeSS keeps Scrum simple at scale: one product, one backlog, one product owner, one definition of done.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN152",
+"t": "2.1",
+"k": "fw",
+"q": "Which idea is central to SAFe (Scaled Agile Framework)?",
+"o": [
+"Each team plans and releases completely independently",
+"Detailed upfront design approved by enterprise architects before any team starts its work",
+"A single team handles all work for the enterprise",
+"Teams aligned on a common cadence in an Agile Release Train, with joint planning"
+],
+"a": [
+3
+],
+"e": "SAFe aligns many teams in Agile Release Trains that plan together on a common cadence.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN153",
+"t": "2.1",
+"k": "fw",
+"q": "Which statement BEST describes Disciplined Agile (DA)?",
+"o": [
+"A strict method that prescribes one process for all teams",
+"A toolkit that helps teams choose and tailor their way of working based on context and goals",
+"A scaling framework that requires Agile Release Trains",
+"A predictive method for regulated industries"
+],
+"a": [
+1
+],
+"e": "Disciplined Agile is goal-driven and context-sensitive, helping teams choose their way of working.",
+"r": "PMBOK 8 · Tailoring",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN154",
+"t": "2.1",
+"k": "fw",
+"q": "When scaling agile to many teams, what is MOST important to keep?",
+"o": [
+"Separate definitions of done for each team",
+"Independent release dates for every team",
+"Frequent integration into one working product and alignment on shared goals",
+"A central manager who assigns work to each team and tracks their progress against a master plan"
+],
+"a": [
+2
+],
+"e": "Scaling succeeds when teams integrate often and stay aligned on one product and shared goals.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN155",
+"t": "2.1",
+"k": "fw",
+"q": "Which statement BEST describes the Crystal family of methods?",
+"o": [
+"Methods tailored by team size and criticality, focused on people and communication",
+"A single method with fixed roles for every project",
+"A scaling framework built on release trains",
+"A testing approach in which acceptance criteria are written as given-when-then scenarios before coding"
+],
+"a": [
+0
+],
+"e": "Crystal methods adapt to team size and criticality and emphasize people, interaction and frequent delivery.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN156",
+"t": "2.1",
+"k": "fw",
+"q": "Which principle is typical of DSDM?",
+"o": [
+"Scope is fixed and time flexes",
+"Quality can be reduced to meet the deadline",
+"All requirements are delivered in one release, with quality reduced if needed to meet the date",
+"Deliver on time, with time and cost fixed and features prioritized (for example with MoSCoW)"
+],
+"a": [
+3
+],
+"e": "DSDM fixes time, cost and quality and flexes features, using MoSCoW prioritization.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN157",
+"t": "2.1",
+"k": "fw",
+"q": "Feature-Driven Development (FDD) starts by building what?",
+"o": [
+"A detailed test plan",
+"An overall domain model, then a feature list planned and built feature by feature",
+"A product backlog ordered by the sponsor and a release plan with fixed dates for every feature",
+"A Kanban board with WIP limits"
+],
+"a": [
+1
+],
+"e": "FDD begins with an overall model and a feature list, then plans, designs and builds by feature.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN158",
+"t": "2.1",
+"k": "fw",
+"q": "What is the Agile Unified Process (AUP)?",
+"o": [
+"A Kanban variant for support teams",
+"A scaling framework built on release trains for organizations with many agile teams",
+"A simplified, agile version of the Rational Unified Process with iterative disciplines",
+"A method for estimating user stories"
+],
+"a": [
+2
+],
+"e": "AUP is a lighter, agile adaptation of the Rational Unified Process.",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN159",
+"t": "2.2",
+"k": "pl",
+"q": "Which template is commonly used to write a user story?",
+"o": [
+"As a <role>, I want <capability>, so that <benefit>",
+"Given <context>, when <action>, then <outcome>",
+"The system shall <function> within <time>",
+"If <condition>, then <rule>, else <rule>"
+],
+"a": [
+0
+],
+"e": "The 'As a… I want… so that…' template keeps the focus on who needs what and why.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN160",
+"t": "2.2",
+"k": "pl",
+"q": "In the 'three Cs' of user stories, what are the three elements?",
+"o": [
+"Cost, Capacity, Commitment",
+"Customer, Contract, Change",
+"Criteria, Code, Check",
+"Card, Conversation, Confirmation"
+],
+"a": [
+3
+],
+"e": "A story is a Card (short description), a Conversation (shared understanding) and a Confirmation (acceptance criteria).",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN161",
+"t": "2.2",
+"k": "pl",
+"q": "What does the INVEST acronym describe?",
+"o": [
+"Steps for running a sprint review",
+"Qualities of a good user story: independent, negotiable, valuable, estimable, small, testable",
+"Criteria for choosing an agile framework: integration, value, velocity, estimation, size, team",
+"Steps for calculating velocity"
+],
+"a": [
+1
+],
+"e": "INVEST is a checklist for well-formed user stories.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN162",
+"t": "2.2",
+"k": "pl",
+"q": "How are acceptance criteria often written in behaviour-driven development (BDD)?",
+"o": [
+"As a <role>, I want <capability>, so that <benefit>",
+"Must, should, could, won't",
+"Given <context>, when <event>, then <outcome>",
+"Plan, do, check, act"
+],
+"a": [
+2
+],
+"e": "BDD uses given-when-then scenarios that can become automated acceptance tests.",
+"r": "PMBOK 8 · Scope · Validate Scope",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN163",
+"t": "2.2",
+"k": "pl",
+"q": "What is the difference between an epic and a user story?",
+"o": [
+"An epic is a large body of work that is split into smaller stories that fit in a sprint",
+"An epic is a small task inside a story",
+"An epic is a story that has failed acceptance and must be rewritten by the product owner",
+"An epic is a story written by the sponsor"
+],
+"a": [
+0
+],
+"e": "Epics are large items broken down into features and stories that fit in a sprint.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN164",
+"t": "2.2",
+"k": "pl",
+"q": "What does a 'definition of done' describe?",
+"o": [
+"The date when the project ends",
+"The list of stories selected for the sprint",
+"The conditions a story must meet before the team can pull it into a sprint, such as clear criteria",
+"The shared quality criteria that every increment must meet to be considered complete"
+],
+"a": [
+3
+],
+"e": "The definition of done is the team's shared standard for complete work. Readiness to enter a sprint is the definition of ready.",
+"r": "PMBOK 8 · Scope · Validate Scope",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN165",
+"t": "2.8",
+"k": "pl",
+"q": "What do story points measure?",
+"o": [
+"The exact number of hours a story will take, agreed by the developer who will work on it",
+"The relative size of a story, combining effort, complexity and uncertainty",
+"The business value of a story",
+"The number of people needed for a story"
+],
+"a": [
+1
+],
+"e": "Story points are relative sizes, not hours, and help teams forecast with velocity.",
+"r": "PMBOK 8 · Estimating",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN166",
+"t": "2.8",
+"k": "pl",
+"q": "In planning poker, what happens when estimates differ widely?",
+"o": [
+"The average is used",
+"The most senior person decides",
+"The people with the highest and lowest estimates explain their reasoning, and the team estimates again",
+"The story is removed from the backlog until the product owner rewrites it with more detail"
+],
+"a": [
+2
+],
+"e": "Discussing outliers exposes different assumptions; re-estimating converges on a shared view.",
+"r": "PMBOK 8 · Estimating",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN167",
+"t": "2.8",
+"k": "pl",
+"q": "What is affinity estimating?",
+"o": [
+"Quickly grouping many items into size categories by comparing them with each other",
+"Estimating each item in hours with three-point estimates",
+"Copying estimates from a similar past project",
+"Letting the product owner estimate the backlog"
+],
+"a": [
+0
+],
+"e": "Affinity estimating sorts many items into relative size groups quickly, useful for large backlogs.",
+"r": "PMBOK 8 · Estimating",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN168",
+"t": "2.8",
+"k": "pl",
+"q": "What is a spike?",
+"o": [
+"A sudden increase in velocity",
+"A defect found in production",
+"An urgent story added in the middle of a sprint because a stakeholder asked for it",
+"A time-boxed piece of research or prototyping to reduce uncertainty"
+],
+"a": [
+3
+],
+"e": "A spike buys knowledge, for example to estimate or choose a technical approach.",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN169",
+"t": "2.8",
+"k": "pl",
+"q": "What is a time box?",
+"o": [
+"The amount of work a team can complete",
+"A fixed period of time in which an activity is done, such as a sprint or meeting",
+"A tool for tracking hours",
+"The duration of the whole project"
+],
+"a": [
+1
+],
+"e": "Time boxes fix duration and let scope adjust, which creates focus and a regular cadence.",
+"r": "PMBOK 8 · Schedule",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN170",
+"t": "2.8",
+"k": "pl",
+"q": "What is velocity in an agile team?",
+"o": [
+"The speed at which individual developers write code, measured in lines of code per day",
+"The number of hours worked per sprint",
+"The amount of work, often in story points, a team completes per iteration",
+"The number of defects fixed per sprint"
+],
+"a": [
+2
+],
+"e": "Velocity is a team's completed work per iteration, used for forecasting, not for comparing teams.",
+"r": "PMBOK 8 · Schedule; measurement",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN171",
+"t": "2.3",
+"k": "pl",
+"q": "What is the purpose of a product roadmap?",
+"o": [
+"To show the planned evolution of the product over time, as a forecast that can change",
+"To list all tasks with fixed dates",
+"To replace the product backlog",
+"To record the team's working agreements, ground rules and the definition of done for each release"
+],
+"a": [
+0
+],
+"e": "A roadmap communicates direction and likely timing of major features; it is updated as the team learns.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN172",
+"t": "2.3",
+"k": "pl",
+"q": "What is a minimum viable product (MVP)?",
+"o": [
+"The cheapest version of the final product",
+"The first release that contains all must-have features and has passed full acceptance testing",
+"A prototype shown only to the sponsor",
+"The smallest product that lets the team test a key assumption with real users"
+],
+"a": [
+3
+],
+"e": "An MVP is about learning: the least you can build to validate an important assumption.",
+"r": "PMBOK 8 · Principle Focus on Value",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN173",
+"t": "2.3",
+"k": "pl",
+"q": "What does MoSCoW stand for in prioritization?",
+"o": [
+"Most, Some, Common, Optional, Wanted",
+"Must have, Should have, Could have, Won't have this time",
+"Minimum, Standard, Complete, Optimal, Wishlist",
+"Money, Scope, Cost, Work"
+],
+"a": [
+1
+],
+"e": "MoSCoW separates must-haves from items that can wait.",
+"r": "PMBOK 8 · Scope; adaptive approach",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN174",
+"t": "2.3",
+"k": "pl",
+"q": "What is a risk-adjusted backlog?",
+"o": [
+"A backlog that only contains risks",
+"A risk register kept beside the backlog and reviewed by the project manager at every sprint review",
+"A backlog ordered by value that also includes and prioritizes risk-response work",
+"A backlog reviewed by the risk manager"
+],
+"a": [
+2
+],
+"e": "Risk responses are added as backlog items and ordered alongside features.",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN175",
 "t": "2.9",
 "k": "mt",
-"q": "What does the burn down chart tell you?",
+"q": "What does a sprint burndown chart show?",
 "o": [
-"How many team members are moving on and off the project",
-"The velocity/flow of work through the team — remaining tasks vs planned",
-"The automated tests run as part of continuous integration",
-"The return on investment for delivery features"
+"The work remaining in the sprint over time",
+"The work completed across all releases",
+"The team's velocity over many sprints",
+"The number of defects per story"
 ],
 "a": [
-1
+0
 ],
-"e": "Burn down shows remaining work vs planned over the iteration.",
+"e": "A burndown shows remaining work during the sprint against time.",
 "r": "PMBOK 8 · Figure Burnup Chart",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG100",
+"id": "AN176",
 "t": "2.9",
 "k": "mt",
-"q": "What is the velocity chart?",
+"q": "What is the advantage of a burnup chart over a burndown chart?",
 "o": [
-"The number of points, tasks or features completed by the team in each iteration",
-"The number of team members working on the project",
-"How fast each team member completes their work each day",
-"The speed with which the project budget is being used up"
+"It shows individual performance",
+"It removes the need for velocity",
+"It only shows the work completed in the current sprint, which makes it easier to read daily",
+"It shows completed work and total scope separately, so scope changes are visible"
 ],
 "a": [
-0
+3
 ],
-"e": "Velocity chart shows units of work completed per iteration.",
+"e": "A burnup has two lines, done work and total scope, which makes scope growth visible.",
+"r": "PMBOK 8 · Figure Burnup Chart",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN177",
+"t": "2.9",
+"k": "mt",
+"q": "What is cycle time?",
+"o": [
+"The time from a customer request until delivery",
+"The time from when work starts on an item until it is finished",
+"The length of a sprint",
+"The time between two releases"
+],
+"a": [
+1
+],
+"e": "Cycle time runs from start of work to completion; lead time also includes waiting before work starts.",
 "r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG101",
-"t": "1.1",
-"k": "mf",
-"q": "Which is a core value of the agile manifesto?",
+"id": "AN178",
+"t": "2.9",
+"k": "mt",
+"q": "What is lead time?",
 "o": [
-"Developer negotiation",
-"Product owner interaction over scrum master delegation",
-"Customer collaboration over contract negotiation",
-"Getting things right over getting the right things"
+"The time a team lead spends on coordination",
+"The time from start of work to completion",
+"The time from when a request is made until it is delivered",
+"The time from one sprint planning to the next"
 ],
 "a": [
 2
 ],
-"e": "One of the four core values.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
+"e": "Lead time is measured from the customer's request to delivery, including waiting.",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG102",
-"t": "2.1",
-"k": "lc",
-"q": "The team analyzes, designs, builds and tests, repeating until the result is correct, and then releases it as one large feature. Which life cycle is this?",
+"id": "AN179",
+"t": "2.9",
+"k": "mt",
+"q": "What is throughput in a flow-based team?",
 "o": [
-"Waterfall",
-"Agile",
-"Incremental",
-"Iterative"
+"The number of items finished per period of time",
+"The average size of each item",
+"The number of items waiting to start",
+"The time items spend in testing"
+],
+"a": [
+0
+],
+"e": "Throughput counts completed items per period and supports forecasting.",
+"r": "PMBOK 8 · Schedule; measurement",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN180",
+"t": "2.9",
+"k": "mt",
+"q": "What does a cumulative flow diagram show?",
+"o": [
+"Individual productivity over time",
+"The budget spent per week",
+"The number of defects in production",
+"How many items are in each workflow state over time, revealing bottlenecks"
 ],
 "a": [
 3
 ],
-"e": "Iterative gathers feedback and releases in one go.",
-"r": "PMBOK 8 · Development approaches",
+"e": "Bands that widen in a CFD show work piling up in a state, a sign of a bottleneck.",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG103",
-"t": "2.1",
-"k": "fw",
-"q": "What is NOT a similarity between LeSS and normal scrum?",
-"o": [
-"One single product backlog",
-"One definition of done for all teams",
-"Valuing individuals over results",
-"One potentially shippable product increment at the end of each sprint"
-],
-"a": [
-2
-],
-"e": "We value individuals AND results; LeSS shares backlog, DoD, cross-functional teams, one product owner, one shippable increment per sprint.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG104",
-"t": "2.1",
-"k": "fw",
-"q": "What was NOT added to scrum to create LeSS?",
-"o": [
-"Sprint planning more formally divided into two parts: what and how",
-"One single product release with no stakeholder feedback allowed",
-"Overall cross-team refinement",
-"Overall retrospective focused on cross-team improvements"
-],
-"a": [
-1
-],
-"e": "No feedback contradicts agile.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG105",
-"t": "2.1",
-"k": "lc",
-"q": "The work has clear procedures, a clear product and well-known risks. Which life cycle fits?",
-"o": [
-"Definable work, so choose a predictive project lifecycle",
-"Definable work, so choose agile",
-"High uncertainty, so use incremental",
-"High uncertainty, so use iterative"
-],
-"a": [
-0
-],
-"e": "Low-risk definable work suits a predictive/waterfall approach.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1
-},
-{
-"id": "AG106",
-"t": "2.1",
-"k": "lc",
-"q": "Why is adaptive planning a better alternative?",
-"o": [
-"Adaptive planning allows the project sponsor to adapt to the project plan over time",
-"Adaptive planning allows the team to deliver usable features while continually re-prioritizing the next pieces based on business value",
-"Adaptive planning ensures that users can adapt to the product",
-"Adaptive planning is stable after the prototype is complete"
-],
-"a": [
-1
-],
-"e": "Continuous value delivery with re-prioritization.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG107",
-"t": "2.3",
-"k": "pl",
-"q": "How do you guide the product owner and team on the next priority?",
-"o": [
-"Analyze the value of each feature with the product owner versus the effort and the risk",
-"Focus on the shortest tasks first so you can deliver quickly",
-"Choose to deliver the entire project at the end",
-"Ask customers what they want delivered first"
-],
-"a": [
-0
-],
-"e": "Value vs effort/risk is how the product owner prioritizes.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1
-},
-{
-"id": "AG108",
-"t": "2.8",
-"k": "pl",
-"q": "What is a time box?",
-"o": [
-"A period of time in which certain work is completed, such as an iteration",
-"Time spent on a retrospective",
-"Time taken to complete the project, with the box representing the finished product",
-"The effort assigned to a story card"
-],
-"a": [
-0
-],
-"e": "A time box is a fixed period in which work is completed.",
-"r": "PMBOK 8 · Schedule",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG109",
-"t": "2.8",
-"k": "pl",
-"q": "How will you estimate how long each feature will take?",
-"o": [
-"Break down the feature into tasks or user stories, then estimate how long those tasks will take with the development team",
-"Take the total number of people multiplied by hours worked divided by the number of features",
-"Ask the project sponsor how many iterations the project is funded for and plan to that",
-"Find a similar feature delivered by another part of the organization and use that as the estimate"
-],
-"a": [
-0
-],
-"e": "Bottom-up estimating is the agile approach.",
-"r": "PMBOK 8 · Estimating",
-"ag": 1
-},
-{
-"id": "AG110",
-"t": "2.2",
-"k": "pl",
-"q": "What is a user story?",
-"o": [
-"A task estimated in hours and assigned to a single developer",
-"A description of the feature from the viewpoint of the customer",
-"A story about the end user so the team understands the feature completely",
-"A prioritized backlog"
-],
-"a": [
-1
-],
-"e": "A user story describes a feature from the viewpoint of the user or customer, usually as 'As a…, I want…, so that…'. It is small enough to finish in one iteration; larger stories are split.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG111",
-"t": "2.1",
-"k": "lc",
-"q": "How do you know you're working within an iterative project life cycle?",
-"o": [
-"The team iterates around one idea to make sure that it's right",
-"You're improving the product or result through successive prototypes or proofs of concept",
-"The project sponsor says the project life cycle is iterative",
-"You are using agile sprints or iterations to manage your work"
-],
-"a": [
-1
-],
-"e": "Iterative uses successive prototypes to gather feedback before releasing.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG112",
-"t": "1.1",
-"k": "mf",
-"q": "Which is one of the manifesto's core values?",
-"o": [
-"Developing as much as possible to see what gets the best result",
-"Finding a product owner over finding a development team",
-"Cross-functional team members over executive buy-in",
-"Responding to change over following a plan"
-],
-"a": [
-3
-],
-"e": "One of the four core values.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG113",
-"t": "2.1",
-"k": "lc",
-"q": "Which two project life cycles combine to create an agile environment?",
-"o": [
-"Iterative and predictive",
-"Incremental and predictive",
-"Iterative and incremental",
-"Predictive and agile"
-],
-"a": [
-2
-],
-"e": "Agile = iterative + incremental.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG114",
-"t": "2.1",
-"k": "lc",
-"q": "How will you know you're in a predictive/waterfall approach?",
-"o": [
-"The bulk of the planning is done up front and then executed in a single sequential process",
-"The bulk of planning is done up front, then prototypes are created",
-"A product roadmap is created and smaller features are designed and released as part of the whole",
-"The project uses feature sprints, kanban boards and retrospectives"
-],
-"a": [
-0
-],
-"e": "Up-front planning, sequential execution, one release.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG115",
+"id": "AN181",
 "t": "2.7",
-"k": "st",
-"q": "Which is NOT an execution practice in agile?",
+"k": "mt",
+"q": "What is an escaped defect?",
 "o": [
-"Test at all levels (end-to-end and unit testing)",
-"Agile teams prefer automated tests",
-"Test driven development",
-"The project management plan where the project is planned in detail up front"
+"A defect found by a developer during coding",
+"A defect found after release, by users or in production",
+"A defect that is not reproducible",
+"A defect fixed in the same sprint"
 ],
 "a": [
-3
+1
 ],
-"e": "That's a predictive/waterfall artifact.",
+"e": "Escaped defects passed all checks and reached users; they are the most expensive to fix.",
 "r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG116",
-"t": "2.2",
-"k": "pl",
-"q": "The product owner has created the product backlog. What happens next?",
-"o": [
-"Groom the backlog to ensure only important items are being worked on",
-"Create the schedule management plan",
-"Sort the items by business priority, place them in an iteration, complete the items and then remove them from the backlog",
-"Move the items into the requirements traceability matrix"
-],
-"a": [
-2
-],
-"e": "Backlog items are prioritized, pulled into an iteration, completed and removed.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG117",
-"t": "2.8",
-"k": "pl",
-"q": "What role does the development team take during backlog grooming?",
-"o": [
-"Developing the cards as soon as they're added",
-"Removing cards that don't make sense to complete",
-"Estimating the work needed for each card so the product owner can prioritize based on value and effort",
-"Coming to daily standups to report yesterday/today"
-],
-"a": [
-2
-],
-"e": "Sizing/estimating by the team enables the product owner to prioritize.",
-"r": "PMBOK 8 · Estimating",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG118",
-"t": "2.8",
-"k": "pl",
-"q": "The team finds it difficult to give exact estimates. What can you show them to estimate more effectively?",
-"o": [
-"Ask them to estimate by whole iteration to give room for variation",
-"Estimate the cards in full days instead of effort per card",
-"Use comparative estimates or relative sizing such as t-shirt sizing or story points",
-"Prioritize the backlog based on customer value"
-],
-"a": [
-2
-],
-"e": "Relative sizing avoids false precision.",
-"r": "PMBOK 8 · Estimating",
-"ag": 1
-},
-{
-"id": "AG119",
-"t": "2.8",
+"id": "AN182",
+"t": "2.7",
 "k": "mt",
-"q": "Who should perform the story card sizing?",
+"q": "What does 'red, green, refactor' describe?",
 "o": [
-"The product owner works through the backlog to size the story cards",
-"The agile team works together to size the story cards, relying mostly on information from the developers and testers",
-"The agile team leader or scrum master works to size the story cards for the team",
-"The customer sizes the story cards to ensure maximum value"
-],
-"a": [
-1
-],
-"e": "The team doing the work estimates best.",
-"r": "PMBOK 8 · Estimating",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG120",
-"t": "2.8",
-"k": "fw",
-"q": "The estimated effort for story cards does not match the time they actually take. What is the most likely reason?",
-"o": [
-"The team have not included sick days in the estimate",
-"The team have not included testing or refactoring in the estimate",
-"The team have not included time to merge the code for continuous integration",
-"The team have not included the time it takes for the daily stand-up"
-],
-"a": [
-1
-],
-"e": "Estimates must include testing and refactoring (plus complexity and risk).",
-"r": "PMBOK 8 · Estimating",
-"ag": 1
-},
-{
-"id": "AG121",
-"t": "3.6",
-"k": "tm",
-"q": "How does a team retrospective normally work?",
-"o": [
-"Discuss what was successful, what could be improved, and incorporate those into future iterations",
-"Discuss what the team liked about working with each other",
-"Discuss what went wrong and make sure the team knows who is to blame",
-"Discuss the validity of features being developed"
-],
-"a": [
-0
-],
-"e": "What went well, what could improve, what still puzzles me.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG122",
-"t": "3.6",
-"k": "tm",
-"q": "What is the practical reason for including retrospectives?",
-"o": [
-"It reduces the communication time between the project sponsor and the developers",
-"It ensures features are released on schedule and on budget",
-"It helps the team learn about and improve their process over time",
-"It keeps the team focused on the main feature"
+"A traffic-light status report",
+"Stages of a release approval",
+"The test-driven development cycle: failing test, passing code, improved design",
+"Risk levels in a risk register, from red for high risk to green for low risk after mitigation"
 ],
 "a": [
 2
 ],
-"e": "Retrospectives drive continuous process improvement.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
+"e": "In TDD, write a failing test (red), make it pass (green), then improve the code (refactor).",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG123",
-"t": "3.6",
-"k": "pl",
-"q": "What is NOT a time an agile team might hold a retrospective?",
-"o": [
-"When the team completes or ships something new",
-"When more than a few weeks have passed since the previous retrospective",
-"When the team appears to be stuck and completed work is not flowing",
-"When the feature backlog has not been created and work is yet to begin"
-],
-"a": [
-3
-],
-"e": "No process has begun, so nothing to review.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG124",
-"t": "2.1",
-"k": "lc",
-"q": "What are some project factors that will influence tailoring to agile or other methods?",
-"o": [
-"Which project life cycle the customer wants to use",
-"What the latest life cycle is that must be best/interesting to upper management",
-"Whether the flow of work is often interrupted by delays or impediments and is easily definable or highly uncertain",
-"Project approaches should never be tailored"
-],
-"a": [
-2
-],
-"e": "Definability and uncertainty (plus team experience) drive tailoring.",
-"r": "PMBOK 8 · Tailoring",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG125",
-"t": "2.1",
-"k": "lc",
-"q": "What factors influence how you tailor the product life cycle?",
-"o": [
-"Only the demand pattern for value delivery: steady or sporadic",
-"Only the rate of process improvement the team requires",
-"Only whether more than one team is needed to build the product",
-"All three: the demand pattern, the rate of process improvement needed and whether more than one team is needed"
-],
-"a": [
-3
-],
-"e": "Many factors drive life cycle tailoring together: the delivery demand pattern, the rate of improvement needed and the number of teams, among others.",
-"r": "PMBOK 8 · Tailoring",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG126",
-"t": "2.8",
-"k": "pl",
-"q": "The team has never worked on a product like this before and needs to estimate a feature. What will you recommend?",
-"o": [
-"Affinity estimating using actual effort from a similar feature on a different project",
-"T-shirt sizing using broad small/medium/large",
-"Three-point estimating",
-"The product owner should estimate the story cards"
-],
-"a": [
-0
-],
-"e": "Affinity estimating from a similar feature is the next best after bottom-up.",
-"r": "PMBOK 8 · Estimating",
-"ag": 1
-},
-{
-"id": "AG127",
-"t": "1.5",
-"k": "pl",
-"q": "The sponsor has concerns about what will be delivered in the coming months. What will you show them?",
-"o": [
-"The project management plan",
-"The product backlog",
-"The product roadmap",
-"The team velocity chart"
-],
-"a": [
-2
-],
-"e": "The roadmap shows planned future features and approximate dates.",
-"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
-"ag": 1
-},
-{
-"id": "AG128",
-"t": "1.2",
-"k": "pl",
-"q": "Planning poker estimates split between 3 and 8 points. How do you guide the team to agreement?",
-"o": [
-"Average out the points and assign the value to the card",
-"Change the method of estimating",
-"Change the feature to make it easier to estimate",
-"Ask the high and low estimates to discuss their reasons and the team to estimate again until consensus is reached or more information is needed"
-],
-"a": [
-3
-],
-"e": "Discuss reasons, re-estimate, repeat until consensus.",
-"r": "PMBOK 8 · Estimating",
-"ag": 1
-},
-{
-"id": "AG129",
-"t": "3.5",
-"k": "fw",
-"q": "What is a spike?",
-"o": [
-"A shifting of the feature into another iteration",
-"A short meeting at the beginning of the day to discuss tasks in progress",
-"A time box task to explore or investigate an issue",
-"A demonstration of the feature to the product owner"
-],
-"a": [
-2
-],
-"e": "A spike is time-boxed research/investigation, separate from development.",
-"r": "PMBOK 8 · Schedule",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG130",
-"t": "3.6",
-"k": "st",
-"q": "The last iteration was referred to as a \"fast failure.\" What does this mean?",
-"o": [
-"The iteration did not complete all the story cards in the allotted time",
-"The project team found a bug before code delivery",
-"The proof of concept for that iteration did not have the intended outcome",
-"The product backlog was not well groomed to start the next iteration"
-],
-"a": [
-2
-],
-"e": "Fast failure = an increment that didn't deliver intended value; adjust and continue.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG131",
-"t": "2.1",
-"k": "fw",
-"q": "What is NOT one of the principles of SAFe?",
-"o": [
-"Take an economic view and apply systems thinking",
-"Visualize and limit the work in progress, reduce batch sizes",
-"Plan carefully for large single feature release",
-"Build incrementally with fast integrated learning cycles"
-],
-"a": [
-2
-],
-"e": "Single large release is predictive, not SAFe.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG132",
-"t": "2.1",
-"k": "fw",
-"q": "What is NOT one of the SAFe principles?",
-"o": [
-"Make sure stakeholders know when you did more work than your teammates",
-"Apply the cadence for synchronizing with cross-domain planning",
-"Unlock the intrinsic motivation of knowledge workers",
-"Decentralize decision making"
-],
-"a": [
-0
-],
-"e": "Agile focuses on team, not individual one-upmanship.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG133",
-"t": "2.1",
-"k": "fw",
-"q": "Which is NOT a scaling framework from agile?",
-"o": [
-"Scrum of scrums",
-"SAFe",
-"Kanban iteration retrospective",
-"Large Scale Scrum (LeSS)"
-],
-"a": [
-2
-],
-"e": "Not a real scaling framework.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG134",
-"t": "2.1",
-"k": "lc",
-"q": "How would you describe an agile project life cycle?",
-"o": [
-"Both iterative and incremental to refine work items and deliver frequently",
-"Both iterative and predictive",
-"Both fast and furious, designed to deliver the most bang for your buck",
-"Both predictive and incremental"
-],
-"a": [
-0
-],
-"e": "Agile = iterative + incremental.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG135",
-"t": "2.1",
-"k": "lc",
-"q": "What is a characteristic of an iterative life cycle approach?",
-"o": [
-"It does not allow feedback",
-"It allows feedback for unfinished work to improve and modify that work",
-"It focuses on delivery, not feedback",
-"It plans the project up front and delivers in one go"
-],
-"a": [
-1
-],
-"e": "Iterative uses prototypes and unreleased versions to gather feedback and improve.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG136",
-"t": "2.8",
+"id": "AN183",
+"t": "2.7",
 "k": "mt",
-"q": "How do you determine how much work can be done during this iteration?",
+"q": "What is technical debt?",
 "o": [
-"Count up the user stories that the product owner wants completed by the end of the iteration",
-"Check the team's velocity",
-"Ask the scrum master to allocate work to each team member fairly",
-"Look at other teams' last iteration to give you an idea"
-],
-"a": [
-1
-],
-"e": "Velocity determines the amount of work the team can complete.",
-"r": "PMBOK 8 · Schedule; measurement",
-"ag": 1
-},
-{
-"id": "AG137",
-"t": "2.9",
-"k": "mt",
-"q": "Why look to the team's velocity chart to estimate the remainder?",
-"o": [
-"The team's average velocity across previous iterations is the best predictor of future iterations",
-"The velocity ensures the team will never work harder than they have to",
-"The scrum master has the final say over team velocity",
-"The velocity chart shows how quickly new items are picked up"
+"The future cost of rework caused by quick or poor design choices made today",
+"The money owed to technology vendors",
+"The number of defects found in testing that the team has not yet had time to fix",
+"The cost of tools used by the team"
 ],
 "a": [
 0
 ],
-"e": "Average velocity best predicts future capacity.",
-"r": "PMBOK 8 · Schedule; measurement",
+"e": "Technical debt accumulates when shortcuts are taken; it slows future work until it is repaid by refactoring.",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG138",
-"t": "2.3",
-"k": "pl",
-"q": "What will we do before planning the next iteration?",
-"o": [
-"Break down the features into user stories",
-"Write the story card acceptance criteria within the team",
-"Choose which stories the team will work on in the iteration",
-"Work with the product owner to prioritize the highest value ones to work on"
-],
-"a": [
-3
-],
-"e": "The product owner prioritizes high-value items before planning.",
-"r": "PMBOK 8 · Scope; adaptive approach",
-"ag": 1
-},
-{
-"id": "AG139",
+"id": "AN184",
 "t": "1.8",
-"k": "fw",
-"q": "What is a stand-up meeting?",
-"o": [
-"A project kickoff meeting",
-"A project progress meeting where you see how the proposed schedule stands up against actual",
-"A very quick meeting time boxed at 15 minutes or less where the team says what they have accomplished and report any blockers",
-"A team training meeting"
-],
-"a": [
-2
-],
-"e": "Stand-up: ≤15 min, accomplishments + blockers.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG140",
-"t": "3.5",
-"k": "pl",
-"q": "Development team identified a major risk for a feature scheduled very late. What will you do next?",
-"o": [
-"Wait until later in the project as the problem may be fixed by other features",
-"Ask the developers to find a way to proceed without that feature",
-"Plan a spike around the risk to identify a solution, then prioritize that feature earlier in development",
-"Remove all other story cards from the current sprint so the team can swarm around the issue"
-],
-"a": [
-2
-],
-"e": "Spike first, then prioritize the risky feature earlier.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1
-},
-{
-"id": "AG141",
-"t": "2.1",
-"k": "tm",
-"q": "Which is NOT a scrum event or artifact?",
-"o": [
-"The product backlog",
-"The sprint backlog",
-"Increments or features completed during a sprint",
-"The team area"
-],
-"a": [
-3
-],
-"e": "A team area is a physical/co-location concept, not a scrum event/artifact.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG142",
-"t": "2.1",
 "k": "st",
-"q": "What is NOT a scrum event or ceremony?",
+"q": "What is an information radiator?",
 "o": [
-"Sprint planning",
-"Daily scrum / stand-up",
-"Sprint review",
-"Change control board"
+"A weekly status report sent by email",
+"A database of project documents",
+"A tool that sends alerts to the team and to managers whenever a deadline or milestone is missed",
+"A highly visible display of project information, such as a task board or burnup chart"
 ],
 "a": [
 3
 ],
-"e": "The change control board is a waterfall artifact.",
-"r": "PMBOK 8 · Development approaches",
+"e": "Information radiators make status visible to anyone at a glance, supporting transparency.",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG143",
-"t": "1.3",
-"k": "pl",
-"q": "Which is NOT a role or responsibility in a scrum team?",
+"id": "AN185",
+"t": "1.8",
+"k": "st",
+"q": "What is osmotic communication?",
 "o": [
-"Product owner",
-"Development team",
-"Scrum master",
-"Risk manager"
-],
-"a": [
-3
-],
-"e": "Risk is everyone's responsibility in agile; no dedicated risk manager role.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG144",
-"t": "1.3",
-"k": "tm",
-"q": "Which is NOT a characteristic of a servant leader?",
-"o": [
-"Promoting self-awareness and helping people grow",
-"Listening to others more than speaking yourself",
-"Serving those on the team by removing blockers",
-"Reporting on low performers to ensure the team is streamlined"
-],
-"a": [
-3
-],
-"e": "Servant leaders build psychological safety and growth, not single-out low performers.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG145",
-"t": "2.1",
-"k": "lc",
-"q": "Which represents an incremental life cycle approach?",
-"o": [
-"It provides unfinished deliverables",
-"It provides value in one release",
-"It provides multiple finished deliverables that the customer can use immediately",
-"It provides a way for the team to do less with more by releasing only a small feature"
-],
-"a": [
-2
-],
-"e": "Incremental delivers multiple finished, usable increments.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG146",
-"t": "2.7",
-"k": "pl",
-"q": "Story card points are getting bigger with each release. Why?",
-"o": [
-"The product owner keeps adding scope",
-"Technical debt is being built on from previous releases",
-"Team members are not working their full hours",
-"Team members are working too hard and being burnt out"
+"Communication through formal written reports",
+"Picking up useful information by overhearing conversations in a shared team space",
+"Communication that is filtered and summarized through managers before it reaches the team",
+"Sending information to all stakeholders at once"
 ],
 "a": [
 1
 ],
-"e": "Technical debt from rushed code increases work each release; refactor regularly.",
-"r": "PMBOK 8 · Principle Embed Quality",
-"ag": 1
+"e": "Co-located teams absorb information from conversations around them, which speeds up problem-solving.",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
+"ag": 1,
+"learn": true
 },
 {
-"id": "AG147",
-"t": "2.9",
-"k": "mt",
-"q": "The sponsor asks for average cycle time and average lead time. What will you give them?",
+"id": "AN186",
+"t": "1.5",
+"k": "st",
+"q": "What is the main benefit of using wireframes or storyboards early?",
 "o": [
-"The average time for team leave and team attendance",
-"Time to complete stand-ups and time to complete retrospectives",
-"The average time to complete story cards and the time to complete features",
-"The average team downtime and the average time to complete releases"
-],
-"a": [
-2
-],
-"e": "Cycle time = story cards; lead time = features.",
-"r": "PMBOK 8 · Schedule; measurement",
-"ag": 1
-},
-{
-"id": "AG148",
-"t": "2.9",
-"k": "mt",
-"q": "Team velocity increased over the past two iterations, with the same members and estimating approach. What is the most likely reason?",
-"o": [
-"The productivity of one team member has increased",
-"The team no longer tests each card",
-"The team estimated the story cards more accurately",
-"The product owner removed some features from the backlog"
+"Stakeholders can see and agree on how a feature will work before the team builds it",
+"They replace the need for user stories",
+"They speed up coding, because the development tools can generate most of the code from them",
+"They are required by the definition of done"
 ],
 "a": [
 0
 ],
-"e": "With the same members and estimating approach, a higher velocity usually reflects higher productivity in the team. Dropping testing or changing the backlog would not be a healthy reason.",
-"r": "PMBOK 8 · Schedule; measurement",
-"ag": 1
-},
-{
-"id": "AG149",
-"t": "2.9",
-"k": "mt",
-"q": "What does defect cycle time track?",
-"o": [
-"How many defects were discovered",
-"How long it took to fix a defect from the time it was found to the time it was fixed",
-"How many cycles it takes to raise a defect",
-"The number of features in the backlog that have experienced defects"
-],
-"a": [
-1
-],
-"e": "Cycle time = time from start to finish (for a defect: find to fix).",
-"r": "PMBOK 8 · Schedule; measurement",
+"e": "Visual models create shared understanding cheaply and early.",
+"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG150",
-"t": "2.7",
-"k": "mt",
-"q": "What are escaped defects?",
+"id": "AN187",
+"t": "1.5",
+"k": "st",
+"q": "What is a persona in product development?",
 "o": [
-"A feature that was not completed by the end of the iteration",
-"Code that needs to be refactored",
-"Defects that have made it through testing and quality assurance",
-"Team members who did not attend the daily stand-up"
+"A team member's role description",
+"A stakeholder register entry",
+"A realistic profile of a typical user that helps the team design for real needs",
+"A test account used in testing"
 ],
 "a": [
 2
 ],
-"e": "Escaped defects reach production; they're the most expensive to fix.",
-"r": "PMBOK 8 · Principle Embed Quality",
+"e": "Personas keep the team focused on the needs and goals of real users.",
+"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG151",
-"t": "1.3",
-"k": "tm",
-"q": "Servant leaders approach project work in this order:",
+"id": "AN188",
+"t": "1.4",
+"k": "st",
+"q": "Why are frequent demos to stakeholders valuable in agile projects?",
 "o": [
-"Purpose, people, process",
-"People, systems, technology",
-"Information, reporting, process",
-"Plant, people, machine"
-],
-"a": [
-0
-],
-"e": "Start with why (purpose), grow people, then ensure solid process.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG152",
-"t": "1.3",
-"k": "tm",
-"q": "Which is NOT a characteristic of a servant leader?",
-"o": [
-"Coaching versus controlling",
-"Promoting safety",
-"Promoting the energy and intelligence of others",
-"Ensuring the team does what you say"
+"They replace the need for testing",
+"They let the team skip retrospectives",
+"They are required for velocity calculation",
+"They surface misunderstandings early, when changes are cheaper"
 ],
 "a": [
 3
 ],
-"e": "Servant leaders don't force; they coach.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG153",
-"t": "2.7",
-"k": "mt",
-"q": "Team is asked to investigate common cause and special cause variation. What will they investigate?",
-"o": [
-"Issues that arose from normal operations and issues that arose from a unique or new condition",
-"Issues caused by the common area and issues caused by the special software",
-"Issues found in the last release and issues found in this release",
-"Issues caused by continuous integration and issues caused by no integration"
-],
-"a": [
-0
-],
-"e": "Common cause = normal operations; special cause = special/new factors.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1
-},
-{
-"id": "AG154",
-"t": "1.3",
-"k": "fw",
-"q": "Which will you NOT tell the new product owner regarding the product owner role?",
-"o": [
-"The product owner represents the customer and generates, maintains and prioritizes the backlog to ensure the highest business value without creating waste",
-"The product owner must have previous experience in agile to work in the team",
-"The product owner may work with stakeholders, customers and teams to define direction and rank work based on business value",
-"Product owners typically have a business background and bring deep subject matter expertise"
-],
-"a": [
-1
-],
-"e": "Agile experience can be coached; domain expertise is what matters.",
+"e": "Regular demos of working product expose gaps between what was built and what is needed.",
 "r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
-"ag": 1
-},
-{
-"id": "AG155",
-"t": "2.1",
-"k": "fw",
-"q": "What is NOT a principle that guides AUP disciplines?",
-"o": [
-"Tailoring the approach to fit",
-"Ensuring the team knows what it is doing",
-"Collective agreement of scope before delivery",
-"Focus on high value activities"
-],
-"a": [
-2
-],
-"e": "Collective agreement of scope before delivery is not an AUP principle.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG156",
-"t": "1.1",
-"k": "mf",
-"q": "Which is one of the 12 clarifying principles?",
-"o": [
-"Our highest priority is to satisfy the customer through early and continuous delivery of valuable software",
-"Our highest priority is to ensure executive buy-in by delivering high-value items",
-"Our highest priority is to reduce the impact of change by keeping information to a minimum",
-"Our highest priority is to plan thoroughly and execute with discipline"
-],
-"a": [
-0
-],
-"e": "Early and continuous delivery of valuable software.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG157",
-"t": "2.8",
-"k": "mt",
-"q": "Team velocity over the last three iterations ranged from 25 to 35 points. How should you plan the next iteration?",
-"o": [
-"Push the team to complete 5 more than the maximum and roll over incomplete cards",
-"Plan around the average velocity, about 30 points, and adjust as the trend becomes clearer",
-"Add more people to the team to complete the work",
-"Reduce the number of features in the backlog to suit the team velocity"
-],
-"a": [
-1
-],
-"e": "Plan with the average velocity, which is the best predictor of capacity, and adjust as more data comes in. Pushing above the maximum or adding people does not create a sustainable pace.",
-"r": "PMBOK 8 · Schedule; measurement",
-"ag": 1
-},
-{
-"id": "AG158",
-"t": "3.5",
-"k": "pl",
-"q": "You'd like a risk-adjusted backlog. What will you do?",
-"o": [
-"Note the risk impacts in dollars against the return in dollars, then re-prioritize the backlog",
-"Adjust the backlog to focus on the largest features first",
-"Capture known risks for each feature and then place cards to control those risks and prioritize in the backlog",
-"Create a risk register and have it signed off by risk owners"
-],
-"a": [
-2
-],
-"e": "Risk cards are prioritized alongside features to make the backlog risk-adjusted.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1
-},
-{
-"id": "AG159",
-"t": "3.5",
-"k": "pl",
-"q": "How will the team handle the highest-risk items?",
-"o": [
-"Place all high-risk items in a separate risk iteration",
-"Schedule them earlier in the project to reduce that risk impact over time",
-"Schedule them later in the project",
-"Change the requirements to reduce or remove the risk"
-],
-"a": [
-1
-],
-"e": "High-risk items early reduce risk and cost of late discovery.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG160",
-"t": "3.6",
-"k": "st",
-"q": "Which is NOT designed to reveal and solve problems?",
-"o": [
-"Retrospectives",
-"Writing user stories",
-"Iteration demonstrations and reviews",
-"Raising blockers in the daily stand-up"
-],
-"a": [
-1
-],
-"e": "User story writing is useful but not designed as a problem-revealing ceremony.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG161",
+"id": "AN189",
 "t": "1.3",
 "k": "tm",
-"q": "What is NOT correct regarding the team facilitator role?",
+"q": "Which behaviour BEST describes a servant leader?",
 "o": [
-"The team facilitator or servant leader can be called project manager, scrum master, project lead, team coach or portfolio manager",
-"The team facilitator must have a degree in business",
-"All agile teams need servant leadership on the team",
-"Team members should build up their own servant leadership skills"
+"Making decisions alone to save the team time",
+"Removing obstacles, coaching and supporting the team's growth",
+"Assigning tasks to each team member daily",
+"Reporting individual performance to management"
 ],
 "a": [
 1
 ],
-"e": "No degree required; anyone can serve as facilitator.",
+"e": "Servant leaders serve the team: they remove impediments, coach and build an environment where the team can succeed.",
 "r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG162",
-"t": "2.4",
-"k": "fw",
-"q": "What sort of team members will you select for a cross-functional team?",
+"id": "AN190",
+"t": "1.3",
+"k": "tm",
+"q": "In what order does a servant leader typically focus their attention?",
 "o": [
-"Generalizing specialists with one focus specialty — a t-shaped person with one deep specialty and wide range of experience",
-"Team leaders with a specialty in leadership",
-"Risk specialists",
-"Don't add team members — you should shrink the team"
+"Process, people, purpose",
+"People, process, purpose",
+"Purpose, people, process",
+"Process, purpose, people"
+],
+"a": [
+2
+],
+"e": "Servant leaders start with why (purpose), then grow the people, then make sure the process supports them.",
+"r": "PMBOK 8 · Resources · Lead the Team",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN191",
+"t": "1.3",
+"k": "tm",
+"q": "What is a team charter in an agile team?",
+"o": [
+"A team-created agreement on values, working agreements and ground rules",
+"A document listing each member's role, salary band and reporting line, approved by HR",
+"The project charter signed by the sponsor",
+"The contract between the team and the vendor"
 ],
 "a": [
 0
 ],
-"e": "Agile teams are made up of t-shaped generalizing specialists.",
+"e": "The team charter captures how the team will work together; the project charter authorizes the project.",
 "r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
+"ag": 1,
+"learn": true
 },
 {
-"id": "AG163",
+"id": "AN192",
+"t": "1.3",
+"k": "tm",
+"q": "What does 'self-organizing team' mean?",
+"o": [
+"The team chooses its own product goals",
+"The team has no leader of any kind",
+"The team hires and fires its own members",
+"The team decides how to do its work and who does which task"
+],
+"a": [
+3
+],
+"e": "Self-organizing teams decide how to accomplish their work, within the goals set with the product owner.",
+"r": "PMBOK 8 · Resources · Lead the Team",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN193",
 "t": "2.4",
 "k": "tm",
-"q": "What is NOT correct regarding the whole team approach?",
+"q": "What is a T-shaped team member?",
 "o": [
-"The whole team approach means involving everyone with the knowledge and skills necessary to ensure project success",
-"The team should be relatively small — successful teams observed with as few as three people",
-"Teams are often 100% dedicated to delivery because switching/multitasking causes mistakes",
-"Teams should not be multi-skilled as this can distract from clarity of the role"
+"Someone who works only on technical tasks",
+"Someone with deep expertise in one area and broad skills in others",
+"Someone who leads several teams",
+"Someone who works on two projects at once"
 ],
 "a": [
-3
+1
 ],
-"e": "Whole team approach requires multi-skilled (t-shaped) members.",
-"r": "PMBOK 8 · Resources · Lead the Team",
+"e": "T-shaped people (generalizing specialists) can help across disciplines while bringing deep expertise.",
+"r": "PMBOK 8 · Resources",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG164",
+"id": "AN194",
 "t": "2.4",
 "k": "tm",
-"q": "What is NOT true about cross-functional team members in the whole team approach?",
+"q": "What size is typically recommended for an agile team?",
 "o": [
-"Cross-functional teams consist of team members with all the skills necessary to produce a working product",
-"Teams do not need to use visual management because they're already good at what they do",
-"In software development, cross-functional teams are comprised of designers, developers, testers and any other required roles",
-"Cross-functional team members are critical because they can deliver finished work in the shortest possible time with higher quality without external dependencies"
-],
-"a": [
-1
-],
-"e": "All agile teams use visual management regardless of skill.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG165",
-"t": "1.3",
-"k": "tm",
-"q": "The three main role types in an agile team are product owner, cross-functional team members and the:",
-"o": [
-"Team director",
-"Team facilitator",
-"Team runner",
-"Team enabler"
-],
-"a": [
-1
-],
-"e": "Team facilitator (scrum master / coach / servant leader).",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG166",
-"t": "3.4",
-"k": "pl",
-"q": "A story card depends on work from someone outside the team who is away. What will you do?",
-"o": [
-"Raise a blocker at the next daily stand up so the team can swarm around the problem and solve it quickly",
-"Bring the piece of work in-house",
-"Ask the product owner to remove that feature for now",
-"Add cost to the budget and find a third party to complete the work"
-],
-"a": [
-0
-],
-"e": "Blockers are raised daily so the team can swarm and solve.",
-"r": "PMBOK 8 · Impediments",
-"ag": 1
-},
-{
-"id": "AG167",
-"t": "1.3",
-"k": "fw",
-"q": "Why is a safe, open environment important to product development?",
-"o": [
-"So the agile team lead knows who to blame",
-"So the team can accurately count the defects",
-"So the team feels free to ask for help, admit to problems or failures and to improve",
-"So the entire team can push work on each other"
+"At least 20 people to cover every skill",
+"Exactly one person per skill",
+"A small team, usually fewer than about 10 people",
+"As many people as the budget allows"
 ],
 "a": [
 2
 ],
-"e": "Psychological safety enables honesty, help-seeking and improvement.",
+"e": "Small teams keep communication simple; fewer channels mean faster coordination.",
+"r": "PMBOK 8 · Resources",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN195",
+"t": "1.3",
+"k": "tm",
+"q": "What is psychological safety in a team?",
+"o": [
+"A shared belief that it is safe to speak up, admit mistakes and take risks without being punished",
+"A guarantee that nobody will be moved to another team",
+"A rule that conflicts are not allowed",
+"A policy that protects team members' personal data"
+],
+"a": [
+0
+],
+"e": "Psychological safety lets people raise problems and ideas, which is essential for learning and improvement.",
+"r": "PMBOK 8 · Principle Build an Empowered Culture",
+"ag": 1,
+"learn": true
+},
+{
+"id": "AN196",
+"t": "1.3",
+"k": "tm",
+"q": "In Tuckman's model, what is the usual order of team development stages?",
+"o": [
+"Norming, forming, performing, storming, adjourning",
+"Forming, norming, storming, adjourning, performing",
+"Storming, forming, norming, performing, adjourning",
+"Forming, storming, norming, performing, adjourning"
+],
+"a": [
+3
+],
+"e": "Teams typically go through forming, storming, norming, performing and adjourning.",
 "r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG168",
-"t": "1.6",
-"k": "st",
-"q": "Which is an agile method for gathering and using feedback to improve?",
+"id": "AN197",
+"t": "1.2",
+"k": "tm",
+"q": "In a 'fist of five' vote, what does a team member showing one or two fingers usually mean?",
 "o": [
-"Having a once-weekly working group meeting",
-"Conducting sprint reviews or demonstrations that include all stakeholders",
-"Sending out project reports to project stakeholders to view",
-"Asking stakeholders for feedback only when development is blocked"
+"Full support for the decision",
+"Concerns that should be discussed before the team moves on",
+"No interest in the topic",
+"Agreement, but only if the sponsor approves"
 ],
 "a": [
 1
 ],
-"e": "Sprint reviews/demos gather feedback continuously.",
-"r": "PMBOK 8 · Adaptive approach · Frameworks",
+"e": "Low numbers signal concerns; the team discusses them before committing to the decision.",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG169",
-"t": "1.6",
-"k": "mt",
-"q": "A business representative keeps pushing for more features than the team's velocity allows. What will you do?",
+"id": "AN198",
+"t": "1.3",
+"k": "tm",
+"q": "Why do agile teams prefer team members who are dedicated to one team?",
 "o": [
-"Show them the team velocity and the points allotted to the cards, and ask them to prioritize the features at the next sprint planning",
-"Add more members",
-"Ask for another business representative who understands the technology better",
-"Remove some features yourself and see if anyone notices"
-],
-"a": [
-0
-],
-"e": "Give the business rep control within the constraint of velocity.",
-"r": "PMBOK 8 · Schedule; measurement",
-"ag": 1
-},
-{
-"id": "AG170",
-"t": "2.9",
-"k": "fw",
-"q": "A functional manager wants to use agile tools to uncover problems in a waterfall project. What do you do?",
-"o": [
-"Write the change into your project management plan and circulate it",
-"Set a weekly working group meeting to discuss the project",
-"Jump straight into iteration planning",
-"Make the product backlog, iteration kanban board and velocity chart all visible in a co-located team area"
-],
-"a": [
-3
-],
-"e": "Visual management is the best tool to detect and prevent problems.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1
-},
-{
-"id": "AG171",
-"t": "1.1",
-"k": "mf",
-"q": "Which is a correct clarifying principle?",
-"o": [
-"Tailor the project approach to suit the project and the team",
-"Ensure executive buy-in",
-"Deliver working software frequently, from a couple of weeks to a couple of months, with a preference to the shorter timescale",
-"Ensure complete planning"
+"It makes it easier to calculate salaries and to compare the productivity of individual members",
+"It allows managers to assign more tasks",
+"It reduces task switching and helps the team build trust and a stable velocity",
+"It removes the need for a product owner"
 ],
 "a": [
 2
 ],
-"e": "\"Deliver working software frequently…\" is a clarifying principle.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
+"e": "Dedicated, stable teams avoid the cost of multitasking and become more predictable and effective.",
+"r": "PMBOK 8 · Resources",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG172",
-"t": "1.1",
-"k": "mf",
-"q": "What is a correct 12th clarifying principle?",
-"o": [
-"Business people should dictate to the development team what to do",
-"Developers can code and release products at a schedule that suits them for complete autonomy",
-"Business people and developers mustn't work together",
-"Business people and developers must work together daily throughout the project"
-],
-"a": [
-3
-],
-"e": "Working together daily is a clarifying principle.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG173",
-"t": "1.3",
-"k": "mf",
-"q": "Which is a correct clarifying principle?",
-"o": [
-"Build projects around a core idea then brainstorm frequently",
-"Find the right executive to support and ensure they tell you the product requirements",
-"Deliver frequently whether an item has been tested or not",
-"Build projects around motivated individuals and give them the environment and support they need, and trust them to get the job done"
-],
-"a": [
-3
-],
-"e": "Motivated individuals + environment/support + trust is a clarifying principle.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG174",
-"t": "1.8",
-"k": "tm",
-"q": "Which is a correct clarifying principle for project communication?",
-"o": [
-"The most efficient and effective method of conveying information to and within a development team is face-to-face communication",
-"Communication is always done in writing just to make sure they have proof",
-"Agile teams ensure downward communication only",
-"When communicating, ensure variety such as telephone, writing and face-to-face"
-],
-"a": [
-0
-],
-"e": "Face-to-face communication is the most efficient and effective.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG175",
-"t": "1.1",
-"k": "mf",
-"q": "Which is a correct clarifying principle?",
-"o": [
-"A union needs to be involved",
-"Working software is the primary measure of progress",
-"Finding risks is the only way to avoid failure",
-"Learning new things helps keep a team engaged"
-],
-"a": [
-1
-],
-"e": "Working software is the primary measure of progress.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG176",
-"t": "3.6",
-"k": "fw",
-"q": "How do you help the team improve as the project progresses?",
-"o": [
-"Ensure the team holds a project post-mortem by the end of the project",
-"Hold a retrospective with the whole team at the end of each iteration and build those lessons into each new iteration",
-"Ask the product owner to show the team where they can improve",
-"Rotate tasks and roles during each iteration"
-],
-"a": [
-1
-],
-"e": "Retrospectives at the end of each iteration drive continuous improvement.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG177",
-"t": "1.5",
-"k": "tm",
-"q": "The sponsor is concerned the development team does not fully understand the requirements. What will you do?",
-"o": [
-"Show them the project management plan with the scope statement",
-"Ask the team to create a high-level prototype and then discuss and review that with all stakeholders",
-"Show the team the project schedule with delivery dates",
-"Hold a retrospective to gather feedback and improve"
-],
-"a": [
-1
-],
-"e": "Prototypes/wireframes give shared understanding and consensus.",
-"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
-"ag": 1
-},
-{
-"id": "AG178",
+"id": "AN199",
 "t": "2.9",
 "k": "mt",
-"q": "What other two factors must you consider when calculating total lead time?",
+"q": "Why should velocity not be used to compare different teams?",
 "o": [
-"Time for testing the code and time for merging the code",
-"Meeting times and lunch times",
-"Value-added time and non-value-added time",
-"Testing and documenting time"
+"Because velocity is calculated in hours, which vary by country",
+"Because story points are relative to each team, so the numbers are not comparable across teams",
+"Because velocity only measures defects, not completed work",
+"Because only the Scrum master may see velocity"
 ],
 "a": [
-2
+1
 ],
-"e": "Lead time includes value-added and non-value-added time.",
+"e": "Each team sizes its own work, so its points scale is unique; velocity is a planning tool for one team, not a performance comparison.",
 "r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
 {
-"id": "AG179",
-"t": "1.5",
-"k": "st",
-"q": "What is the benefit of using prototypes, wireframes and storyboards?",
-"o": [
-"The development team don't have to create the real thing",
-"The team can get together and have another meeting",
-"It allows the users to create new forms that will be required for the new system",
-"It allows the product owner to discuss and agree on requirements with their stakeholders"
-],
-"a": [
-3
-],
-"e": "Prototypes let stakeholders agree on requirements before development spend.",
-"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG180",
-"t": "3.6",
-"k": "tm",
-"q": "A team member does not think they need to attend the retrospective. Why do we hold one?",
-"o": [
-"It helps the team prioritize product features for the next iteration",
-"It allows the team to blame others when things go wrong",
-"It's an opportunity for the whole team to look at their way of work and improve",
-"It showcases a part of the product so everyone can see what was delivered"
-],
-"a": [
-2
-],
-"e": "Retrospectives improve how the team works together.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG181",
-"t": "2.4",
-"k": "mt",
-"q": "Executive asks how the team will make quality everyone's responsibility, leverage skill sets and remove external inputs. What agile method?",
-"o": [
-"Servant leadership",
-"Sprint planning",
-"The daily stand-up",
-"The whole team approach"
-],
-"a": [
-3
-],
-"e": "Whole team approach brings needed skills into the team.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG182",
-"t": "3.4",
-"k": "fw",
-"q": "The team is blocked because it needs expertise from another team. How do you overcome the organizational silo?",
-"o": [
-"Work with the managers of team members you need to have them dedicate the necessary individuals to our cross-functional team",
-"Raise a change request for review by the project change control board",
-"Raise an issue in the issue log for review by the project team",
-"Work with the risk team to raise a project risk and assign an owner"
-],
-"a": [
-0
-],
-"e": "Whole team approach — bring the expertise into the team.",
-"r": "PMBOK 8 · Resources · Lead the Team",
-"ag": 1
-},
-{
-"id": "AG183",
-"t": "1.1",
-"k": "mf",
-"q": "Which is a correct clarifying principle for project workflow?",
-"o": [
-"Agile does not use processes as it prefers individuals and interactions over processes and tools",
-"Agile processes engage and support the team by ensuring sponsors, developers and users all get what they want",
-"Agile processes promote sustainable development",
-"Agile processes help as much work get done as possible — when the team thinks they can't go further, agile pushes them"
-],
-"a": [
-2
-],
-"e": "Agile promotes sustainable development.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG184",
-"t": "2.7",
-"k": "mt",
-"q": "Which is a correct clarifying principle for project quality?",
-"o": [
-"Continuous flow ensures work is done at a reasonable pace and defects are caught",
-"Testing is done at all levels from unit testing to end-to-end testing",
-"Continuous attention to technical excellence and good design enhances quality",
-"Quality is everyone's responsibility, meaning everyone will test the product"
-],
-"a": [
-2
-],
-"e": "Continuous attention to technical excellence and good design enhances quality.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG185",
-"t": "1.1",
-"k": "mf",
-"q": "Which is a correct clarifying principle for simplicity?",
-"o": [
-"Simplicity is only possible when the team first understands how complex the system is",
-"Simplicity is part of every project — everyone naturally simplifies the work as part of their role",
-"Simplicity reduces cost in a project, ensuring executives are always simplifying the process and system",
-"Simplicity — the art of maximizing the amount of work not done — is essential"
-],
-"a": [
-3
-],
-"e": "Maximize the work not done.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG186",
-"t": "3.6",
-"k": "tm",
-"q": "Which is a correct clarifying principle for improving the team over time?",
-"o": [
-"The team will meet daily to build a supportive network of workers",
-"At regular intervals, the team reflects on how to become more effective, then tunes and adjusts its behavior accordingly",
-"Features are regularly improved through refactoring of the code",
-"The project sponsor regularly swaps team member roles to keep everyone learning and growing"
-],
-"a": [
-1
-],
-"e": "The retrospective principle.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG187",
-"t": "1.1",
-"k": "mf",
-"q": "Which is NOT an agile clarifying principle?",
-"o": [
-"Our highest priority is to satisfy the customer through early and continuous delivery of software",
-"Ensure delivery timelines are met at all costs",
-"Welcome changing requirements, even late in development",
-"Deliver working software frequently, from a couple of weeks to a couple of months, with a preference to the shortest timescale"
-],
-"a": [
-1
-],
-"e": "\"At all costs\" contradicts agile's focus on value and scope flexibility.",
-"r": "PMBOK 8 · Adaptive approach · Agile values",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG188",
-"t": "3.6",
-"k": "st",
-"q": "What is the purpose of the five whys?",
-"o": [
-"To ask who, what, where and when to find the cause of the problem",
-"To ask why the issue happened and then why for each reason after that until the cause is found",
-"To ask why the team is working on each feature to give the team purpose",
-"To allocate five whys to each story card to ensure the team knows the reason for working on it"
-],
-"a": [
-1
-],
-"e": "Five whys = root cause analysis (from lean/TPS).",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG189",
-"t": "3.6",
-"k": "tm",
-"q": "What is the focus of the team self-assessment?",
-"o": [
-"How often the team meets during the week",
-"How many story cards the team have completed",
-"How much yearly bonus the team should receive",
-"How the team performs and delivers together"
-],
-"a": [
-3
-],
-"e": "Self-assessment gauges performance, identifies what's working and what to improve.",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG190",
-"t": "3.5",
-"k": "pl",
-"q": "A business representative wants to understand the risk of a particular feature. What will you do next?",
-"o": [
-"Show the risk management plan from your project management plan",
-"Ask the development team if they like the feature",
-"Hold a premortem where each team member writes reasons they think the task or feature might fail so these can be discussed",
-"Check your gut feel for the feature and if it doesn't feel right, look into it more deeply"
-],
-"a": [
-2
-],
-"e": "A premortem brainstorms failure reasons before they occur.",
-"r": "PMBOK 8 · Risk · Plan Risk Responses",
-"ag": 1
-},
-{
-"id": "AG191",
-"t": "3.6",
-"k": "tm",
-"q": "An issue was raised in the retrospective and the team wants to find its root cause. What will you do next?",
-"o": [
-"Perform fishbone (Ishikawa) analysis",
-"Perform Kano analysis",
-"Perform regression analysis",
-"Perform multi-vary chart analysis"
-],
-"a": [
-0
-],
-"e": "Fishbone/Ishikawa is the best tool for root cause analysis (people, information, process, system).",
-"r": "PMBOK 8 · Governance · Manage Project Knowledge",
-"ag": 1
-},
-{
-"id": "AG192",
-"t": "2.1",
-"k": "fw",
-"q": "The organization uses a hybrid model. What does this mean?",
-"o": [
-"The team is a hybrid of developers, designers and business users to get the best return on investment",
-"The product you are developing will use both electricity and fuel for power, like a hybrid car",
-"A combination of predictive (e.g., a project plan planned in advance) and adaptive (e.g., iterations, backlogs, kanban) project methods will be used",
-"A hybrid team environment of physical and software reporting boards will be used"
-],
-"a": [
-2
-],
-"e": "Hybrid = predictive + adaptive methods combined.",
-"r": "PMBOK 8 · Development approaches",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG193",
+"id": "AN200",
 "t": "2.2",
 "k": "pl",
-"q": "In the three C's of user story creation, what do you do first?",
+"q": "What is backlog refinement?",
 "o": [
-"Create the card — the physical or software-driven media describing a user story",
-"Confirm the acceptance criteria",
-"Have a conversation with the team to flesh out those requirements",
-"Catch defects before they're developed by working with quality testers before and after"
+"A meeting where the sponsor approves the release scope and budget",
+"The final review of the product before release to users",
+"A retrospective focused on the product owner's work",
+"An ongoing activity where the product owner and team add detail, estimates and order to backlog items"
 ],
 "a": [
-0
+3
 ],
-"e": "Three C's: Card → Conversation → Confirmation.",
+"e": "Refinement keeps upcoming items clear, small and estimated so they are ready for sprint planning.",
 "r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
-},
-{
-"id": "AG194",
-"t": "2.2",
-"k": "fw",
-"q": "What should go into a user story card?",
-"o": [
-"Key risks of the project and the features being developed, with their owners and mitigations",
-"A wireframe of the feature to be developed that developers can work with",
-"The requirement, its criticality, expected development and test duration, and the acceptance criteria",
-"The benefit of the feature so that key stakeholders are aware of what they'll get"
-],
-"a": [
-2
-],
-"e": "A story card contains requirement, criticality, estimates and acceptance criteria.",
-"r": "PMBOK 8 · Principle Embed Quality",
-"ag": 1,
-"learn": true
-},
-{
-"id": "AG195",
-"t": "2.2",
-"k": "pl",
-"q": "You've created the card with requirements, criticality and acceptance criteria. What do you do next?",
-"o": [
-"Place the card on the kanban board so the team can see the future work",
-"Have a conversation with the developers about how the software will be used, confirm the acceptance criteria and the definition of done",
-"Prioritize the card in the upcoming sprint backlog to ensure the work gets done",
-"Advise the project sponsor and risk manager of the feature details to ensure risks are captured"
-],
-"a": [
-1
-],
-"e": "Next step is Conversation (then Confirmation), per the three C's.",
-"r": "PMBOK 8 · Scope · Validate Scope",
-"ag": 1
 }
 ];

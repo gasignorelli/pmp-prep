@@ -39,6 +39,8 @@ const L="ABCDEFGH";
 const fresh=()=>({goal:0,examDate:"",dev:"",out:[],rout:[],qs:null,sync:null,t:0,xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s}}catch(e){}
+/* drop progress on questions that are no longer in the bank (e.g. the replaced agile set) */
+for(const k in S.cards)if(!BYID[k])delete S.cards[k];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* ---------- shared stats (Supabase): difficulty + percentile bands ---------- */
 const SB_URL="https://irticjsraashoznewtua.supabase.co",SB_KEY=window.PMP_SB_KEY||"";
@@ -142,7 +144,6 @@ function startTrackLesson(){
 function agile(){
   app.innerHTML=goalBar()+`<div class="hero" style="padding-top:22px"><h1>Agile Domain</h1><p>${AG.length} practice questions</p></div>
   <button class="btn" id="mix" style="background:var(--ag);box-shadow:0 4px 0 var(--agd)">Start mixed agile lesson</button>
-  <a class="yt" href="https://www.youtube.com/watch?v=tNIHysh2ZW4" target="_blank" rel="noopener noreferrer"><span class="ytp" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M9 7v10l8-5z"/></svg></span><span><strong>Study video: 200 Agile PMP Questions and Answers</strong><small>David McLachlan · YouTube · opens outside the app ↗</small></span></a>
   <div class="panel"><div class="row"><div class="lab"><span>Agile mastery</span><span>${Math.round(mastery(AG)*100)}%</span></div><div class="hb"><i style="width:${mastery(AG)*100}%;background:var(--ag)"></i></div></div>
   ${AGT.map(([k,n])=>{const qs=AG.filter(q=>q.k===k);return `<div class="tplay"><span class="nm">${esc(n)} <span class="small">(${qs.length})</span></span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" data-k="${k}" aria-label="Practice ${esc(n)}" style="background:var(--ag);box-shadow:0 3px 0 var(--agd)">${PLAY}</button></div>`}).join("")}</div>`;
   document.getElementById("mix").onclick=()=>startTopic(AG,"Agile mix");
