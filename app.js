@@ -115,7 +115,8 @@ function startTrackLesson(){
 
 /* ---------- AGILE (practice area, not a second track) ---------- */
 function agile(){
-  app.innerHTML=goalBar()+`<div class="hero" style="padding-top:22px"><h1>Agile Domain</h1><p>${AG.length} practice questions</p></div>
+  app.innerHTML=goalBar()+`<div class="hero" style="padding-top:22px"><h1>Agile Domain</h1><p>${AG.length} practice questions</p>
+  <a href="https://www.youtube.com/watch?v=tNIHysh2ZW4" target="_blank" rel="noopener noreferrer" class="yt-link">▶ Assistir vídeo sobre Agile</a></div>
   <button class="btn" id="mix" style="background:var(--ag);box-shadow:0 4px 0 var(--agd)">Start mixed agile lesson</button>
   <div class="panel"><div class="row"><div class="lab"><span>Agile mastery</span><span>${Math.round(mastery(AG)*100)}%</span></div><div class="hb"><i style="width:${mastery(AG)*100}%;background:var(--ag)"></i></div></div>
   ${AGT.map(([k,n])=>{const qs=AG.filter(q=>q.k===k);return `<div class="tplay"><span class="nm">${esc(n)} <span class="small">(${qs.length})</span></span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" data-k="${k}" aria-label="Practice ${esc(n)}" style="background:var(--ag);box-shadow:0 3px 0 var(--agd)">${PLAY}</button></div>`}).join("")}</div>`;
