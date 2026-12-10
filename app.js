@@ -1,0 +1,291 @@
+{
+const DOM=[
+ {n:"People",w:33,c:"var(--p)",cd:"var(--pd)"},
+ {n:"Process",w:41,c:"var(--r)",cd:"var(--rd)"},
+ {n:"Business Environment",w:26,c:"var(--b)",cd:"var(--bd)"}];
+const TASKS=[
+ ["1.1",0,"Develop a common vision"],["1.2",0,"Manage conflicts"],["1.3",0,"Lead the project team"],["1.4",0,"Engage stakeholders"],["1.5",0,"Align stakeholder expectations"],["1.6",0,"Manage stakeholder expectations"],["1.7",0,"Help ensure knowledge transfer"],["1.8",0,"Plan and manage communication"],
+ ["2.1",1,"Develop an integrated PM plan and plan delivery"],["2.2",1,"Develop and manage project scope"],["2.3",1,"Help ensure value-based delivery"],["2.4",1,"Plan and manage resources"],["2.5",1,"Plan and manage procurement"],["2.6",1,"Plan and manage finance"],["2.7",1,"Plan and optimize quality"],["2.8",1,"Plan and manage schedule"],["2.9",1,"Evaluate project status"],["2.10",1,"Manage project closure"],
+ ["3.1",2,"Define and establish project governance"],["3.2",2,"Plan and manage project compliance"],["3.3",2,"Manage and control changes"],["3.4",2,"Remove impediments and manage issues"],["3.5",2,"Plan and manage risk"],["3.6",2,"Continuous improvement"],["3.7",2,"Support organizational change"],["3.8",2,"Evaluate external business environment changes"]
+].map(([id,d,n])=>({id,d,n}));
+/* ---------- data ---------- */
+const Q=(window.PMP_CORE||[]).map((x,i)=>({...x,id:"q"+i})).concat(window.PMP_EXTRA||[]).concat(window.PMP_AGILE||[]).flatMap(x=>{const w=(window.PMP_REWRITE||{})[x.id];return w?[{...x,...w},{...x,id:x.id+"d",learn:true}]:[x]}).map(x=>{const H=(window.PMP_HARD||{})[x.id];if(!H||x.learn)return x;let k=0;const o=x.o.map((t,i)=>x.a.includes(i)?t:(H.w[k++]??t));return {...x,o,e:H.e||x.e,hard:1}}).map(x=>{const v=(window.PMP_ALT||{})[x.id];if(!v||x.hard)return x;const o=[...x.o];for(const k in v)if(!x.a.includes(+k))o[k]=v[k];return {...x,o}});
+const EXQ=Q.filter(q=>!q.learn);
+const AG=Q.filter(q=>q.ag);
+const AGT=[["mf","Mindset, values and principles"],["lc","Life cycles and tailoring"],["fw","Frameworks: Scrum, XP, Kanban, scaling"],["pl","Planning, backlog and estimating"],["tm","Team, roles and servant leadership"],["mt","Metrics, flow and quality"],["st","Stakeholders and communication"]];
+const ALL=Q,BYID=Object.fromEntries(ALL.map(q=>[q.id,q]));
+const CASES=window.PMP_CASES||{};
+const domOf=q=>TASKS.find(t=>t.id===q.t).d;
+
+/* ---------- track settings (edit cutoffs here) ---------- */
+const PHASES=[
+ {n:"Kickoff",c:3,cut:0,learn:true},
+ {n:"Planning",c:5,cut:70},
+ {n:"Executing",c:6,cut:75},
+ {n:"Monitoring & Controlling",c:7,cut:85},
+ {n:"Exam rehearsal",c:8,cut:90}];
+const LESSONS=6,PER=5;
+const MIX=[[2,2,1],[2,2,1],[2,2,1],[1,2,2],[2,2,1],[1,2,2]]; /* per lesson: People, Process, Business → 10/12/8 per circle */
+const AG_CIRCLES=7,AG_CUT=75;
+const EX_N=180,EX_SEC=60,EX_MIN=240,BRK_MIN=10;
+
+/* ---------- state ---------- */
+const KEY="pmpquest-v2",DAY=864e5,INT=[0,1,3,7,16,35],HMAX=5,HREG=20*60e3,GOAL=50;
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L="ABCDEFGH";
+const fresh=()=>({xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const regen=()=>{if(S.hearts>=HMAX)return;const n=Math.floor((Date.now()-S.hts)/HREG);if(n>0){S.hearts=Math.min(HMAX,S.hearts+n);S.hts+=n*HREG;save()}};
+const card=id=>S.cards[id]||{box:0,due:"",ok:0,n:0};
+const mastery=qs=>qs.length?qs.reduce((s,q)=>s+Math.min(card(q.id).box,4)/4,0)/qs.length:0;
+const dueList=()=>ALL.filter(q=>{const c=S.cards[q.id];return c&&c.n&&c.due<=today()});
+const addXp=n=>{if(S.dd!==today()){S.dd=today();S.dxp=0}S.xp+=n;S.dxp+=n};
+const grade=(q,ok)=>{const c=card(q.id);c.n++;if(ok){c.ok++;c.box=Math.min(c.box+1,5)}else c.box=0;c.due=addDays(today(),INT[c.box]);S.cards[q.id]=c};
+const bumpStreak=()=>{const t=today();if(S.last===t)return;S.streak=S.last===addDays(t,-1)?S.streak+1:1;S.last=t};
+const weakFirst=qs=>shuffle(qs).map(q=>{const c=card(q.id);return [q,(c.n?c.box+1:0)+Math.random()*1.5]}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+const trackDone=()=>S.tr.ph>=PHASES.length;
+const agDone=()=>S.ag.ci>=AG_CIRCLES;
+
+const app=document.getElementById("app"),top=document.getElementById("top"),tabs=document.getElementById("tabs");
+let view="home",run=null,timerId=null,quitArmed=false;
+
+function stats(){regen();document.getElementById("sStreak").textContent=(S.last===today()||S.last===addDays(today(),-1))?S.streak:0;document.getElementById("sXp").textContent=S.xp;document.getElementById("sHearts").textContent=S.hearts;const d=dueList().length,dot=document.getElementById("dueDot");dot.hidden=!d;dot.textContent=d;for(const b of tabs.querySelectorAll(".tab"))b.classList.toggle("on",b.dataset.v===view)}
+function chrome(on){top.hidden=!on;tabs.hidden=!on}
+const goalBar=()=>{const dxp=S.dd===today()?S.dxp:0;return `<div class="goal"><strong>Daily goal</strong><div class="bar"><i style="width:${Math.min(100,dxp/GOAL*100)}%"></i></div><small>${dxp}/${GOAL} XP</small></div>`};
+const zig=[0,52,78,52,0,-52,-78,-52];
+const PC=["#2f7de1","#8b5cf6","#ff6a4d","#e0a100","#2bb673"],PCD=["#1d5fb3","#6d3fd6","#d4482d","#b07e00","#1e8f58"];
+
+/* ---------- PATH (phase track) ---------- */
+function home(){
+  const T=S.tr;let k=0,h=goalBar();
+  h+=`<div class="track">`;
+  PHASES.forEach((p,pi)=>{
+    const st=pi<T.ph?"done":pi===T.ph?"cur":"lock";
+    h+=`<div class="pban ${st}" style="--pc:${PC[pi]}"><div><small>Phase ${pi+1} of ${PHASES.length}</small><h2>${p.n}</h2><p>${p.c} circles of ${LESSONS} lessons</p></div><span>${st==="done"?"✓ Passed":st==="cur"?"Circle "+(T.ci+1)+"/"+p.c:"🔒"}</span></div>`;
+    for(let ci=0;ci<p.c;ci++){
+      const done=pi<T.ph||(pi===T.ph&&ci<T.ci),cur=pi===T.ph&&ci===T.ci,col=done?"var(--ok)":cur?PC[pi]:"var(--line)",sh=done?"var(--okd)":cur?PCD[pi]:"var(--line)";
+      const hs=T.hist.filter(x=>x.ph===pi&&x.ci===ci),pass=hs.find(x=>x.pass),last=hs[hs.length-1],deg=cur?Math.round(T.li/LESSONS*360):done?360:0;
+      const sub=done?(pass?pass.pct+"% ✓":"✓"):cur?`Lesson ${T.li+1} of ${LESSONS}${T.n?" · "+Math.round(T.ok/T.n*100)+"%":""}${last&&!last.pass?" · retry":""}`:"";
+      h+=`<button class="node${cur?" next":""}" ${cur?"":"disabled"} style="transform:translateX(${zig[k++%8]}px)" aria-label="${esc(p.n)} circle ${pi+1}.${ci+1}"><div class="ring" style="background:conic-gradient(${cur?PC[pi]:col} ${deg}deg,var(--line) 0)"><div class="disc" style="background:${col};--sh:${sh};color:${done||cur?"#fff":"var(--mut)"}">${pi+1}.${ci+1}</div></div>${sub?`<span>${sub}</span>`:""}</button>`;
+    }
+  });
+  h+=`<div class="pban ${trackDone()?"done":"lock"} fin"><div><h2>🏆 Maturity achieved</h2><p>${trackDone()?"You completed every phase. Keep sharp with review and mock exams.":"The finish line: pass every circle of the five phases."}</p></div></div></div>`;
+  h+=`<p class="note">${EXQ.length} scenario questions and ${Q.length-EXQ.length} concept checks across the 26 ECO tasks, including ${AG.length} agile questions. Progress is saved in this browser and is separate from PMP Quest v1.</p><p class="disclaim">Independent study tool. Not affiliated with or endorsed by PMI. PMP and PMBOK are registered marks of the Project Management Institute, Inc.</p>`;
+  app.innerHTML=h;
+  const n=app.querySelector(".node.next");if(n){n.onclick=startTrackLesson;setTimeout(()=>n.scrollIntoView({block:"center"}),60)}
+}
+function startTrackLesson(){
+  regen();if(S.hearts<1)return noHearts();
+  const p=PHASES[S.tr.ph],mix=MIX[S.tr.li],pool=p.learn?Q:EXQ,list=[];
+  mix.forEach((k,d)=>list.push(...weakFirst(pool.filter(q=>domOf(q)===d)).slice(0,k)));
+  begin("track",shuffle(list),{title:`${p.n} ${S.tr.ci+1}.${S.tr.li+1}`});
+}
+
+/* ---------- AGILE (practice area, not a second track) ---------- */
+function agile(){
+  app.innerHTML=goalBar()+`<div class="hero" style="padding-top:22px"><h1>Agile practice</h1><p>${AG.length} questions written by the study group. Mixed lessons pick your weakest and unseen questions first.</p></div>
+  <button class="btn" id="mix" style="background:var(--ag);box-shadow:0 4px 0 var(--agd)">Start mixed agile lesson</button>
+  <div class="panel"><div class="row"><div class="lab"><span>Agile mastery</span><span>${Math.round(mastery(AG)*100)}%</span></div><div class="hb"><i style="width:${mastery(AG)*100}%;background:var(--ag)"></i></div></div>
+  ${AGT.map(([k,n])=>{const qs=AG.filter(q=>q.k===k);return `<div class="tplay"><span class="nm">${esc(n)} <span class="small">(${qs.length})</span></span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" data-k="${k}" aria-label="Practice ${esc(n)}" style="background:var(--ag);box-shadow:0 3px 0 var(--agd)">${PLAY}</button></div>`}).join("")}</div>
+  <p class="note">Agile questions are also part of the three ECO domains: scenario ones appear in the path and the mock exam, concept ones in lessons only.</p>`;
+  document.getElementById("mix").onclick=()=>startTopic(AG,"Agile mix");
+  app.querySelectorAll(".pb[data-k]").forEach(b=>b.onclick=()=>startTopic(AG.filter(q=>q.k===b.dataset.k),AGT.find(x=>x[0]===b.dataset.k)[1]));
+}
+function startTopic(qs,title){regen();if(S.hearts<1)return noHearts();begin("topic",weakFirst(qs).slice(0,PER),{title,back:view})}
+const PLAY=`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>`;
+
+/* ---------- lesson player ---------- */
+function begin(mode,list,extra){run={mode,list,i:0,right:0,first:0,firstOk:0,sel:[],checked:false,again:[],wrong:[],start:Date.now(),...extra};view="play";chrome(false);play()}
+function tagOf(q){const t=TASKS.find(x=>x.id===q.t),d=DOM[t.d];return `<span class="tag" style="background:${d.c}">${d.n} · ${t.id} ${esc(t.n)}${q.ag?" · Agile":""}${q.learn?" · Concept check":""}</span>`}
+const caseChart=q=>`${q.c&&CASES[q.c]?`<details class="case" open><summary>${esc(CASES[q.c].title)}</summary><p>${esc(CASES[q.c].text)}</p></details>`:""}${q.g&&window.PMPChart?`<figure class="chart" style="margin-inline:0">${window.PMPChart(q.g)}</figure>`:""}`;
+function play(){
+  const q=run.list[run.i];
+  if(!run.order||run.order.q!==q.id)run.order={q:q.id,ix:shuffle(q.o.map((_,i)=>i))};
+  const multi=q.a.length>1,pct=run.i/run.list.length*100;
+  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="quit" aria-label="Quit">×</button><div class="prog"><i style="width:${pct}%"></i></div><span class="st" style="color:var(--bad)"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>${S.hearts}</span></div>
+  ${tagOf(q)}${caseChart(q)}<p class="stem">${esc(q.q)}</p><p class="pick">${multi?"Choose "+q.a.length+" answers":"Choose one answer"}</p>
+  <div class="opts">${run.order.ix.map((oi,k)=>`<button class="opt" data-o="${oi}"><b>${L[k]}</b><span>${esc(q.o[oi])}</span></button>`).join("")}</div>
+  <div class="foot" id="foot"><button class="btn" id="chk" disabled>Check</button></div></div>`;
+  run.sel=[];run.checked=false;
+  document.getElementById("quit").onclick=()=>{const m=run.mode;run=null;go(m==="agile"?"agile":"home")};
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(run.checked)return;const o=+b.dataset.o;
+    if(multi){run.sel=run.sel.includes(o)?run.sel.filter(x=>x!==o):[...run.sel,o].slice(-q.a.length)}else run.sel=[o];
+    app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",run.sel.includes(+x.dataset.o)));
+    document.getElementById("chk").disabled=run.sel.length!==q.a.length});
+  document.getElementById("chk").onclick=check;
+}
+function check(){
+  const q=run.list[run.i],ok=run.sel.length===q.a.length&&q.a.every(a=>run.sel.includes(a)),firstTry=!run.again.includes(q.id);
+  run.checked=true;
+  if(firstTry){grade(q,ok);run.first++;if(ok)run.firstOk++}
+  if(ok){run.right++;addXp(run.mode==="review"?5:10);if(run.mode==="review"&&S.hearts<HMAX){S.hearts++;if(S.hearts>=HMAX)S.hts=0}}
+  else{S.hearts=Math.max(0,S.hearts-1);if(!S.hts||S.hearts===HMAX-1)S.hts=Date.now();if(firstTry){run.again.push(q.id);run.list.push(q)}}
+  save();
+  app.querySelectorAll(".opt").forEach(b=>{const o=+b.dataset.o;b.disabled=true;if(q.a.includes(o))b.classList.add("right");else if(run.sel.includes(o))b.classList.add("wrong")});
+  const right=run.order.ix.map((oi,k)=>q.a.includes(oi)?L[k]:null).filter(Boolean).join(" and ");
+  document.getElementById("foot").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><h3>${ok?"Correct!":"Correct answer: "+right}</h3><p>${esc(q.e)}</p><div class="ref">${esc(q.r)}</div><button class="btn ${ok?"ok":"bad"}" id="nx">Continue</button></div>`;
+  const s=app.querySelector(".lbar .st");if(s)s.lastChild.textContent=S.hearts;
+  document.getElementById("nx").onclick=()=>{if(!ok&&S.hearts<1&&run.mode!=="review"){run=null;return noHearts()}next()};
+  document.getElementById("nx").focus();
+}
+function next(){run.i++;if(run.i>=run.list.length)return finish();play()}
+
+function finish(){
+  const r=run;run=null;chrome(true);view="done";
+  addXp(5);bumpStreak();
+  let circle=null,back=r.mode==="agile"?"agile":"home";
+  if(r.mode==="track"||r.mode==="agile"){
+    const T=r.mode==="track"?S.tr:S.ag;T.ok+=r.firstOk;T.n+=r.first;T.li++;
+    if(T.li>=LESSONS){
+      const pct=Math.round(T.ok/T.n*100),cut=r.mode==="track"?PHASES[T.ph].cut:AG_CUT,pass=pct>=cut;
+      circle={pct,cut,pass,name:r.mode==="track"?`${PHASES[T.ph].n} · circle ${T.ci+1}`:`Agile · circle ${T.ci+1}`};
+      T.hist.push({ph:T.ph,ci:T.ci,pct,pass,d:today()});
+      T.li=0;T.ok=0;T.n=0;
+      if(pass){T.ci++;if(r.mode==="track"&&T.ci>=PHASES[T.ph].c){T.ph++;T.ci=0;circle.phaseDone=PHASES[T.ph-1].n}}
+      if(pass)addXp(30);
+    }
+  }
+  save();stats();
+  const acc=r.first?Math.round(r.firstOk/r.first*100):0;
+  app.innerHTML=circle?`<div class="hero"><h1>${circle.pass?(circle.phaseDone?(trackDone()?"Maturity achieved!":circle.phaseDone+" passed!"):"Circle passed!"):"Circle not passed"}</h1><p>${esc(circle.name)}</p><div class="big" style="color:${circle.pass?"var(--ok)":"var(--bad)"}">${circle.pct}%</div><p>${circle.pass?"Score on first attempts. On to the next circle!":"Not enough yet to move on. The circle starts again with new questions, and your mistakes are waiting in Review."}</p></div><button class="btn" id="cont">Continue</button>`
+  :`<div class="hero"><h1>${r.mode==="review"?"Review done!":"Lesson complete!"}</h1><p>${esc(r.title||"")}</p></div>
+  <div class="chips"><div class="chip"><strong>${acc}%</strong><small>first try</small></div><div class="chip"><strong>${S.streak}</strong><small>day streak</small></div><div class="chip"><strong>${S.dxp}</strong><small>XP today</small></div></div>
+  <button class="btn" id="cont">Continue</button>`;
+  document.getElementById("cont").onclick=()=>go(r.mode==="review"?"review":r.mode==="topic"?(r.back||"stats"):back);
+}
+function noHearts(){
+  view="none";chrome(true);stats();
+  const m=Math.ceil((HREG-(Date.now()-S.hts)%HREG)/60e3);
+  app.innerHTML=`<div class="hero"><h1>Out of hearts</h1><p>One heart comes back every 20 minutes (next in ~${m} min). Or earn hearts by answering review questions correctly.</p></div><button class="btn" id="rv">Practice review</button><p></p><button class="btn ghost" id="hm">Back to path</button>`;
+  document.getElementById("rv").onclick=()=>{if(Object.keys(S.cards).length)startReview();else go("home")};
+  document.getElementById("hm").onclick=()=>go("home");
+}
+
+/* ---------- REVIEW ---------- */
+function startReview(){
+  regen();let list=shuffle(dueList()).slice(0,10);
+  if(!list.length)list=ALL.filter(q=>card(q.id).n).sort((a,b)=>card(a.id).ok/card(a.id).n-card(b.id).ok/card(b.id).n).slice(0,8);
+  if(!list.length)return;begin("review",shuffle(list),{title:"Mistakes come back in spaced review."});
+}
+function review(){
+  const d=dueList(),seen=ALL.filter(q=>card(q.id).n),miss=ALL.filter(q=>{const c=card(q.id);return c.n&&c.box===0});
+  const lab=q=>q.t+(q.ag?" · Agile":"");
+  app.innerHTML=`<div class="hero"><h1>Reviewing</h1><p>Every question you miss comes back here. Each correct answer pushes it further out: 1, 3, 7, 16, 35 days. In review, every correct answer gives back 1 heart.</p><div class="big" style="color:var(--r)">${d.length}</div><p>${d.length===1?"question due today":"questions due today"}</p></div>
+  ${seen.length?`<button class="btn" id="go">${d.length?"Start review":miss.length?"Practice questions you got wrong":"Practice weakest questions"}</button>`:`<div class="panel"><p>Complete a lesson to start filling your review queue.</p></div>`}
+  ${miss.length?`<div class="panel"><h3>Questions you got wrong (${miss.length})</h3>${miss.slice(0,60).map(q=>`<div class="wrongq"><p><strong>${lab(q)}</strong> · ${esc(q.q)}</p><p class="ans">${esc(q.a.map(i=>q.o[i]).join(" + "))}</p><p class="small">${esc(q.e)}</p></div>`).join("")}${miss.length>60?`<p class="small">Showing the first 60.</p>`:""}</div>`:""}`;
+  const g=document.getElementById("go");if(g)g.onclick=()=>{if(miss.length&&!d.length){begin("review",shuffle(miss).slice(0,10),{title:"Questions you got wrong"})}else startReview()};
+}
+
+/* ---------- MOCK EXAM (full, with 2 breaks, flags, section review) ---------- */
+const exLeft=()=>{const E=S.exam;return Math.max(0,E.left-(E.t0?Date.now()-E.t0:0))};
+const pauseClock=()=>{const E=S.exam;if(E&&E.t0){E.left=exLeft();E.t0=0;save()}};
+const runClock=()=>{const E=S.exam;if(E&&!E.t0){E.t0=Date.now();save()}};
+const fmt=ms=>{const m=Math.floor(ms/60e3),s=Math.floor(ms%60e3/1e3);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")+":"+String(s).padStart(2,"0")};
+function mock(){
+  const E=S.exam,last=S.exams.slice(-5).reverse();
+  app.innerHTML=`<div class="hero"><h1>Full mock exam</h1><p>Exam conditions: ${EX_N} questions, ${EX_MIN} minutes, three sections of ${EX_SEC} with an optional ${BRK_MIN}-minute break after sections 1 and 2. You can flag questions and move freely within a section, but not back to a finished section.</p></div>
+  ${E?`<div class="panel"><h3>Exam in progress</h3><p>Section ${E.sec+1} of 3 · ${Object.keys(E.ans).length}/${EX_N} answered · ${fmt(exLeft())} left</p></div><button class="btn" id="res">Resume exam</button><p></p><button class="btn ghost" id="ab">Abandon this exam</button>`
+  :`<button class="btn" id="go">Start full mock exam</button>`}
+  <div class="panel"><h3>How questions are drawn</h3><p>Scenario questions only (agile scenarios included), in proportion to the 2026 ECO: People 33% (59), Process 41% (74), Business Environment 26% (47). Concept checks are not included.</p></div>
+  ${last.length?`<div class="panel"><h3>Recent results</h3>${last.map(x=>`<div class="task"><span>${x.d} · ${x.band}</span><span>${x.pct}%</span></div>`).join("")}</div>`:""}`;
+  const g=document.getElementById("go");if(g)g.onclick=startExam;
+  const rs=document.getElementById("res");if(rs)rs.onclick=()=>{S.exam.onBreak?breakView():examPlay()};
+  const ab=document.getElementById("ab");if(ab){let armed=false;ab.onclick=()=>{if(!armed){armed=true;ab.textContent="Tap again to abandon";return}S.exam=null;save();mock()}}
+}
+function startExam(){
+  const k=[59,74,47],ids=[];
+  DOM.forEach((d,di)=>ids.push(...weakFirst(EXQ.filter(q=>domOf(q)===di)).slice(0,k[di]).map(q=>q.id)));
+  const sh=shuffle(ids);
+  S.exam={ids:sh,ord:Object.fromEntries(sh.map(id=>[id,shuffle(BYID[id].o.map((_,i)=>i))])),ans:{},flag:{},i:0,sec:0,left:EX_MIN*60e3,t0:0,onBreak:0,start:Date.now()};
+  save();examPlay();
+}
+function examPlay(){
+  const E=S.exam;if(!E)return go("mock");
+  view="exam";chrome(false);runClock();
+  const q=BYID[E.ids[E.i]],multi=q.a.length>1,sel=E.ans[E.i]||[],lo=E.sec*EX_SEC,hi=lo+EX_SEC-1;
+  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="quit" aria-label="Pause exam">×</button><div class="prog"><i style="width:${(E.i-lo)/EX_SEC*100}%"></i></div><span class="timer" id="tm"></span></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px"><span class="small"><strong>Section ${E.sec+1}/3</strong> · Question ${E.i+1} of ${EX_N}</span><button class="btn ghost flag ${E.flag[E.i]?"on":""}" id="fl" style="width:auto;min-height:38px;padding:0 14px;font-size:14px">${E.flag[E.i]?"★ Flagged":"☆ Flag"}</button></div>
+  ${caseChart(q)}<p class="stem" style="margin-top:12px">${esc(q.q)}</p><p class="pick">${multi?"Choose "+q.a.length+" answers":"Choose one answer"}</p>
+  <div class="opts">${E.ord[q.id].map((oi,k)=>`<button class="opt ${sel.includes(oi)?"sel":""}" data-o="${oi}"><b>${L[k]}</b><span>${esc(q.o[oi])}</span></button>`).join("")}</div>
+  <div class="foot"><div class="exnav"><button class="btn ghost" id="pv" ${E.i<=lo?"disabled":""}>Previous</button><button class="btn ghost" id="rv">Review</button><button class="btn" id="nx">${E.i>=hi?"End section":"Next"}</button></div></div></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=+b.dataset.o;let s=E.ans[E.i]||[];
+    if(multi){s=s.includes(o)?s.filter(x=>x!==o):[...s,o].slice(-q.a.length)}else s=[o];
+    E.ans[E.i]=s;save();app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",s.includes(+x.dataset.o)))});
+  document.getElementById("fl").onclick=()=>{E.flag[E.i]=!E.flag[E.i];if(!E.flag[E.i])delete E.flag[E.i];save();examPlay()};
+  document.getElementById("pv").onclick=()=>{E.i--;save();examPlay()};
+  document.getElementById("nx").onclick=()=>{if(E.i>=hi)return sectionReview();E.i++;save();examPlay()};
+  document.getElementById("rv").onclick=sectionReview;
+  document.getElementById("quit").onclick=()=>{pauseClock();stopTimer();go("mock")};
+  startTimer();
+}
+function sectionReview(){
+  const E=S.exam,lo=E.sec*EX_SEC,idx=Array.from({length:EX_SEC},(_,k)=>lo+k),un=idx.filter(i=>!(E.ans[i]||[]).length).length,fl=idx.filter(i=>E.flag[i]).length;
+  view="exam";chrome(false);
+  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="back" aria-label="Back to question">←</button><div style="flex:1;font-weight:900">Section ${E.sec+1} review</div><span class="timer" id="tm"></span></div>
+  <p class="small" style="margin-top:14px">${EX_SEC-un} answered · ${un} unanswered · ${fl} flagged. Tap a number to go back to it.</p>
+  <div class="legend"><span>■ answered</span><span>□ unanswered</span><span style="color:var(--bd)">● flagged</span></div>
+  <div class="qgrid">${idx.map(i=>`<button class="qg ${(E.ans[i]||[]).length?"ans":""} ${E.flag[i]?"fl":""} ${i===E.i?"cur":""}" data-i="${i}">${i+1}</button>`).join("")}</div>
+  <div class="foot"><button class="btn" id="end">${E.sec<2?"End section "+(E.sec+1):"Submit exam"}</button><p class="small" style="text-align:center">${un?"Unanswered questions count as wrong. ":""}After this you cannot return to section ${E.sec+1}.</p></div></div>`;
+  app.querySelectorAll(".qg").forEach(b=>b.onclick=()=>{E.i=+b.dataset.i;save();examPlay()});
+  document.getElementById("back").onclick=examPlay;
+  const end=document.getElementById("end");let armed=false;
+  end.onclick=()=>{if(!armed){armed=true;end.textContent="Tap again to confirm";return}
+    if(E.sec>=2)return examFinish();
+    E.sec++;E.i=E.sec*EX_SEC;pauseClock();E.onBreak=1;E.brkEnd=Date.now()+BRK_MIN*60e3;save();breakView()};
+  startTimer();
+}
+function breakView(){
+  const E=S.exam;view="exam";chrome(false);stopTimer();
+  app.innerHTML=`<div class="hero"><h1>Optional break</h1><p>Section ${E.sec} is closed. The exam clock is paused while you rest.</p><div class="big" id="bk" style="color:var(--r)"></div><p>Exam time left when you return: ${fmt(E.left)}</p></div><button class="btn" id="go">Start section ${E.sec+1}</button>`;
+  const tickB=()=>{const l=Math.max(0,E.brkEnd-Date.now()),el=document.getElementById("bk");if(el)el.textContent=Math.floor(l/60e3)+":"+String(Math.floor(l%60e3/1e3)).padStart(2,"0");if(!l)endBreak()};
+  const endBreak=()=>{clearInterval(timerId);timerId=null;E.onBreak=0;save();examPlay()};
+  tickB();timerId=setInterval(tickB,1000);
+  document.getElementById("go").onclick=endBreak;
+}
+function startTimer(){stopTimer();const t=()=>{if(!S.exam||S.exam.onBreak)return;const l=exLeft(),el=document.getElementById("tm");if(el){el.textContent=fmt(l);el.style.color=l<5*60e3?"var(--bad)":""}if(!l)examFinish()};t();timerId=setInterval(t,1000)}
+function stopTimer(){clearInterval(timerId);timerId=null}
+function examFinish(){
+  const E=S.exam;stopTimer();if(!E)return;
+  let right=0;const wrong=[],byD=[0,0,0].map(()=>({n:0,ok:0}));
+  E.ids.forEach((id,i)=>{const q=BYID[id],s=E.ans[i]||[],ok=s.length===q.a.length&&q.a.every(a=>s.includes(a));grade(q,ok);const d=byD[domOf(q)];d.n++;if(ok){right++;d.ok++}else wrong.push({q,s})});
+  const pct=Math.round(right/E.ids.length*100),band=pct>=80?"Above Target":pct>=70?"Target":pct>=60?"Below Target":"Needs Improvement";
+  const mins=Math.round((EX_MIN*60e3-exLeft())/60e3);
+  S.exams.push({d:today(),pct,band});S.exam=null;addXp(right*3);bumpStreak();save();
+  view="done";chrome(true);stats();
+  app.innerHTML=`<div class="hero"><h1>${band}</h1><div class="big" style="color:${pct>=70?"var(--ok)":pct>=60?"var(--b)":"var(--bad)"}">${pct}%</div><p>${right} of ${E.ids.length} correct · ${mins} min of exam time</p></div>
+  <div class="rows">${DOM.map((d,di)=>`<div class="row"><div class="lab"><span>${d.n}</span><span>${byD[di].ok}/${byD[di].n} · ${byD[di].n?Math.round(byD[di].ok/byD[di].n*100):0}%</span></div><div class="hb"><i style="width:${byD[di].n?byD[di].ok/byD[di].n*100:0}%;background:${d.c}"></i></div></div>`).join("")}</div>
+  <p class="small">Bands are an unofficial estimate in the style of PMI's report (Above Target, Target, Below Target, Needs Improvement). PMI does not publish a passing score.</p>
+  ${wrong.length?`<div class="panel"><h3>To review (${wrong.length})</h3>${wrong.map(x=>`<div class="wrongq"><p><strong>${x.q.t}</strong> · ${esc(x.q.q)}</p><p class="ans">${esc(x.q.a.map(i=>x.q.o[i]).join(" + "))}</p><p class="small">${esc(x.q.e)}</p></div>`).join("")}</div>`:""}
+  <button class="btn" id="cont">Back to mock</button>`;
+  document.getElementById("cont").onclick=()=>go("mock");
+}
+
+/* ---------- PROGRESS (with play per topic) ---------- */
+function statsView(){
+  const seen=Object.values(S.cards),tot=seen.reduce((s,c)=>s+c.n,0),ok=seen.reduce((s,c)=>s+c.ok,0);
+  const row=(qs,label,attr)=>`<div class="tplay"><span class="nm">${label}</span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" ${attr} aria-label="Practice">${PLAY}</button></div>`;
+  app.innerHTML=`<div class="hero"><h1>Your progress</h1></div>
+  <div class="chips"><div class="chip"><strong>${tot?Math.round(ok/tot*100):0}%</strong><small>correct</small></div><div class="chip"><strong>${seen.filter(c=>c.box>=4).length}/${ALL.length}</strong><small>mastered</small></div><div class="chip"><strong>${S.xp}</strong><small>total XP</small></div></div>
+  ${DOM.map((d,di)=>{const ts=TASKS.filter(t=>t.d===di),dq=Q.filter(q=>domOf(q)===di);return `<div class="panel"><div class="row"><div class="lab"><span>${d.n} · ${d.w}%</span><span>${Math.round(mastery(dq)*100)}%</span></div><div class="hb"><i style="width:${mastery(dq)*100}%;background:${d.c}"></i></div></div>
+   ${ts.map(t=>row(Q.filter(q=>q.t===t.id),`${t.id} ${esc(t.n)}`,`data-t="${t.id}"`)).join("")}</div>`}).join("")}
+  <div class="panel"><div class="row"><div class="lab"><span>Agile topics (also inside the domains)</span><span>${Math.round(mastery(AG)*100)}%</span></div><div class="hb"><i style="width:${mastery(AG)*100}%;background:var(--ag)"></i></div></div>
+   ${AGT.map(([k,n])=>row(AG.filter(q=>q.k===k),esc(n),`data-k="${k}"`)).join("")}</div>
+  <p class="small">Tap ▶ for a ${PER}-question lesson on that topic. Mastery: 0% if never seen or missed last time, 100% after 4 spaced correct answers in a row.</p>
+  <button class="btn ghost" id="rst">Reset all v2 progress</button>`;
+  app.querySelectorAll(".pb[data-t]").forEach(b=>b.onclick=()=>{const t=TASKS.find(x=>x.id===b.dataset.t);startTopic(Q.filter(q=>q.t===t.id),`${t.id} ${t.n}`)});
+  app.querySelectorAll(".pb[data-k]").forEach(b=>b.onclick=()=>startTopic(AG.filter(q=>q.k===b.dataset.k),AGT.find(x=>x[0]===b.dataset.k)[1]));
+  const b=document.getElementById("rst");let armed=false;
+  b.onclick=()=>{if(!armed){armed=true;b.textContent="Tap again to confirm";return}S=fresh();save();go("stats")};
+}
+
+function go(v){view=v;chrome(true);stopTimer();stats();window.scrollTo(0,0);({home,agile,review,mock,stats:statsView})[v]()}
+tabs.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{if(view==="play"||view==="exam")return;go(b.dataset.v)});
+document.addEventListener("keydown",e=>{if(view!=="play"||!run)return;const k=e.key.toUpperCase(),i=L.indexOf(k);const bs=app.querySelectorAll(".opt");
+  if(i>=0&&i<bs.length&&k.length===1)bs[i].click();else if(e.key==="Enter"){const b=document.getElementById("nx")||document.getElementById("chk");if(b&&!b.disabled&&document.activeElement!==b){e.preventDefault();b.click()}}});
+go("home");
+}
