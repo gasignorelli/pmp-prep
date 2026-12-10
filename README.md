@@ -17,4 +17,14 @@ Gamified PMP exam study app (2026 ECO). Version 2 lives in its own repository; P
 3. Settings → Pages → Source: "Deploy from a branch" → Branch `main`, folder `/ (root)` → Save.
 4. After 1–2 minutes the app is at `https://<your-user>.github.io/pmp-quest-v2/`.
 
+## Shared statistics (Supabase)
+- **Difficulty:** every question shows Easy / Medium / Hard. It starts from a rule (concept checks easy; scenarios medium; charts, cases, calculations and "choose two" hard) and adjusts to the real first-attempt accuracy of all users (easy > 75%, hard < 45%).
+- **Percentile bands:** the Progress tab shows "You are ahead of 25 / 50 / 75 / 90% of users", from the last 100 answers weighted by difficulty. It appears once the user has 50 answers and there are 20 active users.
+- Answers are sent anonymously (random device ID, no name or e-mail).
+
+### One-time setup
+1. Supabase → SQL Editor → New query → paste `supabase-setup.sql` → Run.
+2. `config.js` already holds the project's publishable key. The project URL is set in `app.js` (`SB_URL`).
+3. Free Supabase projects pause after a week with little activity; with daily use this should not happen. A paused project keeps its data and can be resumed from the dashboard.
+
 Independent study tool. Not affiliated with or endorsed by PMI. PMP and PMBOK are registered marks of the Project Management Institute, Inc.
