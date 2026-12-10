@@ -1,0 +1,50 @@
+.github/workflows/maintenance.yml 
+# PMP Quest 2 · Supabase maintenance
+# - every day: a small query so the free Supabase project is never paused for inactivity
+# - every Monday (or when run by hand): a backup of answers, reports and mock results, kept 90 days
+#   under Actions → this workflow → the run → Artifacts.
+# The weekly backup needs the repository secret ADMIN_SECRET (your dashboard password):
+#   Settings → Secrets and variables → Actions → New repository secret.
+name: Supabase maintenance
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+env:
+  SB_URL: https://irticjsraashoznewtua.supabase.co
+  SB_KEY: sb_publishable_LLHoCeBYpAG03PvmJAvSrA_f6LG4tsZ
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the database
+        run: |
+          curl -sSf -X POST "$SB_URL/rest/v1/rpc/question_stats" \
+            -H "apikey: $SB_KEY" -H "Content-Type: application/json" -d '{}' -o /dev/null
+          echo "Supabase answered."
+
+  backup:
+    if: github.event.schedule == '41 3 * * 1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Export data
+        env:
+          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
+        run: |
+          if [ -z "$ADMIN_SECRET" ]; then echo "ADMIN_SECRET is not set: skipping backup."; exit 0; fi
+          jq -n --arg s "$ADMIN_SECRET" '{p_secret:$s}' > body.json
+          curl -sSf -X POST "$SB_URL/rest/v1/rpc/admin_export" \
+            -H "apikey: $SB_KEY" -H "Content-Type: application/json" --data @body.json -o "backup-$(date +%F).json"
+          rm body.json
+          ls -l backup-*.json
+      - name: Keep the backup for 90 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup-${{ github.run_number }}
+          path: backup-*.json
+          if-no-files-found: ignore
+          retention-days: 90
