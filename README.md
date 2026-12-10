@@ -27,4 +27,17 @@ Gamified PMP exam study app (2026 ECO). Version 2 lives in its own repository; P
 2. `config.js` already holds the project's publishable key. The project URL is set in `app.js` (`SB_URL`).
 3. Free Supabase projects pause after a week with little activity; with daily use this should not happen. A paused project keeps its data and can be resumed from the dashboard.
 
+## Report, sync, mock analysis, admin dashboard
+- **Report this question:** link under every explanation; reports go to Supabase.
+- **Use on other devices:** Progress → "Create my sync code" (6 characters). Enter it on another device to continue there. No account.
+- **Mock analysis:** after a full mock, the 5 tasks with most errors (▶ to practice) and the average time per question per section vs. exam pace (80 s).
+- **Admin dashboard:** `dashboard.html` (same site, e.g. `/pmp-prep/dashboard.html`), protected by the password stored in Supabase. Users, activity, accuracy, question levels, reported questions (with "Resolved"), questions to check, mock results, searchable list of all questions.
+- **Maintenance:** `.github/workflows/maintenance.yml` pings Supabase daily (no pausing) and makes a weekly backup kept 90 days (needs the repository secret `ADMIN_SECRET`).
+
+### Setup for this part
+1. Supabase → SQL Editor → run `supabase-setup-2.sql`.
+2. In the SQL Editor, set your dashboard password (choose your own):
+   `insert into public.admin_secret values (encode(sha256(convert_to('YOUR-PASSWORD', 'UTF8')), 'hex'));`
+3. GitHub → Settings → Secrets and variables → Actions → New repository secret: name `ADMIN_SECRET`, value = the same password.
+
 Independent study tool. Not affiliated with or endorsed by PMI. PMP and PMBOK are registered marks of the Project Management Institute, Inc.

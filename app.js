@@ -36,7 +36,7 @@ const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L="ABCDEFGH";
-const fresh=()=>({dev:"",out:[],qs:null,xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
+const fresh=()=>({dev:"",out:[],rout:[],qs:null,sync:null,t:0,xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -46,8 +46,17 @@ if(!S.dev){try{S.dev=crypto.randomUUID()}catch(e){S.dev="10000000-1000-4000-8000
 const rpc=async(fn,args)=>{if(!SB_KEY)throw new Error("off");const h={"Content-Type":"application/json",apikey:SB_KEY};if(SB_KEY.startsWith("eyJ"))h.Authorization="Bearer "+SB_KEY;
   const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args||{})});if(!r.ok)throw new Error(r.status);return r.json()};
 let flushing=false;
-async function flush(){if(flushing||!SB_KEY||!S.out.length)return;flushing=true;
-  try{while(S.out.length){const b=S.out.slice(0,50);await rpc("log_answers",{p_device:S.dev,p_items:b});S.out.splice(0,b.length);save()}}catch(e){}flushing=false}
+async function flush(){if(flushing||!SB_KEY)return;flushing=true;
+  try{while(S.out.length){const b=S.out.slice(0,50);await rpc("log_answers",{p_device:S.dev,p_items:b});S.out.splice(0,b.length);save()}
+      while(S.rout&&S.rout.length){const r=S.rout[0];await rpc(r.fn,r.args);S.rout.shift();save()}}catch(e){}flushing=false}
+const queue=(fn,args)=>{S.rout=S.rout||[];S.rout.push({fn,args});save();flush()};
+/* progress sync across devices (6-character code) */
+const CODE_AB="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const newCode=()=>{const r=new Uint32Array(6);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<6;i++)r[i]=Math.random()*1e9}return Array.from(r,x=>CODE_AB[x%CODE_AB.length]).join("")};
+const syncPayload=()=>{const {out,rout,qs,sync,...rest}=S;return rest};
+const touch=()=>{S.t=Date.now()};
+async function pushSync(){if(!SB_KEY||!S.sync||!S.sync.code)return;try{const t=await rpc("save_progress",{p_code:S.sync.code,p_data:syncPayload()});if(t){S.sync.at=Date.now();save()}}catch(e){}}
+async function pullSync(){if(!SB_KEY||!S.sync||!S.sync.code)return false;try{const r=await rpc("load_progress",{p_code:S.sync.code});if(r&&r.data&&(r.data.t||0)>(S.t||0)){S={...fresh(),...r.data,out:S.out,rout:S.rout,qs:S.qs,sync:{...S.sync,at:Date.now()}};save();return true}}catch(e){}return false}
 async function loadStats(force){if(!SB_KEY)return;if(!force&&S.qs&&Date.now()-S.qs.ts<6*3600e3)return;
   try{const rows=await rpc("question_stats");const d={};for(const x of rows)d[x.qid]=[x.n,x.p];S.qs={ts:Date.now(),d};save()}catch(e){}}
 const CALC=/€|\b(CPI|SPI|EAC|ETC|TCPI|PERT|EMV|BAC|IRR|NPV|ROI)\b|payback|story points|velocity of \d|\d+ (days|points)/;
@@ -142,10 +151,18 @@ function check(){
   save();
   app.querySelectorAll(".opt").forEach(b=>{const o=+b.dataset.o;b.disabled=true;if(q.a.includes(o))b.classList.add("right");else if(run.sel.includes(o))b.classList.add("wrong")});
   const right=run.order.ix.map((oi,k)=>q.a.includes(oi)?L[k]:null).filter(Boolean).join(" and ");
-  document.getElementById("foot").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><h3>${ok?"Correct!":"Correct answer: "+right}</h3><p>${esc(q.e)}</p><div class="ref">${esc(q.r)}</div><button class="btn ${ok?"ok":"bad"}" id="nx">Continue</button></div>`;
+  document.getElementById("foot").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><h3>${ok?"Correct!":"Correct answer: "+right}</h3><p>${esc(q.e)}</p><div class="ref">${esc(q.r)}${SB_KEY?`<span id="repw"> · <button class="replink" id="rep">⚑ Report this question</button></span>`:""}</div><div id="repbox"></div><button class="btn ${ok?"ok":"bad"}" id="nx">Continue</button></div>`;
+  const rb=document.getElementById("rep");if(rb)rb.onclick=()=>reportForm(q);
   const s=app.querySelector(".lbar .st");if(s)s.lastChild.textContent=S.hearts;
   document.getElementById("nx").onclick=()=>{if(!ok&&S.hearts<1&&run.mode!=="review"){run=null;return noHearts()}next()};
   document.getElementById("nx").focus();
+}
+function reportForm(q){
+  const box=document.getElementById("repbox");if(!box)return;const rs=[["wrong_key","The marked answer is wrong"],["ambiguous","More than one answer fits"],["typo","Typo or unclear English"],["other","Something else"]];
+  box.innerHTML=`<div class="repf"><p><strong>What is wrong with this question?</strong></p>${rs.map(([k,l],i)=>`<label><input type="radio" name="rr" value="${k}" ${i?"":"checked"}> ${l}</label>`).join("")}<textarea id="rn" maxlength="500" rows="2" placeholder="Optional: tell us more"></textarea><div class="repb"><button class="btn ghost" id="rc">Cancel</button><button class="btn" id="rs">Send report</button></div></div>`;
+  document.getElementById("rc").onclick=()=>{box.innerHTML=""};
+  document.getElementById("rs").onclick=()=>{const r=box.querySelector("input[name=rr]:checked").value,n=document.getElementById("rn").value.slice(0,500);
+    queue("report_question",{p_device:S.dev,p_qid:q.id,p_reason:r,p_note:n});box.innerHTML=`<p class="small" style="font-weight:800">Thanks! The report was sent to the question authors.</p>`;const b=document.getElementById("repw");if(b)b.remove()};
 }
 function next(){run.i++;if(run.i>=run.list.length)return finish();play()}
 
@@ -164,7 +181,7 @@ function finish(){
       if(pass)addXp(30);
     }
   }
-  save();stats();flush();
+  touch();save();stats();flush();pushSync();
   const acc=r.first?Math.round(r.firstOk/r.first*100):0;
   app.innerHTML=circle?`<div class="hero"><h1>${circle.pass?(circle.phaseDone?(trackDone()?"Maturity achieved!":circle.phaseDone+" passed!"):"Circle passed!"):"Circle not passed"}</h1><p>${esc(circle.name)}</p><div class="big" style="color:${circle.pass?"var(--ok)":"var(--bad)"}">${circle.pct}%</div><p>${circle.pass?"Score on first attempts. On to the next circle!":"Not enough yet to move on. The circle starts again with new questions, and your mistakes are waiting in Review."}</p></div><button class="btn" id="cont">Continue</button>`
   :`<div class="hero"><h1>${r.mode==="review"?"Review done!":"Lesson complete!"}</h1><p>${esc(r.title||"")}</p></div>
@@ -221,6 +238,7 @@ function startExam(){
 function examPlay(){
   const E=S.exam;if(!E)return go("mock");
   view="exam";chrome(false);runClock();
+  E.tm=E.tm||{};E.q0=Date.now();
   const q=BYID[E.ids[E.i]],multi=q.a.length>1,sel=E.ans[E.i]||[],lo=E.sec*EX_SEC,hi=lo+EX_SEC-1;
   app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="quit" aria-label="Pause exam">×</button><div class="prog"><i style="width:${(E.i-lo)/EX_SEC*100}%"></i></div><span class="timer" id="tm"></span></div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px"><span class="small"><strong>Section ${E.sec+1}/3</strong> · Question ${E.i+1} of ${EX_N}</span><button class="btn ghost flag ${E.flag[E.i]?"on":""}" id="fl" style="width:auto;min-height:38px;padding:0 14px;font-size:14px">${E.flag[E.i]?"★ Flagged":"☆ Flag"}</button></div>
@@ -230,13 +248,14 @@ function examPlay(){
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=+b.dataset.o;let s=E.ans[E.i]||[];
     if(multi){s=s.includes(o)?s.filter(x=>x!==o):[...s,o].slice(-q.a.length)}else s=[o];
     E.ans[E.i]=s;save();app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",s.includes(+x.dataset.o)))});
-  document.getElementById("fl").onclick=()=>{E.flag[E.i]=!E.flag[E.i];if(!E.flag[E.i])delete E.flag[E.i];save();examPlay()};
-  document.getElementById("pv").onclick=()=>{E.i--;save();examPlay()};
-  document.getElementById("nx").onclick=()=>{if(E.i>=hi)return sectionReview();E.i++;save();examPlay()};
-  document.getElementById("rv").onclick=sectionReview;
-  document.getElementById("quit").onclick=()=>{pauseClock();stopTimer();go("mock")};
+  document.getElementById("fl").onclick=()=>{leaveQ();E.flag[E.i]=!E.flag[E.i];if(!E.flag[E.i])delete E.flag[E.i];save();examPlay()};
+  document.getElementById("pv").onclick=()=>{leaveQ();E.i--;save();examPlay()};
+  document.getElementById("nx").onclick=()=>{leaveQ();if(E.i>=hi)return sectionReview();E.i++;save();examPlay()};
+  document.getElementById("rv").onclick=()=>{leaveQ();sectionReview()};
+  document.getElementById("quit").onclick=()=>{leaveQ();pauseClock();stopTimer();go("mock")};
   startTimer();
 }
+function leaveQ(){const E=S.exam;if(E&&E.q0){E.tm[E.i]=(E.tm[E.i]||0)+Math.min(Date.now()-E.q0,30*60e3);E.q0=0;save()}}
 function sectionReview(){
   const E=S.exam,lo=E.sec*EX_SEC,idx=Array.from({length:EX_SEC},(_,k)=>lo+k),un=idx.filter(i=>!(E.ans[i]||[]).length).length,fl=idx.filter(i=>E.flag[i]).length;
   view="exam";chrome(false);
@@ -269,21 +288,27 @@ function examFinish(){
   E.ids.forEach((id,i)=>{const q=BYID[id],s=E.ans[i]||[],ok=s.length===q.a.length&&q.a.every(a=>s.includes(a));grade(q,ok);const d=byD[domOf(q)];d.n++;if(ok){right++;d.ok++}else wrong.push({q,s})});
   const pct=Math.round(right/E.ids.length*100),band=pct>=80?"Above Target":pct>=70?"Target":pct>=60?"Below Target":"Needs Improvement";
   const mins=Math.round((EX_MIN*60e3-exLeft())/60e3);
-  S.exams.push({d:today(),pct,band});S.exam=null;addXp(right*3);bumpStreak();save();flush();
+  const byT={};E.ids.forEach((id,i)=>{const q=BYID[id],s=E.ans[i]||[],ok=s.length===q.a.length&&q.a.every(a=>s.includes(a));const x=byT[q.t]=byT[q.t]||{n:0,w:0};x.n++;if(!ok)x.w++});
+  const worst=Object.entries(byT).filter(([,x])=>x.w).sort((a,b)=>b[1].w-a[1].w||b[1].w/b[1].n-a[1].w/a[1].n).slice(0,5);
+  const tm=E.tm||{},secAvg=[0,1,2].map(s=>{let t=0,n=0;for(let i=s*EX_SEC;i<(s+1)*EX_SEC;i++)if(tm[i]){t+=tm[i];n++}return n?Math.max(1,Math.round(t/n/1e3)):0}),allT=Object.values(tm),avg=allT.length?Math.max(1,Math.round(allT.reduce((x,y)=>x+y,0)/allT.length/1e3)):0,TGT=Math.round(EX_MIN*60/EX_N);
+  S.exams.push({d:today(),pct,band,avg});S.exam=null;addXp(right*3);bumpStreak();touch();save();queue("log_exam",{p_device:S.dev,p_pct:pct,p_minutes:mins});pushSync();
   view="done";chrome(true);stats();
   app.innerHTML=`<div class="hero"><h1>${band}</h1><div class="big" style="color:${pct>=70?"var(--ok)":pct>=60?"var(--b)":"var(--bad)"}">${pct}%</div><p>${right} of ${E.ids.length} correct · ${mins} min of exam time</p></div>
   <div class="rows">${DOM.map((d,di)=>`<div class="row"><div class="lab"><span>${d.n}</span><span>${byD[di].ok}/${byD[di].n} · ${byD[di].n?Math.round(byD[di].ok/byD[di].n*100):0}%</span></div><div class="hb"><i style="width:${byD[di].n?byD[di].ok/byD[di].n*100:0}%;background:${d.c}"></i></div></div>`).join("")}</div>
+  ${worst.length?`<div class="panel"><h3>Where you lost the most points</h3>${worst.map(([t,x])=>{const tk=TASKS.find(k=>k.id===t);return `<div class="tplay"><span class="nm">${t} ${esc(tk.n)}</span><span class="pc" style="width:auto">${x.w} of ${x.n} wrong</span><button class="pb" data-t="${t}" aria-label="Practice ${t}">${PLAY}</button></div>`}).join("")}</div>`:""}
+  <div class="panel"><h3>Your pace</h3><div class="chips" style="margin:6px 0 8px">${secAvg.map((s,i)=>`<div class="chip"><strong style="color:${s>TGT?"var(--bad)":"var(--okd)"}">${s?s+" s":"—"}</strong><small>Section ${i+1}</small></div>`).join("")}</div><p class="small">Average ${avg} s per question. The real exam allows about ${TGT} s per question (${EX_MIN} min for ${EX_N}).${avg>TGT?" You were slower than exam pace: practice reading the last line of the question first.":" You are within exam pace."}</p></div>
   <p class="small">Bands are an unofficial estimate in the style of PMI's report (Above Target, Target, Below Target, Needs Improvement). PMI does not publish a passing score.</p>
   ${wrong.length?`<div class="panel"><h3>To review (${wrong.length})</h3>${wrong.map(x=>`<div class="wrongq"><p><strong>${x.q.t}</strong> · ${esc(x.q.q)}</p><p class="ans">${esc(x.q.a.map(i=>x.q.o[i]).join(" + "))}</p><p class="small">${esc(x.q.e)}</p></div>`).join("")}</div>`:""}
   <button class="btn" id="cont">Back to mock</button>`;
   document.getElementById("cont").onclick=()=>go("mock");
+  app.querySelectorAll(".pb[data-t]").forEach(b=>b.onclick=()=>{const t=TASKS.find(x=>x.id===b.dataset.t);view="mock";startTopic(Q.filter(q=>q.t===t.id),`${t.id} ${t.n}`)});
 }
 
 /* ---------- PROGRESS (with play per topic) ---------- */
 function statsView(){
   const seen=Object.values(S.cards),tot=seen.reduce((s,c)=>s+c.n,0),ok=seen.reduce((s,c)=>s+c.ok,0);
   const row=(qs,label,attr)=>`<div class="tplay"><span class="nm">${label}</span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" ${attr} aria-label="Practice">${PLAY}</button></div>`;
-  app.innerHTML=`<div class="hero"><h1>Your progress</h1></div><div class="panel band" id="band"><h3>How you compare</h3><p class="small">Checking…</p></div>
+  app.innerHTML=`<div class="hero"><h1>Your progress</h1></div><div class="panel band" id="band"><h3>How you compare</h3><p class="small">Checking…</p></div><div class="panel" id="sync"></div>
   <div class="chips"><div class="chip"><strong>${tot?Math.round(ok/tot*100):0}%</strong><small>correct</small></div><div class="chip"><strong>${seen.filter(c=>c.box>=4).length}/${ALL.length}</strong><small>mastered</small></div><div class="chip"><strong>${S.xp}</strong><small>total XP</small></div></div>
   ${DOM.map((d,di)=>{const ts=TASKS.filter(t=>t.d===di),dq=Q.filter(q=>domOf(q)===di);return `<div class="panel"><div class="row"><div class="lab"><span>${d.n} · ${d.w}%</span><span>${Math.round(mastery(dq)*100)}%</span></div><div class="hb"><i style="width:${mastery(dq)*100}%;background:${d.c}"></i></div></div>
    ${ts.map(t=>row(Q.filter(q=>q.t===t.id),`${t.id} ${esc(t.n)}`,`data-t="${t.id}"`)).join("")}</div>`}).join("")}
@@ -292,10 +317,25 @@ function statsView(){
   app.querySelectorAll(".pb[data-t]").forEach(b=>b.onclick=()=>{const t=TASKS.find(x=>x.id===b.dataset.t);startTopic(Q.filter(q=>q.t===t.id),`${t.id} ${t.n}`)});
   app.querySelectorAll(".pb[data-k]").forEach(b=>b.onclick=()=>startTopic(AG.filter(q=>q.k===b.dataset.k),AGT.find(x=>x[0]===b.dataset.k)[1]));
   const b=document.getElementById("rst");let armed=false;
-  b.onclick=()=>{if(!armed){armed=true;b.textContent="Tap again to confirm";return}S={...fresh(),dev:S.dev,qs:S.qs};save();go("stats")};
-  showBand();
+  b.onclick=()=>{if(!armed){armed=true;b.textContent="Tap again to confirm";return}S={...fresh(),dev:S.dev,qs:S.qs,sync:S.sync};touch();pushSync();save();go("stats")};
+  showBand();syncCard();
 }
 
+function syncCard(msg){
+  const el=document.getElementById("sync");if(!el)return;
+  if(!SB_KEY){el.innerHTML=`<h3>Use on other devices</h3><p class="small">Available in the online (GitHub) version.</p>`;return}
+  const c=S.sync&&S.sync.code;
+  el.innerHTML=`<h3>Use on other devices</h3>${c?`<p>Your sync code</p><div class="code">${c}</div><p class="small">Enter this code on your phone or another computer to continue where you left off. Keep it private: anyone with the code can see and change this progress.${S.sync.at?" Last synced "+new Date(S.sync.at).toLocaleString()+".":""}</p><div class="repb"><button class="btn ghost" id="sstop">Stop syncing here</button><button class="btn" id="snow">Sync now</button></div>`
+   :`<p class="small">Create a code to keep the same progress on your phone and computer. No account needed.</p><button class="btn" id="smk">Create my sync code</button><div class="codein"><input id="sin" maxlength="6" placeholder="Have a code? e.g. K7PX3Q" autocomplete="off" autocapitalize="characters"><button class="btn ghost" id="sld">Use code</button></div>`}${msg?`<p class="small" style="font-weight:800;color:var(--r)">${esc(msg)}</p>`:""}`;
+  const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+  on("smk",async()=>{S.sync={code:newCode()};touch();save();await pushSync();syncCard(S.sync.at?"Code created. Use it on your other devices.":"Code created, but the server could not be reached. It will sync later.")});
+  on("snow",async()=>{const got=await pullSync();if(!got){touch();await pushSync()}go("stats")});
+  let armed=false;on("sstop",()=>{const b=document.getElementById("sstop");if(!armed){armed=true;b.textContent="Tap again to stop";return}S.sync=null;save();syncCard("This device no longer syncs. Your progress stays here.")});
+  let armL=false;on("sld",async()=>{const v=(document.getElementById("sin").value||"").toUpperCase().trim();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(v))return syncCard("A code has 6 letters and numbers.");
+    if(!armL&&Object.keys(S.cards).length){armL=true;document.getElementById("sld").textContent="Replace this device's progress?";return}
+    try{const r=await rpc("load_progress",{p_code:v});if(!r||!r.data)return syncCard("Code not found. Check the letters and try again.");
+      S={...fresh(),...r.data,out:S.out,rout:S.rout,qs:S.qs,sync:{code:v,at:Date.now()}};save();go("stats")}catch(e){syncCard("Could not reach the server. Try again.")}});
+}
 async function showBand(){
   const el=document.getElementById("band");if(!el)return;const put=t=>{const e=document.getElementById("band");if(e)e.innerHTML=`<h3>How you compare</h3>${t}`};
   if(!SB_KEY)return put(`<p class="small">Comparison with other users is available in the online (GitHub) version.</p>`);
@@ -308,7 +348,9 @@ async function showBand(){
 }
 function go(v){view=v;chrome(true);stopTimer();stats();window.scrollTo(0,0);({home,agile,review,mock,stats:statsView})[v]()}
 tabs.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{if(view==="play"||view==="exam")return;go(b.dataset.v)});
-document.addEventListener("keydown",e=>{if(view!=="play"||!run)return;const k=e.key.toUpperCase(),i=L.indexOf(k);const bs=app.querySelectorAll(".opt");
+document.addEventListener("keydown",e=>{if(view!=="play"||!run||/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;const k=e.key.toUpperCase(),i=L.indexOf(k);const bs=app.querySelectorAll(".opt");
   if(i>=0&&i<bs.length&&k.length===1)bs[i].click();else if(e.key==="Enter"){const b=document.getElementById("nx")||document.getElementById("chk");if(b&&!b.disabled&&document.activeElement!==b){e.preventDefault();b.click()}}});
 go("home");flush();loadStats().then(()=>{if(view==="home")home()});
+pullSync().then(g=>{if(g&&(view==="home"||view==="stats"))go(view)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){flush();pushSync()}});
 }

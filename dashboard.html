@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMP Quest admin dashboard</title>
+<meta name="claude:search" content="Admin dashboard for the PMP Quest study app. Shows users, activity per day, answer accuracy, reported questions with a resolve button, question difficulty levels, questions that may need review and mock exam results, read from the app's Supabase statistics with an admin password.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain admin console, numbers first
+   IDEA: the study group's control room — who studies, which questions break
+   PICTURE: KPI row + daily activity bars at the top
+   COLOUR and TYPE: same tokens as the app; Nunito
+   LAYOUT: 1100px column; panels stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13161c);--ink:light-dark(#1b2230,#eef1f6);--mut:light-dark(#6b7486,#9aa3b5);--line:light-dark(#e3e7ee,#2a303c);--card:light-dark(#f5f7fa,#1c2029);--p:#ff6a4d;--r:#2f7de1;--rd:#1d5fb3;--b:#e0a100;--ok:#2bb673;--okd:#1e8f58;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+.btn{border:0;border-radius:12px;background:var(--r);color:#fff;font-weight:900;min-height:44px;padding:0 16px;box-shadow:0 3px 0 var(--rd);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--r);box-shadow:none;border:2px solid var(--line)}
+.btn.sm{min-height:34px;padding:0 10px;font-size:13px}
+input,select{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);font-size:16px;min-height:44px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;padding-bottom:0;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;margin-right:auto}.logo b{color:var(--p)}.logo small{color:var(--mut);font-size:13px}
+.login{max-width:380px;margin:70px auto;display:grid;gap:12px;text-align:center}
+.login p{color:var(--mut);margin:0}
+.err{color:var(--bad);font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
+.kpi{border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi strong{display:block;font-size:30px;font-weight:900;line-height:1.1}.kpi small{color:var(--mut);font-weight:800;font-size:13px}
+.panel{border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.panel h2{font-size:19px;margin-bottom:4px}.panel>.sub{color:var(--mut);font-size:13px;font-weight:700;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}.grid2 .panel{margin:0}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:8px;border-bottom:2px solid var(--line)}
+.bars div{flex:1;background:var(--r);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div:hover{background:var(--rd)}
+.axis{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;font-weight:800;margin-top:4px}
+.row{margin:8px 0}.lab{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14px;margin-bottom:4px}.lab span:last-child{color:var(--mut);white-space:nowrap}
+.hb{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.hb i{display:block;height:100%;border-radius:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:900;padding:7px 8px;border-bottom:2px solid var(--line);white-space:nowrap;cursor:pointer}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:900;color:#fff;border-radius:8px;padding:1px 8px;white-space:nowrap}
+details summary{cursor:pointer;font-weight:700}
+details ol{margin:6px 0 0;padding-left:20px}details li.ok{color:var(--okd);font-weight:800}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tools input{flex:1;min-width:180px}
+.note{color:var(--mut);font-size:13px}
+.empty{color:var(--mut);font-weight:700;padding:10px 0}
+@media(max-width:600px){table{font-size:13px}.hide-s{display:none}}
+</style>
+<header class="top"><div class="wrap"><div class="logo">PMP<b>Quest</b> <small>admin</small></div><span id="upd" class="note"></span><button class="btn ghost sm" id="ref" hidden>Refresh</button><button class="btn ghost sm" id="out" hidden>Log out</button></div></header>
+<main class="wrap" id="main">
+  <form class="login" id="login"><h1>Admin dashboard</h1><p>Enter the dashboard password you set in Supabase.</p><input type="password" id="pw" placeholder="Password" autocomplete="current-password" required><button class="btn" type="submit">Open dashboard</button><p class="err" id="lerr"></p></form>
+</main>
+
+<script src="bank-core.js"></script>
+<script src="bank-people.js"></script>
+<script src="bank-process.js"></script>
+<script src="bank-business.js"></script>
+<script src="bank-cases.js"></script>
+<script src="bank-mindset.js"></script>
+<script src="bank-rewrites.js"></script>
+<script src="bank2-people-a.js"></script>
+<script src="bank2-people-b.js"></script>
+<script src="bank2-process-a.js"></script>
+<script src="bank2-process-b.js"></script>
+<script src="bank2-business.js"></script>
+<script src="bank2-cases.js"></script>
+<script src="bank-graphs.js"></script>
+<script src="bank-graphs2.js"></script>
+<script src="bank-new.js"></script>
+<script src="bank-alt.js"></script>
+<script src="bank-hard.js"></script>
+<script src="bank-agile.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const SB_URL="https://irticjsraashoznewtua.supabase.co",SB_KEY=window.PMP_SB_KEY||"";
+const DOMS=[["People","var(--p)"],["Process","var(--r)"],["Business Environment","var(--b)"]];
+const Q=(window.PMP_CORE||[]).map((x,i)=>({...x,id:"q"+i})).concat(window.PMP_EXTRA||[]).concat(window.PMP_AGILE||[]).flatMap(x=>{const w=(window.PMP_REWRITE||{})[x.id];return w?[{...x,...w},{...x,id:x.id+"d",learn:true}]:[x]}).map(x=>{const H=(window.PMP_HARD||{})[x.id];if(!H||x.learn)return x;let k=0;const o=x.o.map((t,i)=>x.a.includes(i)?t:(H.w[k++]??t));return {...x,o,hard:1}}).map(x=>{const v=(window.PMP_ALT||{})[x.id];if(!v||x.hard)return x;const o=[...x.o];for(const k in v)if(!x.a.includes(+k))o[k]=v[k];return {...x,o}});
+const BY=Object.fromEntries(Q.map(q=>[q.id,q]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CALC=/€|\b(CPI|SPI|EAC|ETC|TCPI|PERT|EMV|BAC|IRR|NPV|ROI)\b|payback|story points|velocity of \d|\d+ (days|points)/;
+const prior=q=>q.learn?.8:(q.g||q.c||q.a.length>1||CALC.test(q.q))?.4:.6;
+const level=(q,s)=>{const p0=prior(q),p=s?(s.n*s.pct/100+10*p0)/(s.n+10):p0;return p>.75?"Easy":p<.45?"Hard":"Medium"};
+const LV={Easy:"var(--ok)",Medium:"var(--b)",Hard:"var(--bad)"};
+const REASON={wrong_key:"Marked answer is wrong",ambiguous:"More than one answer fits",typo:"Typo / unclear English",other:"Other"};
+const main=document.getElementById("main");
+let pw="";try{pw=sessionStorage.getItem("pmpq-admin")||""}catch(e){}
+let D=null,filter="",dom="",sortK="n",sortD=-1;
+
+const rpc=async(fn,args)=>{const h={"Content-Type":"application/json",apikey:SB_KEY};if(SB_KEY.startsWith("eyJ"))h.Authorization="Bearer "+SB_KEY;
+  const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||("HTTP "+r.status));return j};
+
+async function load(){
+  document.getElementById("upd").textContent="Loading…";
+  try{D=await rpc("admin_overview",{p_secret:pw});try{sessionStorage.setItem("pmpq-admin",pw)}catch(e){}render()}
+  catch(e){pw="";try{sessionStorage.removeItem("pmpq-admin")}catch(x){}loginView(/authorized/.test(e.message)?"Wrong password.":"Could not reach Supabase: "+e.message)}
+}
+function loginView(msg){
+  document.getElementById("ref").hidden=document.getElementById("out").hidden=true;document.getElementById("upd").textContent="";
+  main.innerHTML=`<form class="login" id="login"><h1>Admin dashboard</h1><p>Enter the dashboard password you set in Supabase.</p><input type="password" id="pw" placeholder="Password" autocomplete="current-password" required><button class="btn" type="submit">Open dashboard</button><p class="err">${esc(msg||"")}</p></form>`;
+  bindLogin();
+}
+function bindLogin(){document.getElementById("login").onsubmit=e=>{e.preventDefault();pw=document.getElementById("pw").value;load()}}
+
+function render(){
+  document.getElementById("ref").hidden=document.getElementById("out").hidden=false;
+  document.getElementById("upd").textContent="Updated "+new Date().toLocaleTimeString();
+  const st=Object.fromEntries((D.questions||[]).map(x=>[x.qid,x]));
+  const lv={Easy:0,Medium:0,Hard:0};Q.forEach(q=>lv[level(q,st[q.id])]++);
+  const dAcc=[0,1,2].map(d=>{let n=0,ok=0;for(const x of D.questions||[]){const q=BY[x.qid];if(q&&+q.t[0]-1===d){n+=x.n;ok+=x.n*x.pct/100}}return{n,p:n?Math.round(ok/n*100):0}});
+  const days=[];for(let i=29;i>=0;i--){const t=new Date(Date.now()-i*864e5);days.push(t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"))}
+  const pd=Object.fromEntries((D.per_day||[]).map(x=>[x.day,x])),mx=Math.max(1,...days.map(d=>pd[d]?pd[d].answers:0));
+  const check=(D.questions||[]).filter(x=>x.n>=10&&(x.pct<30||x.pct>=97)).sort((a,b)=>a.pct-b.pct);
+  const reps=D.reports||[];
+  main.innerHTML=`
+  <div class="kpis">
+   ${[[D.users,"users (all time)"],[D.active7,"active last 7 days"],[D.active30,"active last 30 days"],[D.answers,"answers"],[(D.accuracy??0)+"%","correct on first try"],[D.synced,"sync codes"],[D.exams,"mock exams"+(D.exam_avg!=null?" · avg "+D.exam_avg+"%":"")],[reps.reduce((s,r)=>s+r.n,0),"open reports"]].map(([v,l])=>`<div class="kpi"><strong>${esc(v??0)}</strong><small>${l}</small></div>`).join("")}
+  </div>
+  <section class="panel"><h2>Activity, last 30 days</h2><p class="sub">Answers per day (hover a bar for users)</p>
+   <div class="bars">${days.map(d=>{const x=pd[d];return `<div style="height:${x?x.answers/mx*100:0}%" title="${d}: ${x?x.answers+" answers, "+x.users+" users":"no activity"}"></div>`}).join("")}</div>
+   <div class="axis"><span>${days[0].slice(5)}</span><span>${days[15].slice(5)}</span><span>today</span></div></section>
+  <div class="grid2">
+   <section class="panel"><h2>Accuracy by domain</h2><p class="sub">First-attempt answers from all users</p>
+    ${DOMS.map(([n,c],i)=>`<div class="row"><div class="lab"><span>${n}</span><span>${dAcc[i].p}% · ${dAcc[i].n} answers</span></div><div class="hb"><i style="width:${dAcc[i].p}%;background:${c}"></i></div></div>`).join("")}</section>
+   <section class="panel"><h2>Question levels</h2><p class="sub">Starting rule adjusted by real accuracy (${(D.questions||[]).length} of ${Q.length} questions answered so far)</p>
+    ${Object.entries(lv).map(([k,v])=>`<div class="row"><div class="lab"><span>${k}</span><span>${v} questions</span></div><div class="hb"><i style="width:${v/Q.length*100}%;background:${LV[k]}"></i></div></div>`).join("")}</section>
+  </div>
+  <section class="panel"><h2>Reported questions</h2><p class="sub">Open reports from users. Fix the question in the bank files, then mark it resolved.</p>
+   ${reps.length?`<div class="scroll"><table><thead><tr><th>Question</th><th>Reason</th><th>Reports</th><th class="hide-s">Last</th><th></th></tr></thead><tbody>
+   ${reps.map(r=>`<tr><td>${qcell(r.qid)}${(r.notes||[]).filter(Boolean).map(n=>`<div class="note">“${esc(n)}”</div>`).join("")}</td><td>${esc(REASON[r.reason]||r.reason)}</td><td class="n">${r.n}</td><td class="n hide-s">${new Date(r.last).toLocaleDateString()}</td><td><button class="btn ghost sm" data-res="${esc(r.qid)}">Resolved</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">No open reports.</p>`}</section>
+  <section class="panel"><h2>Questions to check</h2><p class="sub">10+ answers and under 30% correct (possible wrong key or ambiguity) or 97%+ correct (too easy)</p>
+   ${check.length?`<div class="scroll"><table><thead><tr><th>Question</th><th>Answers</th><th>Correct</th></tr></thead><tbody>${check.map(x=>`<tr><td>${qcell(x.qid)}</td><td class="n">${x.n}</td><td class="n" style="color:${x.pct<30?"var(--bad)":"var(--okd)"};font-weight:900">${x.pct}%</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Nothing to check yet. Questions appear here after 10 answers.</p>`}</section>
+  <section class="panel"><h2>Mock exams</h2><p class="sub">Last 30 full mock exams (anonymous)</p>
+   ${(D.exam_recent||[]).length?`<div class="bars" style="height:110px">${D.exam_recent.slice().reverse().map(e=>`<div style="height:${e.pct}%;background:${e.pct>=80?"var(--ok)":e.pct>=70?"var(--r)":e.pct>=60?"var(--b)":"var(--bad)"}" title="${new Date(e.created_at).toLocaleDateString()}: ${e.pct}% in ${e.minutes} min"></div>`).join("")}</div><p class="note">Green: Above Target (80%+) · Blue: Target (70–79%) · Amber: Below Target · Red: Needs Improvement</p>`:`<p class="empty">No mock exams finished yet.</p>`}</section>
+  <section class="panel"><h2>All questions</h2><p class="sub">Click a column to sort. Click a question to see its options.</p>
+   <div class="tools"><input id="flt" placeholder="Search text or ID" value="${esc(filter)}"><select id="dom"><option value="">All domains</option>${DOMS.map(([n],i)=>`<option value="${i}" ${dom===String(i)?"selected":""}>${n}</option>`).join("")}</select></div>
+   <div class="scroll"><table id="all"></table></div></section>
+  <p class="note">Data from Supabase. Answers are anonymous (random device IDs). Keep this page's link and password private.</p>`;
+  main.querySelectorAll("[data-res]").forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="…";try{await rpc("admin_resolve",{p_secret:pw,p_qid:b.dataset.res});load()}catch(e){b.textContent="Error"}});
+  document.getElementById("flt").oninput=e=>{filter=e.target.value;table(st)};
+  document.getElementById("dom").onchange=e=>{dom=e.target.value;table(st)};
+  table(st);
+}
+function qcell(id){const q=BY[id];if(!q)return `<strong>${esc(id)}</strong> <span class="note">(not in the current bank)</span>`;
+  return `<details><summary><strong>${esc(id)}</strong> · ${esc(q.t)}${q.ag?" · Agile":""} · ${esc(q.q.length>110?q.q.slice(0,110)+"…":q.q)}</summary><p>${esc(q.q)}</p><ol type="A">${q.o.map((o,i)=>`<li class="${q.a.includes(i)?"ok":""}">${esc(o)}</li>`).join("")}</ol></details>`}
+function qdet(q){return `<details><summary>${esc(q.q.length>110?q.q.slice(0,110)+"…":q.q)}</summary><p>${esc(q.q)}</p><ol type="A">${q.o.map((o,i)=>`<li class="${q.a.includes(i)?"ok":""}">${esc(o)}</li>`).join("")}</ol></details>`}
+function table(st){
+  const f=filter.toLowerCase();
+  let rows=Q.map(q=>{const s=st[q.id];return{q,n:s?s.n:0,pct:s?s.pct:null,lv:level(q,s)}}).filter(r=>(!dom||String(+r.q.t[0]-1)===dom)&&(!f||r.q.id.toLowerCase().includes(f)||r.q.q.toLowerCase().includes(f)));
+  const key={id:r=>r.q.id,t:r=>r.q.t,lv:r=>({Easy:0,Medium:1,Hard:2})[r.lv],n:r=>r.n,pct:r=>r.pct??-1}[sortK];
+  rows.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*sortD});
+  const shown=rows.slice(0,200);
+  const t=document.getElementById("all");
+  t.innerHTML=`<thead><tr>${[["id","ID"],["t","Task"],["lv","Level"],["n","Answers"],["pct","Correct"]].map(([k,l])=>`<th data-k="${k}">${l}${sortK===k?(sortD>0?" ▲":" ▼"):""}</th>`).join("")}<th class="hide-s">Question</th></tr></thead><tbody>
+  ${shown.map(r=>`<tr><td><strong>${esc(r.q.id)}</strong></td><td>${esc(r.q.t)}${r.q.ag?" · Agile":""}${r.q.learn?" · concept":""}</td><td><span class="pill" style="background:${LV[r.lv]}">${r.lv}</span></td><td class="n">${r.n}</td><td class="n">${r.pct==null?"—":r.pct+"%"}</td><td class="hide-s">${qdet(r.q)}</td></tr>`).join("")}</tbody>`+(rows.length>200?`<caption class="note" style="caption-side:bottom;text-align:left">Showing 200 of ${rows.length}. Use search or sort to narrow down.</caption>`:"");
+  t.querySelectorAll("th[data-k]").forEach(h=>h.onclick=()=>{const k=h.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==="id"||k==="t"?1:-1}table(st)});
+}
+document.getElementById("ref").onclick=load;
+document.getElementById("out").onclick=()=>{pw="";try{sessionStorage.removeItem("pmpq-admin")}catch(e){}loginView("")};
+if(!SB_KEY)loginView("Supabase key missing in config.js.");else if(pw)load();else bindLogin();
+}
+</script>
+</body>
+</html>
