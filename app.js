@@ -103,11 +103,10 @@ function startTrackLesson(){
 
 /* ---------- AGILE (practice area, not a second track) ---------- */
 function agile(){
-  app.innerHTML=goalBar()+`<div class="hero" style="padding-top:22px"><h1>Agile practice</h1><p>${AG.length} questions written by the study group. Mixed lessons pick your weakest and unseen questions first.</p></div>
+  app.innerHTML=goalBar()+`<div class="hero" style="padding-top:22px"><h1>Agile Domain</h1><p>${AG.length} practice questions</p></div>
   <button class="btn" id="mix" style="background:var(--ag);box-shadow:0 4px 0 var(--agd)">Start mixed agile lesson</button>
   <div class="panel"><div class="row"><div class="lab"><span>Agile mastery</span><span>${Math.round(mastery(AG)*100)}%</span></div><div class="hb"><i style="width:${mastery(AG)*100}%;background:var(--ag)"></i></div></div>
-  ${AGT.map(([k,n])=>{const qs=AG.filter(q=>q.k===k);return `<div class="tplay"><span class="nm">${esc(n)} <span class="small">(${qs.length})</span></span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" data-k="${k}" aria-label="Practice ${esc(n)}" style="background:var(--ag);box-shadow:0 3px 0 var(--agd)">${PLAY}</button></div>`}).join("")}</div>
-  <p class="note">Agile questions are also part of the three ECO domains: scenario ones appear in the path and the mock exam, concept ones in lessons only.</p>`;
+  ${AGT.map(([k,n])=>{const qs=AG.filter(q=>q.k===k);return `<div class="tplay"><span class="nm">${esc(n)} <span class="small">(${qs.length})</span></span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" data-k="${k}" aria-label="Practice ${esc(n)}" style="background:var(--ag);box-shadow:0 3px 0 var(--agd)">${PLAY}</button></div>`}).join("")}</div>`;
   document.getElementById("mix").onclick=()=>startTopic(AG,"Agile mix");
   app.querySelectorAll(".pb[data-k]").forEach(b=>b.onclick=()=>startTopic(AG.filter(q=>q.k===b.dataset.k),AGT.find(x=>x[0]===b.dataset.k)[1]));
 }
