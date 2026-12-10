@@ -36,7 +36,7 @@ const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L="ABCDEFGH";
-const fresh=()=>({dev:"",out:[],rout:[],qs:null,sync:null,t:0,xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
+const fresh=()=>({goal:0,examDate:"",dev:"",out:[],rout:[],qs:null,sync:null,t:0,xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -83,7 +83,32 @@ let view="home",run=null,timerId=null,quitArmed=false;
 
 function stats(){regen();document.getElementById("sStreak").textContent=(S.last===today()||S.last===addDays(today(),-1))?S.streak:0;document.getElementById("sXp").textContent=S.xp;document.getElementById("sHearts").textContent=S.hearts;const d=dueList().length,dot=document.getElementById("dueDot");dot.hidden=!d;dot.textContent=d;for(const b of tabs.querySelectorAll(".tab"))b.classList.toggle("on",b.dataset.v===view)}
 function chrome(on){top.hidden=!on;tabs.hidden=!on}
-const goalBar=()=>{const dxp=S.dd===today()?S.dxp:0;return `<div class="goal"><strong>Daily goal</strong><div class="bar"><i style="width:${Math.min(100,dxp/GOAL*100)}%"></i></div><small>${dxp}/${GOAL} XP</small></div>`};
+const goalXp=()=>S.goal||GOAL;
+const daysTo=d=>{if(!d)return null;const [y,m,dd]=d.split("-").map(Number),t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((new Date(y,m-1,dd)-a)/DAY)};
+const lessonsLeft=()=>{const T=S.tr;if(T.ph>=PHASES.length)return 0;let n=(PHASES[T.ph].c-T.ci)*LESSONS-T.li;for(let p=T.ph+1;p<PHASES.length;p++)n+=PHASES[p].c*LESSONS;return n};
+const XP_PER_LESSON=40; /* about 5 questions × 10 XP × 70% right + 5 XP for finishing */
+function planFor(days){const L=lessonsLeft(),avail=Math.max(1,days-7),per=L?Math.ceil(L/avail):0,xp=L?Math.max(50,Math.ceil(per*XP_PER_LESSON/10)*10):100;return {L,avail,per,xp}}
+let goalOpen=false;
+const goalBar=()=>{const dxp=S.dd===today()?S.dxp:0,G=goalXp(),dl=daysTo(S.examDate);
+  return `<div class="goal"><strong>Daily goal</strong><div class="bar"><i style="width:${Math.min(100,dxp/G*100)}%"></i></div><small>${dxp}/${G} XP</small><button class="gedit" id="gEdit" aria-label="Set your exam date and daily goal">✎</button></div>
+  ${dl!==null?`<p class="gnote">${dl>0?dl+" days to your exam":dl===0?"Exam day: good luck!":"Exam date passed: set a new one with ✎"}</p>`:""}
+  ${goalOpen?goalForm():""}`};
+function goalForm(){const dl=daysTo(S.examDate),d=dl&&dl>0?dl:60,p=planFor(d);
+  return `<div class="panel gform"><h3>Plan your daily goal</h3><label for="gDays">In how many days is your exam?</label>
+  <div class="codein"><input id="gDays" type="number" min="1" max="730" inputmode="numeric" value="${d}"><span class="small" id="gDate"></span></div>
+  <p id="gPlan" class="small" style="font-size:14px;margin:10px 0">${planText(d,p)}</p>
+  <div class="repb"><button class="btn ghost" id="gCancel">Cancel</button><button class="btn" id="gSave">Set goal: ${p.xp} XP/day</button></div>
+  ${S.goal?`<p style="text-align:center;margin:8px 0 0"><button class="xmin" id="gReset">Back to the default (50 XP, no exam date)</button></p>`:""}</div>`}
+function planText(d,p){if(!p.L)return `You finished the path. Keep ${p.xp} XP a day with review, Agile practice and mock exams.`;
+  return d<=7?`Only ${d} days left: focus on full mock exams and your Reviewing list. To finish the path you would need ${p.per} lessons a day.`
+  :`You have <strong>${p.L} lessons</strong> left on the path. Finishing them in ${p.avail} days leaves your last week free for 2 full mock exams and review: about <strong>${p.per} lesson${p.per>1?"s":""} a day</strong>, which is about <strong>${p.xp} XP a day</strong>.`}
+app.addEventListener("click",e=>{const id=e.target&&e.target.id;
+  if(id==="gEdit"){goalOpen=!goalOpen;go(view)}
+  else if(id==="gCancel"){goalOpen=false;go(view)}
+  else if(id==="gReset"){S.goal=0;S.examDate="";save();goalOpen=false;go(view)}
+  else if(id==="gSave"){const d=Math.max(1,Math.min(730,parseInt(document.getElementById("gDays").value)||60));S.goal=planFor(d).xp;S.examDate=addDays(today(),d);touch();save();pushSync();goalOpen=false;go(view)}});
+app.addEventListener("input",e=>{if(e.target&&e.target.id==="gDays"){const d=Math.max(1,Math.min(730,parseInt(e.target.value)||0));if(!d)return;const p=planFor(d),[y,m,dd]=addDays(today(),d).split("-");
+  document.getElementById("gPlan").innerHTML=planText(d,p);document.getElementById("gSave").textContent=`Set goal: ${p.xp} XP/day`;document.getElementById("gDate").textContent=`Exam on ${dd}/${m}/${y}`}});
 const zig=[0,52,78,52,0,-52,-78,-52];
 const PC=["#2f7de1","#8b5cf6","#ff6a4d","#e0a100","#2bb673"],PCD=["#1d5fb3","#6d3fd6","#d4482d","#b07e00","#1e8f58"];
 
@@ -104,7 +129,7 @@ function home(){
   h+=`<div class="pban ${trackDone()?"done":"lock"} fin"><div><h2>🏆 Maturity achieved</h2><p>${trackDone()?"You completed every phase. Keep sharp with review and mock exams.":"The finish line: pass every circle of the five phases."}</p></div></div></div>`;
   h+=`<p class="note">${EXQ.length} scenario questions and ${Q.length-EXQ.length} concept checks across the 26 ECO tasks, including ${AG.length} agile questions. Progress is saved in this browser and is separate from PMP Quest v1.</p><p class="disclaim">Independent study tool. Not affiliated with or endorsed by PMI. PMP and PMBOK are registered marks of the Project Management Institute, Inc.</p>`;
   app.innerHTML=h;
-  const n=app.querySelector(".node.next");if(n){n.onclick=startTrackLesson;setTimeout(()=>n.scrollIntoView({block:"center"}),60)}
+  const n=app.querySelector(".node.next");if(n){n.onclick=startTrackLesson;if(!goalOpen)setTimeout(()=>n.scrollIntoView({block:"center"}),60)}
 }
 function startTrackLesson(){
   regen();if(S.hearts<1)return noHearts();
@@ -115,9 +140,9 @@ function startTrackLesson(){
 
 /* ---------- AGILE (practice area, not a second track) ---------- */
 function agile(){
-  app.innerHTML=goalBar()+`<div class="hero" style="padding-top:22px"><h1>Agile Domain</h1><p>${AG.length} practice questions</p>
-  <a href="https://www.youtube.com/watch?v=tNIHysh2ZW4" target="_blank" rel="noopener noreferrer" class="yt-link">▶ Assistir vídeo sobre Agile</a></div>
+  app.innerHTML=goalBar()+`<div class="hero" style="padding-top:22px"><h1>Agile Domain</h1><p>${AG.length} practice questions</p></div>
   <button class="btn" id="mix" style="background:var(--ag);box-shadow:0 4px 0 var(--agd)">Start mixed agile lesson</button>
+  <a class="yt" href="https://www.youtube.com/watch?v=tNIHysh2ZW4" target="_blank" rel="noopener noreferrer"><span class="ytp" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M9 7v10l8-5z"/></svg></span><span><strong>Study video: 200 Agile PMP Questions and Answers</strong><small>David McLachlan · YouTube · opens outside the app ↗</small></span></a>
   <div class="panel"><div class="row"><div class="lab"><span>Agile mastery</span><span>${Math.round(mastery(AG)*100)}%</span></div><div class="hb"><i style="width:${mastery(AG)*100}%;background:var(--ag)"></i></div></div>
   ${AGT.map(([k,n])=>{const qs=AG.filter(q=>q.k===k);return `<div class="tplay"><span class="nm">${esc(n)} <span class="small">(${qs.length})</span></span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" data-k="${k}" aria-label="Practice ${esc(n)}" style="background:var(--ag);box-shadow:0 3px 0 var(--agd)">${PLAY}</button></div>`}).join("")}</div>`;
   document.getElementById("mix").onclick=()=>startTopic(AG,"Agile mix");
