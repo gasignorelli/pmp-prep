@@ -23,7 +23,7 @@ const PHASES=[
  {n:"Planning",c:5,cut:70},
  {n:"Executing",c:6,cut:75},
  {n:"Monitoring & Controlling",c:7,cut:85},
- {n:"Exam rehearsal",c:8,cut:90}];
+ {n:"Exam rehearsal",c:8,cut:90,noEasy:true}];
 const LESSONS=6,PER=5;
 const MIX=[[2,2,1],[2,2,1],[2,2,1],[1,2,2],[2,2,1],[1,2,2]]; /* per lesson: People, Process, Business → 10/12/8 per circle */
 const AG_CIRCLES=7,AG_CUT=75;
@@ -36,16 +36,31 @@ const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L="ABCDEFGH";
-const fresh=()=>({xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
+const fresh=()=>({dev:"",out:[],qs:null,xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ---------- shared stats (Supabase): difficulty + percentile bands ---------- */
+const SB_URL="https://irticjsraashoznewtua.supabase.co",SB_KEY=window.PMP_SB_KEY||"";
+if(!S.dev){try{S.dev=crypto.randomUUID()}catch(e){S.dev="10000000-1000-4000-8000-"+String(Date.now()).padStart(12,"0").slice(-12)}save()}
+const rpc=async(fn,args)=>{if(!SB_KEY)throw new Error("off");const h={"Content-Type":"application/json",apikey:SB_KEY};if(SB_KEY.startsWith("eyJ"))h.Authorization="Bearer "+SB_KEY;
+  const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args||{})});if(!r.ok)throw new Error(r.status);return r.json()};
+let flushing=false;
+async function flush(){if(flushing||!SB_KEY||!S.out.length)return;flushing=true;
+  try{while(S.out.length){const b=S.out.slice(0,50);await rpc("log_answers",{p_device:S.dev,p_items:b});S.out.splice(0,b.length);save()}}catch(e){}flushing=false}
+async function loadStats(force){if(!SB_KEY)return;if(!force&&S.qs&&Date.now()-S.qs.ts<6*3600e3)return;
+  try{const rows=await rpc("question_stats");const d={};for(const x of rows)d[x.qid]=[x.n,x.p];S.qs={ts:Date.now(),d};save()}catch(e){}}
+const CALC=/€|\b(CPI|SPI|EAC|ETC|TCPI|PERT|EMV|BAC|IRR|NPV|ROI)\b|payback|story points|velocity of \d|\d+ (days|points)/;
+const prior=q=>q.learn?.8:(q.g||q.c||q.a.length>1||CALC.test(q.q))?.4:.6;
+const diffP=q=>{const s=S.qs&&S.qs.d[q.id],m=10,p0=prior(q);return s?(s[0]*s[1]+m*p0)/(s[0]+m):p0};
+const level=q=>{const p=diffP(q);return p>.75?"Easy":p<.45?"Hard":"Medium"};
+const LV={Easy:"var(--ok)",Medium:"var(--b)",Hard:"var(--bad)"};
 const regen=()=>{if(S.hearts>=HMAX)return;const n=Math.floor((Date.now()-S.hts)/HREG);if(n>0){S.hearts=Math.min(HMAX,S.hearts+n);S.hts+=n*HREG;save()}};
 const card=id=>S.cards[id]||{box:0,due:"",ok:0,n:0};
 const mastery=qs=>qs.length?qs.reduce((s,q)=>s+Math.min(card(q.id).box,4)/4,0)/qs.length:0;
 const dueList=()=>ALL.filter(q=>{const c=S.cards[q.id];return c&&c.n&&c.due<=today()});
 const addXp=n=>{if(S.dd!==today()){S.dd=today();S.dxp=0}S.xp+=n;S.dxp+=n};
-const grade=(q,ok)=>{const c=card(q.id);c.n++;if(ok){c.ok++;c.box=Math.min(c.box+1,5)}else c.box=0;c.due=addDays(today(),INT[c.box]);S.cards[q.id]=c};
+const grade=(q,ok)=>{S.out.push({q:q.id,ok});if(S.out.length>3000)S.out=S.out.slice(-3000);const c=card(q.id);c.n++;if(ok){c.ok++;c.box=Math.min(c.box+1,5)}else c.box=0;c.due=addDays(today(),INT[c.box]);S.cards[q.id]=c};
 const bumpStreak=()=>{const t=today();if(S.last===t)return;S.streak=S.last===addDays(t,-1)?S.streak+1:1;S.last=t};
 const weakFirst=qs=>shuffle(qs).map(q=>{const c=card(q.id);return [q,(c.n?c.box+1:0)+Math.random()*1.5]}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
 const trackDone=()=>S.tr.ph>=PHASES.length;
@@ -81,7 +96,7 @@ function home(){
 }
 function startTrackLesson(){
   regen();if(S.hearts<1)return noHearts();
-  const p=PHASES[S.tr.ph],mix=MIX[S.tr.li],pool=p.learn?Q:EXQ,list=[];
+  const p=PHASES[S.tr.ph],mix=MIX[S.tr.li],pool=(p.learn?Q:EXQ).filter(q=>!p.noEasy||level(q)!=="Easy"),list=[];
   mix.forEach((k,d)=>list.push(...weakFirst(pool.filter(q=>domOf(q)===d)).slice(0,k)));
   begin("track",shuffle(list),{title:`${p.n} ${S.tr.ci+1}.${S.tr.li+1}`});
 }
@@ -101,7 +116,7 @@ const PLAY=`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"
 
 /* ---------- lesson player ---------- */
 function begin(mode,list,extra){run={mode,list,i:0,right:0,first:0,firstOk:0,sel:[],checked:false,again:[],wrong:[],start:Date.now(),...extra};view="play";chrome(false);play()}
-function tagOf(q){const t=TASKS.find(x=>x.id===q.t),d=DOM[t.d];return `<span class="tag" style="background:${d.c}">${d.n} · ${t.id} ${esc(t.n)}${q.ag?" · Agile":""}${q.learn?" · Concept check":""}</span>`}
+function tagOf(q){const t=TASKS.find(x=>x.id===q.t),d=DOM[t.d];return `<div class="tags"><span class="tag" style="background:${d.c}">${d.n} · ${t.id} ${esc(t.n)}${q.ag?" · Agile":""}${q.learn?" · Concept check":""}</span> <span class="tag" style="background:${LV[level(q)]}">${level(q)}</span></div>`}
 const caseChart=q=>`${q.c&&CASES[q.c]?`<details class="case" open><summary>${esc(CASES[q.c].title)}</summary><p>${esc(CASES[q.c].text)}</p></details>`:""}${q.g&&window.PMPChart?`<figure class="chart" style="margin-inline:0">${window.PMPChart(q.g)}</figure>`:""}`;
 function play(){
   const q=run.list[run.i];
@@ -150,7 +165,7 @@ function finish(){
       if(pass)addXp(30);
     }
   }
-  save();stats();
+  save();stats();flush();
   const acc=r.first?Math.round(r.firstOk/r.first*100):0;
   app.innerHTML=circle?`<div class="hero"><h1>${circle.pass?(circle.phaseDone?(trackDone()?"Maturity achieved!":circle.phaseDone+" passed!"):"Circle passed!"):"Circle not passed"}</h1><p>${esc(circle.name)}</p><div class="big" style="color:${circle.pass?"var(--ok)":"var(--bad)"}">${circle.pct}%</div><p>${circle.pass?"Score on first attempts. On to the next circle!":"Not enough yet to move on. The circle starts again with new questions, and your mistakes are waiting in Review."}</p></div><button class="btn" id="cont">Continue</button>`
   :`<div class="hero"><h1>${r.mode==="review"?"Review done!":"Lesson complete!"}</h1><p>${esc(r.title||"")}</p></div>
@@ -255,7 +270,7 @@ function examFinish(){
   E.ids.forEach((id,i)=>{const q=BYID[id],s=E.ans[i]||[],ok=s.length===q.a.length&&q.a.every(a=>s.includes(a));grade(q,ok);const d=byD[domOf(q)];d.n++;if(ok){right++;d.ok++}else wrong.push({q,s})});
   const pct=Math.round(right/E.ids.length*100),band=pct>=80?"Above Target":pct>=70?"Target":pct>=60?"Below Target":"Needs Improvement";
   const mins=Math.round((EX_MIN*60e3-exLeft())/60e3);
-  S.exams.push({d:today(),pct,band});S.exam=null;addXp(right*3);bumpStreak();save();
+  S.exams.push({d:today(),pct,band});S.exam=null;addXp(right*3);bumpStreak();save();flush();
   view="done";chrome(true);stats();
   app.innerHTML=`<div class="hero"><h1>${band}</h1><div class="big" style="color:${pct>=70?"var(--ok)":pct>=60?"var(--b)":"var(--bad)"}">${pct}%</div><p>${right} of ${E.ids.length} correct · ${mins} min of exam time</p></div>
   <div class="rows">${DOM.map((d,di)=>`<div class="row"><div class="lab"><span>${d.n}</span><span>${byD[di].ok}/${byD[di].n} · ${byD[di].n?Math.round(byD[di].ok/byD[di].n*100):0}%</span></div><div class="hb"><i style="width:${byD[di].n?byD[di].ok/byD[di].n*100:0}%;background:${d.c}"></i></div></div>`).join("")}</div>
@@ -269,23 +284,32 @@ function examFinish(){
 function statsView(){
   const seen=Object.values(S.cards),tot=seen.reduce((s,c)=>s+c.n,0),ok=seen.reduce((s,c)=>s+c.ok,0);
   const row=(qs,label,attr)=>`<div class="tplay"><span class="nm">${label}</span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" ${attr} aria-label="Practice">${PLAY}</button></div>`;
-  app.innerHTML=`<div class="hero"><h1>Your progress</h1></div>
+  app.innerHTML=`<div class="hero"><h1>Your progress</h1></div><div class="panel band" id="band"><h3>How you compare</h3><p class="small">Checking…</p></div>
   <div class="chips"><div class="chip"><strong>${tot?Math.round(ok/tot*100):0}%</strong><small>correct</small></div><div class="chip"><strong>${seen.filter(c=>c.box>=4).length}/${ALL.length}</strong><small>mastered</small></div><div class="chip"><strong>${S.xp}</strong><small>total XP</small></div></div>
   ${DOM.map((d,di)=>{const ts=TASKS.filter(t=>t.d===di),dq=Q.filter(q=>domOf(q)===di);return `<div class="panel"><div class="row"><div class="lab"><span>${d.n} · ${d.w}%</span><span>${Math.round(mastery(dq)*100)}%</span></div><div class="hb"><i style="width:${mastery(dq)*100}%;background:${d.c}"></i></div></div>
    ${ts.map(t=>row(Q.filter(q=>q.t===t.id),`${t.id} ${esc(t.n)}`,`data-t="${t.id}"`)).join("")}</div>`}).join("")}
-  <div class="panel"><div class="row"><div class="lab"><span>Agile topics (also inside the domains)</span><span>${Math.round(mastery(AG)*100)}%</span></div><div class="hb"><i style="width:${mastery(AG)*100}%;background:var(--ag)"></i></div></div>
-   ${AGT.map(([k,n])=>row(AG.filter(q=>q.k===k),esc(n),`data-k="${k}"`)).join("")}</div>
-  <p class="small">Tap ▶ for a ${PER}-question lesson on that topic. Mastery: 0% if never seen or missed last time, 100% after 4 spaced correct answers in a row.</p>
+  <p class="small">Answers are sent anonymously (a random ID, no name or e-mail) to calculate question difficulty and percentile bands. Tap ▶ for a ${PER}-question lesson on that topic. Mastery: 0% if never seen or missed last time, 100% after 4 spaced correct answers in a row.</p>
   <button class="btn ghost" id="rst">Reset all v2 progress</button>`;
   app.querySelectorAll(".pb[data-t]").forEach(b=>b.onclick=()=>{const t=TASKS.find(x=>x.id===b.dataset.t);startTopic(Q.filter(q=>q.t===t.id),`${t.id} ${t.n}`)});
   app.querySelectorAll(".pb[data-k]").forEach(b=>b.onclick=()=>startTopic(AG.filter(q=>q.k===b.dataset.k),AGT.find(x=>x[0]===b.dataset.k)[1]));
   const b=document.getElementById("rst");let armed=false;
-  b.onclick=()=>{if(!armed){armed=true;b.textContent="Tap again to confirm";return}S=fresh();save();go("stats")};
+  b.onclick=()=>{if(!armed){armed=true;b.textContent="Tap again to confirm";return}S={...fresh(),dev:S.dev,qs:S.qs};save();go("stats")};
+  showBand();
 }
 
+async function showBand(){
+  const el=document.getElementById("band");if(!el)return;const put=t=>{const e=document.getElementById("band");if(e)e.innerHTML=`<h3>How you compare</h3>${t}`};
+  if(!SB_KEY)return put(`<p class="small">Comparison with other users is available in the online (GitHub) version.</p>`);
+  await flush();
+  try{const r=await rpc("my_band",{p_device:S.dev});
+    if(r.band===null||r.band===undefined)put(r.mine_n<50?`<p>Answer ${50-r.mine_n} more questions to see where you stand.</p><p class="small">${r.users} active users so far.</p>`:`<p>Not enough active users yet to compare (${r.users}). Check back soon.</p>`);
+    else if(r.band>0)put(`<div class="big" style="font-size:44px;color:var(--ok)">Top ${100-r.band}%</div><p><strong>You are ahead of ${r.band}% of users.</strong></p><p class="small">Based on your last 100 answers, weighted by difficulty, compared with ${r.users} active users.</p>`);
+    else put(`<p>Keep going: your score is still building up. Focus on your weakest topics below.</p><p class="small">Based on your last 100 answers, weighted by difficulty.</p>`);
+  }catch(e){put(`<p class="small">Could not reach the statistics server. Your progress is safe in this browser.</p>`)}
+}
 function go(v){view=v;chrome(true);stopTimer();stats();window.scrollTo(0,0);({home,agile,review,mock,stats:statsView})[v]()}
 tabs.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{if(view==="play"||view==="exam")return;go(b.dataset.v)});
 document.addEventListener("keydown",e=>{if(view!=="play"||!run)return;const k=e.key.toUpperCase(),i=L.indexOf(k);const bs=app.querySelectorAll(".opt");
   if(i>=0&&i<bs.length&&k.length===1)bs[i].click();else if(e.key==="Enter"){const b=document.getElementById("nx")||document.getElementById("chk");if(b&&!b.disabled&&document.activeElement!==b){e.preventDefault();b.click()}}});
-go("home");
+go("home");flush();loadStats().then(()=>{if(view==="home")home()});
 }
