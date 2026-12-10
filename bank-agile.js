@@ -15,7 +15,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Agile values individuals and interactions over processes and tools; interactions make or break a project.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1
 },
 {
@@ -33,7 +33,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Self-organizing teams built from the people who created the requirements gain ownership and product expertise you can't buy.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -51,7 +51,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "The product owner brings prioritized backlog items and the team discusses them for shared understanding before the sprint.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule",
 "ag": 1
 },
 {
@@ -69,7 +69,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Eliminate unnecessary features; also partially done work, delays, task switching, waiting, defects, handoffs.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Focus on Value",
 "ag": 1
 },
 {
@@ -87,7 +87,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Retrospective follows the sprint review and precedes the next sprint planning.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -106,7 +106,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "The team charter covers why, who benefits, definition of done, and how the team will work together.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -125,7 +125,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Agile measures value delivered; the others are predictive/waterfall metrics.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Figure Burnup Chart",
 "ag": 1,
 "learn": true
 },
@@ -144,7 +144,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Agile focuses on transparency to meet customer needs rather than \"managing expectations.\"",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -163,7 +163,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "SAFe, LeSS, SoS, DSDM, Kanban, XP and Scrum are agile/lean frameworks.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -182,7 +182,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "The three beliefs are technologies change techniques, cultures change norms, distances change communication.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -201,7 +201,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "The product owner prioritizes beforehand; the team estimates and refines the items.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1,
 "learn": true
 },
@@ -220,7 +220,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Kanban uses a pull system with WIP limits; work is pulled only when the team is ready.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -239,7 +239,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Servant leadership and engaging the team (starting with the team charter) fits the scrum master role.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -257,7 +257,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Visual management and transparency via the information radiator.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1
 },
 {
@@ -275,7 +275,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Working directly with the business almost daily is a key part of agile.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
 },
@@ -294,7 +294,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Working alone goes against agile; the team collaborates continuously.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -313,7 +313,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "BDD uses given/when/then to outline user story acceptance criteria.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope · Validate Scope",
 "ag": 1,
 "learn": true
 },
@@ -332,7 +332,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Waterfall is fixed requirements, performed once, in a single delivery.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -351,7 +351,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Iterative repeats dynamic requirements until correct, in a single delivery.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -370,7 +370,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "SPI/CPI are earned value metrics from predictive methodology, not team charter content.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -389,7 +389,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Reviews demo the product; retrospectives capture lessons learned each iteration.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -408,7 +408,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Agile projects center on delivering business value.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Focus on Value",
 "ag": 1
 },
 {
@@ -426,7 +426,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Agile combines incremental delivery and iterative development; quality is everyone's responsibility.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -445,7 +445,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "The product owner represents the customer and prioritizes the backlog.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1
 },
 {
@@ -463,7 +463,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Scope can vary while cost/quality/schedule are fixed; a sustainable pace must be maintained.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope",
 "ag": 1
 },
 {
@@ -481,7 +481,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Incremental: dynamic requirements, activities performed once for each increment, and frequent smaller deliveries.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -500,7 +500,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Agile prefers servant leadership over autocratic leadership.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -519,7 +519,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "The product owner (not the sponsor) grooms and prioritizes the backlog.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
 },
@@ -538,7 +538,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "CI merges code to a test environment with automated regression tests so defects are found quickly.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
@@ -557,7 +557,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Executive communication is done via demos, reviews and visible information, not as a core practice.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
 "ag": 1,
 "learn": true
 },
@@ -576,7 +576,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "The core reason is delivering business value quickly and gathering feedback.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
 },
@@ -595,7 +595,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Visual management makes information accessible; kanban boards are low-tech, high-touch tools.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1
 },
 {
@@ -613,7 +613,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Busy work doesn't add value.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -632,7 +632,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "CI merges code and has a working build at least daily, running automated tests quickly.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
@@ -651,7 +651,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Acceptance criteria are defined during estimation and elaboration.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1,
 "learn": true
 },
@@ -670,7 +670,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Agile: dynamic requirements, activities repeated until correct, and small, frequent deliveries.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -689,7 +689,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "CI merges all changes at least once a day and tests automatically.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
@@ -708,7 +708,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "People, interaction and community.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -727,7 +727,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Crystal clear/yellow/orange/red based on people involved (0–8), money and project comfort/risk.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -746,7 +746,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Executives are welcome, but stand-ups aren't for reporting to them.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -765,7 +765,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Velocity and burn down chart give the best view of progress against time.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Figure Burnup Chart",
 "ag": 1
 },
 {
@@ -783,7 +783,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "MoSCoW = Must/Should/Could/Won't have.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
 },
@@ -802,7 +802,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Research shows multitasking/task switching reduces effectiveness.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1
 },
 {
@@ -820,7 +820,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Servant leaders grow the team through education and coaching.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -838,7 +838,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Frequent touch points ensure changes and risks are raised early.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1,
 "learn": true
 },
@@ -857,7 +857,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Anyone can attend; agile is open and transparent.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -876,7 +876,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Reviews occur at iteration end, or when enough features are complete to showcase.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -895,7 +895,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Agile serves the team; self-promotion is not part of it.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -914,7 +914,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Learning oriented, goal driven and scalable.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -933,7 +933,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "DSDM: focus on the business need and deliver on time; scope is variable.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -952,7 +952,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "TDD: test fails (red), code passes (green), then refactor.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
@@ -971,7 +971,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Agile delivers in features/increments with testing each increment.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -990,7 +990,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "The longer a feature takes, the higher the risk it loses value.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1,
 "learn": true
 },
@@ -1009,7 +1009,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Agile prioritizes high-risk features early to reduce future risk.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1,
 "learn": true
 },
@@ -1028,7 +1028,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Agile works with changing scope, so contracts must accommodate change.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Procurement",
 "ag": 1
 },
 {
@@ -1046,7 +1046,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Agile: variable scope; cost/quality/schedule fixed.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -1065,7 +1065,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Agile releases in increments; a single big release is waterfall.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
 "ag": 1,
 "learn": true
 },
@@ -1084,7 +1084,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Enterprise scrum is about scaling, not role playing before the first iteration.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -1103,7 +1103,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Agile implementation should itself be incremental, not a big-bang directive.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders; change",
 "ag": 1
 },
 {
@@ -1121,7 +1121,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "The whole team in an informative workplace is a primary XP practice.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -1140,7 +1140,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "The team charter focuses on how the team operates; the project charter covers business case, requirements, etc.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -1159,7 +1159,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Definition of done tells the team when a task is complete and when to pull the next.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -1177,7 +1177,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "A wireframe/storyboard is an increment everyone can see, feel, touch and agree on.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
 "ag": 1
 },
 {
@@ -1195,7 +1195,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Face-to-face communication is the most efficient and effective method.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1
 },
 {
@@ -1213,7 +1213,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Agile teams prefer people and interactions; visible information supports this.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule",
 "ag": 1
 },
 {
@@ -1231,7 +1231,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Real customer involvement, team continuity, sustainable pace.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1
 },
 {
@@ -1249,7 +1249,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Not an XP practice; XP has 12 primary principles including planning with user stories, test-first, incremental design.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -1268,7 +1268,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Continuous integration with automated regression tests plus regular refactoring catches and prevents defects.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1
 },
 {
@@ -1286,7 +1286,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "A refactoring card can be swapped out for an emergency card.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -1305,7 +1305,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Velocity (average completed work per sprint) underpins sustainable planning.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1
 },
 {
@@ -1323,7 +1323,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Ceremonies are the vehicles for team interaction.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1
 },
 {
@@ -1341,7 +1341,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Servant leadership is the primary agile leadership style.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -1359,7 +1359,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Coaching plus structure keeps ceremonies valuable.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -1377,7 +1377,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Servant leadership fosters collective/shared decision-making.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -1395,7 +1395,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Anonymous voting (e.g., fist of five) lets people voice concerns without being swayed.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -1414,7 +1414,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "These are among XP's 14 secondary practices.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -1433,7 +1433,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "FDD's core engineering practices include developing by feature, feature teams and visibility.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -1452,7 +1452,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Configuration management, individual class ownership and domain object modeling are additional FDD engineering practices.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -1471,7 +1471,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "FDD starts with an overall model, then plans/designs/builds by feature.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1
 },
 {
@@ -1489,7 +1489,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Making progress visible is the key to kanban and improves engagement.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -1508,7 +1508,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Sideways = concern/conflict requiring discussion.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -1527,7 +1527,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Involvement gives ownership and buy-in.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
 "ag": 1,
 "learn": true
 },
@@ -1546,7 +1546,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Visible progress via information radiators maintains engagement.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
 "ag": 1
 },
 {
@@ -1564,7 +1564,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "12 or fewer (typically 3–9) keeps communication channels small.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources",
 "ag": 1
 },
 {
@@ -1582,7 +1582,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "T-shaped = generalizing specialist (broad skills + one deep specialty).",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -1601,7 +1601,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "One of the four core values.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -1620,7 +1620,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Velocity determines how much work can be completed per iteration.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
@@ -1639,7 +1639,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "The daily stand-up.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Impediments",
 "ag": 1,
 "learn": true
 },
@@ -1658,7 +1658,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Incremental (though agile combines iterative and incremental).",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -1677,7 +1677,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Hybrid combines predictive/iterative/incremental/agile as appropriate.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Tailoring",
 "ag": 1,
 "learn": true
 },
@@ -1696,7 +1696,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Constructive disagreement ensures risks and alternative ideas are surfaced.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -1715,7 +1715,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Reusing ceremonies and prior relationships smooths forming/storming.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -1733,7 +1733,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "The project coach/servant leader grows the team and removes blockers.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -1751,7 +1751,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Alignment between personal and project goals drives engagement.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1
 },
 {
@@ -1769,7 +1769,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Face-to-face and co-location are core agile communication preferences.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1
 },
 {
@@ -1787,7 +1787,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Osmotic communication is a key benefit of co-location.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1,
 "learn": true
 },
@@ -1806,7 +1806,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Electronic tools provide frequent contact when co-location isn't feasible.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1
 },
 {
@@ -1824,7 +1824,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Pair programming on tasks gets people talking and working one-on-one.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Plan Communications Management",
 "ag": 1
 },
 {
@@ -1842,7 +1842,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Burn down shows remaining work vs planned over the iteration.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Figure Burnup Chart",
 "ag": 1,
 "learn": true
 },
@@ -1861,7 +1861,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Velocity chart shows units of work completed per iteration.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
@@ -1880,7 +1880,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "One of the four core values.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -1899,7 +1899,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Iterative gathers feedback and releases in one go.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -1918,7 +1918,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "We value individuals AND results; LeSS shares backlog, DoD, cross-functional teams, one product owner, one shippable increment per sprint.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -1937,7 +1937,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "No feedback contradicts agile.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -1956,7 +1956,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Low-risk definable work suits a predictive/waterfall approach.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1
 },
 {
@@ -1974,7 +1974,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Continuous value delivery with re-prioritization.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
 },
@@ -1993,7 +1993,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Value vs effort/risk is how the product owner prioritizes.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1
 },
 {
@@ -2011,7 +2011,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "A time box is a fixed period in which work is completed.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule",
 "ag": 1,
 "learn": true
 },
@@ -2030,7 +2030,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Bottom-up estimating is the agile approach.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1
 },
 {
@@ -2048,7 +2048,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "A user story describes a feature from the viewpoint of the user or customer, usually as 'As a…, I want…, so that…'. It is small enough to finish in one iteration; larger stories are split.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
 },
@@ -2067,7 +2067,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Iterative uses successive prototypes to gather feedback before releasing.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -2086,7 +2086,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "One of the four core values.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -2105,7 +2105,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Agile = iterative + incremental.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -2124,7 +2124,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Up-front planning, sequential execution, one release.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -2143,7 +2143,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "That's a predictive/waterfall artifact.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
@@ -2162,7 +2162,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Backlog items are prioritized, pulled into an iteration, completed and removed.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
 },
@@ -2181,7 +2181,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Sizing/estimating by the team enables the product owner to prioritize.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1,
 "learn": true
 },
@@ -2200,7 +2200,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Relative sizing avoids false precision.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1
 },
 {
@@ -2218,7 +2218,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "The team doing the work estimates best.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1,
 "learn": true
 },
@@ -2237,7 +2237,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Estimates must include testing and refactoring (plus complexity and risk).",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1
 },
 {
@@ -2255,7 +2255,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "What went well, what could improve, what still puzzles me.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -2274,7 +2274,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Retrospectives drive continuous process improvement.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -2293,7 +2293,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "No process has begun, so nothing to review.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -2312,7 +2312,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Definability and uncertainty (plus team experience) drive tailoring.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Tailoring",
 "ag": 1,
 "learn": true
 },
@@ -2331,7 +2331,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Many factors drive life cycle tailoring together: the delivery demand pattern, the rate of improvement needed and the number of teams, among others.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Tailoring",
 "ag": 1,
 "learn": true
 },
@@ -2350,7 +2350,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Affinity estimating from a similar feature is the next best after bottom-up.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1
 },
 {
@@ -2368,7 +2368,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "The roadmap shows planned future features and approximate dates.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
 "ag": 1
 },
 {
@@ -2386,7 +2386,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Discuss reasons, re-estimate, repeat until consensus.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Estimating",
 "ag": 1
 },
 {
@@ -2404,7 +2404,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "A spike is time-boxed research/investigation, separate from development.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule",
 "ag": 1,
 "learn": true
 },
@@ -2423,7 +2423,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Fast failure = an increment that didn't deliver intended value; adjust and continue.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -2442,7 +2442,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Single large release is predictive, not SAFe.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -2461,7 +2461,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Agile focuses on team, not individual one-upmanship.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -2480,7 +2480,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Not a real scaling framework.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -2499,7 +2499,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Agile = iterative + incremental.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -2518,7 +2518,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Iterative uses prototypes and unreleased versions to gather feedback and improve.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -2537,7 +2537,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Velocity determines the amount of work the team can complete.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1
 },
 {
@@ -2555,7 +2555,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Average velocity best predicts future capacity.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
@@ -2574,7 +2574,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "The product owner prioritizes high-value items before planning.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1
 },
 {
@@ -2592,7 +2592,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Stand-up: ≤15 min, accomplishments + blockers.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -2611,7 +2611,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Spike first, then prioritize the risky feature earlier.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1
 },
 {
@@ -2629,7 +2629,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "A team area is a physical/co-location concept, not a scrum event/artifact.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -2648,7 +2648,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "The change control board is a waterfall artifact.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -2667,7 +2667,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Risk is everyone's responsibility in agile; no dedicated risk manager role.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1,
 "learn": true
 },
@@ -2686,7 +2686,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Servant leaders build psychological safety and growth, not single-out low performers.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -2705,7 +2705,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Incremental delivers multiple finished, usable increments.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -2724,7 +2724,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Technical debt from rushed code increases work each release; refactor regularly.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1
 },
 {
@@ -2742,7 +2742,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Cycle time = story cards; lead time = features.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1
 },
 {
@@ -2760,7 +2760,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "With the same members and estimating approach, a higher velocity usually reflects higher productivity in the team. Dropping testing or changing the backlog would not be a healthy reason.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1
 },
 {
@@ -2778,7 +2778,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Cycle time = time from start to finish (for a defect: find to fix).",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
@@ -2797,7 +2797,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Escaped defects reach production; they're the most expensive to fix.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
@@ -2816,7 +2816,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Start with why (purpose), grow people, then ensure solid process.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -2835,7 +2835,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Servant leaders don't force; they coach.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -2854,7 +2854,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Common cause = normal operations; special cause = special/new factors.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1
 },
 {
@@ -2872,7 +2872,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Agile experience can be coached; domain expertise is what matters.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Stakeholders · Manage Stakeholder Engagement",
 "ag": 1
 },
 {
@@ -2890,7 +2890,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Collective agreement of scope before delivery is not an AUP principle.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -2909,7 +2909,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Early and continuous delivery of valuable software.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -2928,7 +2928,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Plan with the average velocity, which is the best predictor of capacity, and adjust as more data comes in. Pushing above the maximum or adding people does not create a sustainable pace.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1
 },
 {
@@ -2946,7 +2946,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Risk cards are prioritized alongside features to make the backlog risk-adjusted.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1
 },
 {
@@ -2964,7 +2964,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "High-risk items early reduce risk and cost of late discovery.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1,
 "learn": true
 },
@@ -2983,7 +2983,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "User story writing is useful but not designed as a problem-revealing ceremony.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -3002,7 +3002,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "No degree required; anyone can serve as facilitator.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -3021,7 +3021,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Agile teams are made up of t-shaped generalizing specialists.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -3039,7 +3039,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Whole team approach requires multi-skilled (t-shaped) members.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -3058,7 +3058,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "All agile teams use visual management regardless of skill.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -3077,7 +3077,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Team facilitator (scrum master / coach / servant leader).",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -3096,7 +3096,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Blockers are raised daily so the team can swarm and solve.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Impediments",
 "ag": 1
 },
 {
@@ -3114,7 +3114,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Psychological safety enables honesty, help-seeking and improvement.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1,
 "learn": true
 },
@@ -3133,7 +3133,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Sprint reviews/demos gather feedback continuously.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Frameworks",
 "ag": 1,
 "learn": true
 },
@@ -3152,7 +3152,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Give the business rep control within the constraint of velocity.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1
 },
 {
@@ -3170,7 +3170,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Visual management is the best tool to detect and prevent problems.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1
 },
 {
@@ -3188,7 +3188,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "\"Deliver working software frequently…\" is a clarifying principle.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3207,7 +3207,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Working together daily is a clarifying principle.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3226,7 +3226,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Motivated individuals + environment/support + trust is a clarifying principle.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3245,7 +3245,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Face-to-face communication is the most efficient and effective.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3264,7 +3264,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Working software is the primary measure of progress.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3283,7 +3283,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Retrospectives at the end of each iteration drive continuous improvement.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -3301,7 +3301,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Prototypes/wireframes give shared understanding and consensus.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
 "ag": 1
 },
 {
@@ -3319,7 +3319,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Lead time includes value-added and non-value-added time.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Schedule; measurement",
 "ag": 1,
 "learn": true
 },
@@ -3338,7 +3338,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Prototypes let stakeholders agree on requirements before development spend.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope · Elicit and Analyze Requirements",
 "ag": 1,
 "learn": true
 },
@@ -3357,7 +3357,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Retrospectives improve how the team works together.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -3375,7 +3375,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Whole team approach brings needed skills into the team.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -3393,7 +3393,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Whole team approach — bring the expertise into the team.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Resources · Lead the Team",
 "ag": 1
 },
 {
@@ -3411,7 +3411,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Agile promotes sustainable development.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3430,7 +3430,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Continuous attention to technical excellence and good design enhances quality.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3449,7 +3449,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Maximize the work not done.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3468,7 +3468,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "The retrospective principle.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3487,7 +3487,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "\"At all costs\" contradicts agile's focus on value and scope flexibility.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Adaptive approach · Agile values",
 "ag": 1,
 "learn": true
 },
@@ -3506,7 +3506,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Five whys = root cause analysis (from lean/TPS).",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -3525,7 +3525,7 @@ window.PMP_AGILE=[
 3
 ],
 "e": "Self-assessment gauges performance, identifies what's working and what to improve.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1,
 "learn": true
 },
@@ -3544,7 +3544,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "A premortem brainstorms failure reasons before they occur.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Risk · Plan Risk Responses",
 "ag": 1
 },
 {
@@ -3562,7 +3562,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Fishbone/Ishikawa is the best tool for root cause analysis (people, information, process, system).",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Governance · Manage Project Knowledge",
 "ag": 1
 },
 {
@@ -3580,7 +3580,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "Hybrid = predictive + adaptive methods combined.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Development approaches",
 "ag": 1,
 "learn": true
 },
@@ -3599,7 +3599,7 @@ window.PMP_AGILE=[
 0
 ],
 "e": "Three C's: Card → Conversation → Confirmation.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope; adaptive approach",
 "ag": 1,
 "learn": true
 },
@@ -3618,7 +3618,7 @@ window.PMP_AGILE=[
 2
 ],
 "e": "A story card contains requirement, criticality, estimates and acceptance criteria.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Principle Embed Quality",
 "ag": 1,
 "learn": true
 },
@@ -3637,7 +3637,7 @@ window.PMP_AGILE=[
 1
 ],
 "e": "Next step is Conversation (then Confirmation), per the three C's.",
-"r": "Agile practice · question bank by the PMP Quest study group",
+"r": "PMBOK 8 · Scope · Validate Scope",
 "ag": 1
 }
 ];

@@ -20,12 +20,12 @@ const domOf=q=>TASKS.find(t=>t.id===q.t).d;
 /* ---------- track settings (edit cutoffs here) ---------- */
 const PHASES=[
  {n:"Kickoff",c:3,cut:0,learn:true},
- {n:"Planning",c:5,cut:70},
- {n:"Executing",c:6,cut:75},
- {n:"Monitoring & Controlling",c:7,cut:85},
- {n:"Exam rehearsal",c:8,cut:90,noEasy:true}];
-const LESSONS=6,PER=5;
-const MIX=[[2,2,1],[2,2,1],[2,2,1],[1,2,2],[2,2,1],[1,2,2]]; /* per lesson: People, Process, Business → 10/12/8 per circle */
+ {n:"Planning",c:4,cut:70},
+ {n:"Executing",c:4,cut:75},
+ {n:"Monitoring & Controlling",c:5,cut:85},
+ {n:"Exam rehearsal",c:7,cut:90,noEasy:true}];
+const LESSONS=5,PER=5;
+const MIX=[[2,2,1],[2,2,1],[1,2,2],[2,2,1],[1,2,2]]; /* per lesson: People, Process, Business → 8/10/7 per circle (32/40/28%) */
 const AG_CIRCLES=7,AG_CUT=75;
 const EX_N=180,EX_SEC=60,EX_MIN=240,BRK_MIN=10;
 
@@ -73,6 +73,9 @@ const grade=(q,ok)=>{S.out.push({q:q.id,ok});if(S.out.length>3000)S.out=S.out.sl
 const bumpStreak=()=>{const t=today();if(S.last===t)return;S.streak=S.last===addDays(t,-1)?S.streak+1:1;S.last=t};
 const weakFirst=qs=>shuffle(qs).map(q=>{const c=card(q.id);return [q,(c.n?c.box+1:0)+Math.random()*1.5]}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
 const trackDone=()=>S.tr.ph>=PHASES.length;
+/* if circle counts changed, move users who are past the new end of a phase */
+if(S.tr.li>=LESSONS)S.tr.li=LESSONS-1;
+while(S.tr.ph<PHASES.length&&S.tr.ci>=PHASES[S.tr.ph].c){S.tr.ph++;S.tr.ci=0;S.tr.li=0;S.tr.ok=0;S.tr.n=0}
 const agDone=()=>S.ag.ci>=AG_CIRCLES;
 
 const app=document.getElementById("app"),top=document.getElementById("top"),tabs=document.getElementById("tabs");
@@ -308,7 +311,7 @@ function examFinish(){
 function statsView(){
   const seen=Object.values(S.cards),tot=seen.reduce((s,c)=>s+c.n,0),ok=seen.reduce((s,c)=>s+c.ok,0);
   const row=(qs,label,attr)=>`<div class="tplay"><span class="nm">${label}</span><span class="pc">${Math.round(mastery(qs)*100)}%</span><button class="pb" ${attr} aria-label="Practice">${PLAY}</button></div>`;
-  app.innerHTML=`<div class="hero"><h1>Your progress</h1></div><div class="panel band" id="band"><h3>How you compare</h3><p class="small">Checking…</p></div><div class="panel" id="sync"></div>
+  app.innerHTML=`<div class="hero"><h1>Your progress</h1></div>${miniBar()}<div id="xpanel"></div>
   <div class="chips"><div class="chip"><strong>${tot?Math.round(ok/tot*100):0}%</strong><small>correct</small></div><div class="chip"><strong>${seen.filter(c=>c.box>=4).length}/${ALL.length}</strong><small>mastered</small></div><div class="chip"><strong>${S.xp}</strong><small>total XP</small></div></div>
   ${DOM.map((d,di)=>{const ts=TASKS.filter(t=>t.d===di),dq=Q.filter(q=>domOf(q)===di);return `<div class="panel"><div class="row"><div class="lab"><span>${d.n} · ${d.w}%</span><span>${Math.round(mastery(dq)*100)}%</span></div><div class="hb"><i style="width:${mastery(dq)*100}%;background:${d.c}"></i></div></div>
    ${ts.map(t=>row(Q.filter(q=>q.t===t.id),`${t.id} ${esc(t.n)}`,`data-t="${t.id}"`)).join("")}</div>`}).join("")}
@@ -318,14 +321,14 @@ function statsView(){
   app.querySelectorAll(".pb[data-k]").forEach(b=>b.onclick=()=>startTopic(AG.filter(q=>q.k===b.dataset.k),AGT.find(x=>x[0]===b.dataset.k)[1]));
   const b=document.getElementById("rst");let armed=false;
   b.onclick=()=>{if(!armed){armed=true;b.textContent="Tap again to confirm";return}S={...fresh(),dev:S.dev,qs:S.qs,sync:S.sync};touch();pushSync();save();go("stats")};
-  showBand();syncCard();
+  openX(xopen,true);
 }
 
 function syncCard(msg){
-  const el=document.getElementById("sync");if(!el)return;
-  if(!SB_KEY){el.innerHTML=`<h3>Use on other devices</h3><p class="small">Available in the online (GitHub) version.</p>`;return}
+  const el=document.getElementById("xbody");if(!el||xopen!=="sync")return;
+  if(!SB_KEY){el.innerHTML=`<p class="small">Available in the online (GitHub) version.</p>`;return}
   const c=S.sync&&S.sync.code;
-  el.innerHTML=`<h3>Use on other devices</h3>${c?`<p>Your sync code</p><div class="code">${c}</div><p class="small">Enter this code on your phone or another computer to continue where you left off. Keep it private: anyone with the code can see and change this progress.${S.sync.at?" Last synced "+new Date(S.sync.at).toLocaleString()+".":""}</p><div class="repb"><button class="btn ghost" id="sstop">Stop syncing here</button><button class="btn" id="snow">Sync now</button></div>`
+  el.innerHTML=`${c?`<p>Your sync code</p><div class="code">${c}</div><p class="small">Enter this code on your phone or another computer to continue where you left off. Keep it private: anyone with the code can see and change this progress.${S.sync.at?" Last synced "+new Date(S.sync.at).toLocaleString()+".":""}</p><div class="repb"><button class="btn ghost" id="sstop">Stop syncing here</button><button class="btn" id="snow">Sync now</button></div>`
    :`<p class="small">Create a code to keep the same progress on your phone and computer. No account needed.</p><button class="btn" id="smk">Create my sync code</button><div class="codein"><input id="sin" maxlength="6" placeholder="Have a code? e.g. K7PX3Q" autocomplete="off" autocapitalize="characters"><button class="btn ghost" id="sld">Use code</button></div>`}${msg?`<p class="small" style="font-weight:800;color:var(--r)">${esc(msg)}</p>`:""}`;
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
   on("smk",async()=>{S.sync={code:newCode()};touch();save();await pushSync();syncCard(S.sync.at?"Code created. Use it on your other devices.":"Code created, but the server could not be reached. It will sync later.")});
@@ -336,8 +339,30 @@ function syncCard(msg){
     try{const r=await rpc("load_progress",{p_code:v});if(!r||!r.data)return syncCard("Code not found. Check the letters and try again.");
       S={...fresh(),...r.data,out:S.out,rout:S.rout,qs:S.qs,sync:{code:v,at:Date.now()}};save();go("stats")}catch(e){syncCard("Could not reach the server. Try again.")}});
 }
+/* compact "Compare" and "Keep your progress" buttons with one expandable panel */
+let xopen=null;
+const myAnswers=()=>Object.values(S.cards).reduce((s,c)=>s+c.n,0);
+const INFO={cmp:"See how you rank against other students: you are told if you are ahead of 25%, 50%, 75% or 90% of users. It uses your last 100 answers, with harder questions counting more. You need at least 50 answers, and the group needs 20 active users. Answers are anonymous.",
+  sync:"Keep the same progress on your phone and computer. Create a 6-character code here and enter it on the other device. No account or e-mail needed. Keep the code private: anyone with it can see and change your progress."};
+function miniBar(){const ok=myAnswers()>=50,c=S.sync&&S.sync.code;
+  return `<div class="minibar"><div class="mpill ${xopen==="cmp"?"on":""}"><button class="ml" data-x="cmp">${ok?"Compare to others":"How to compare"}</button><button class="mi" data-x="cmpi" aria-label="About comparing">i</button></div>
+  <div class="mpill ${xopen==="sync"?"on":""}"><button class="ml" data-x="sync">${c?"Synced ✓":"Keep your progress"}</button><button class="mi" data-x="synci" aria-label="About keeping your progress">i</button></div></div>`}
+function openX(k,keep){
+  if(!keep)xopen=xopen===k?null:k;
+  const bar=app.querySelector(".minibar");if(bar)bar.outerHTML=miniBar();
+  app.querySelectorAll(".minibar [data-x]").forEach(b=>b.onclick=()=>openX(b.dataset.x));
+  const p=document.getElementById("xpanel");if(!p)return;
+  if(!xopen){p.innerHTML="";return}
+  const title={cmp:"How you compare",cmpi:"About comparing",sync:"Keep your progress",synci:"About keeping your progress"}[xopen];
+  p.innerHTML=`<div class="panel xp"><div class="xh"><h3>${title}</h3><button class="xmin" id="xmin">Hide ▲</button></div><div id="xbody"></div></div>`;
+  document.getElementById("xmin").onclick=()=>openX(xopen);
+  const body=document.getElementById("xbody");
+  if(xopen==="cmpi"||xopen==="synci"){body.innerHTML=`<p class="small" style="font-size:14px">${INFO[xopen.slice(0,-1)]}</p>`;return}
+  if(xopen==="cmp"){const n=myAnswers();if(n<50){body.innerHTML=`<p>Answer <strong>${50-n} more questions</strong> to unlock the comparison.</p><div class="hb" style="margin:6px 0 4px"><i style="width:${n/50*100}%;background:var(--r)"></i></div><p class="small">${n} of 50 answered</p>`;return}showBand();return}
+  syncCard();
+}
 async function showBand(){
-  const el=document.getElementById("band");if(!el)return;const put=t=>{const e=document.getElementById("band");if(e)e.innerHTML=`<h3>How you compare</h3>${t}`};
+  const el=document.getElementById("xbody");if(!el||xopen!=="cmp")return;const put=t=>{const e=document.getElementById("xbody");if(e&&xopen==="cmp")e.innerHTML=t};put(`<p class="small">Checking…</p>`);
   if(!SB_KEY)return put(`<p class="small">Comparison with other users is available in the online (GitHub) version.</p>`);
   await flush();
   try{const r=await rpc("my_band",{p_device:S.dev});
