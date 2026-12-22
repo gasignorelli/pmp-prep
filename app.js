@@ -36,7 +36,7 @@ const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L="ABCDEFGH";
-const fresh=()=>({goal:0,examDate:"",dev:"",out:[],rout:[],qs:null,sync:null,t:0,xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
+const fresh=()=>({goal:0,examDate:"",dev:"",out:[],rout:[],qs:null,sync:null,ep:0,sids:[],t:0,xp:0,streak:0,last:"",hearts:HMAX,hts:0,cards:{},dd:"",dxp:0,tr:{ph:0,ci:0,li:0,ok:0,n:0,hist:[]},ag:{ci:0,li:0,ok:0,n:0,hist:[]},exam:null,exams:[]});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s}}catch(e){}
 /* drop progress on questions that are no longer in the bank (e.g. the replaced agile set) */
@@ -55,10 +55,103 @@ const queue=(fn,args)=>{S.rout=S.rout||[];S.rout.push({fn,args});save();flush()}
 /* progress sync across devices (6-character code) */
 const CODE_AB="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const newCode=()=>{const r=new Uint32Array(6);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<6;i++)r[i]=Math.random()*1e9}return Array.from(r,x=>CODE_AB[x%CODE_AB.length]).join("")};
-const syncPayload=()=>{const {out,rout,qs,sync,...rest}=S;return rest};
 const touch=()=>{S.t=Date.now()};
-async function pushSync(){if(!SB_KEY||!S.sync||!S.sync.code)return;try{const t=await rpc("save_progress",{p_code:S.sync.code,p_data:syncPayload()});if(t){S.sync.at=Date.now();save()}}catch(e){}}
-async function pullSync(){if(!SB_KEY||!S.sync||!S.sync.code)return false;try{const r=await rpc("load_progress",{p_code:S.sync.code});if(r&&r.data&&(r.data.t||0)>(S.t||0)){S={...fresh(),...r.data,out:S.out,rout:S.rout,qs:S.qs,sync:{...S.sync,at:Date.now()}};save();return true}}catch(e){}return false}
+const clone=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
+const syncPayload=()=>{const {out,rout,qs,sync,...rest}=S;return clone(rest)};
+/* key-order independent text, because the database reorders object keys */
+const canon=x=>Array.isArray(x)?"["+x.map(canon).join()+"]":x&&typeof x==="object"?"{"+Object.keys(x).sort().map(k=>k+":"+canon(x[k])).join()+"}":JSON.stringify(x??null);
+const same=(a,b)=>canon(a)===canon(b);
+const sig=d=>{const {t,sids,hearts,hts,...r}={...fresh(),...d};for(const k of ["out","rout","qs","sync","dev"])delete r[k];return canon(r)};
+/* Merge this device (l) with the server (r). b = the last version both had in common, or null if unknown.
+   Counters add what each side gained since b. A side that went backwards never removes answers. */
+function mergeProgress(l,r,b){
+  l={...fresh(),...l};r={...fresh(),...r};
+  const le=l.ep||0,re=r.ep||0;
+  if(le!==re)return clone(le>re?l:r); /* "Reset all progress" wins on every device */
+  const newer=(l.t||0)>=(r.t||0)?l:r,B=b&&(b.ep||0)===le?{...fresh(),...b}:null;
+  const add=(x,y,z)=>B?x+Math.max(0,y-(z||0)):Math.max(x,y);
+  const pick=(...ks)=>{const g=o=>ks.map(k=>o[k]);const w=B&&same(g(l),g(B))?r:B&&same(g(r),g(B))?l:newer;return Object.fromEntries(ks.map(k=>[k,w[k]]))};
+  const grow=(x,y,z)=>B?[...x,...y.slice((z||[]).length)]:x.length>=y.length?x:y;
+  const m={...r,...l,...pick("goal","examDate"),...pick("hearts","hts"),t:Math.max(l.t||0,r.t||0)};
+  m.cards={};
+  for(const k of new Set([...Object.keys(l.cards),...Object.keys(r.cards)])){
+    const x=l.cards[k],y=r.cards[k];if(!x||!y){m.cards[k]=x||y;continue}
+    const z=(B&&B.cards[k])||{n:0,ok:0},gx=B?x.n>z.n:x.n>y.n,gy=B?y.n>z.n:y.n>x.n;
+    let w=gx&&!gy?x:gy&&!gx?y:(x.u||0)!==(y.u||0)?((x.u||0)>(y.u||0)?x:y):x.box<=y.box?x:y;
+    if(!gx&&!gy)w=x;
+    m.cards[k]={...w,n:add(x.n,y.n,z.n),ok:add(x.ok,y.ok,z.ok)};
+  }
+  m.xp=add(l.xp,r.xp,B&&B.xp);
+  m.dd=l.dd>r.dd?l.dd:r.dd;
+  const day=o=>o&&o.dd===m.dd?o.dxp:0;m.dxp=add(day(l),day(r),day(B));
+  /* streak: join the two runs of days if they touch */
+  const [hi,lo]=l.last>=r.last?[l,r]:[r,l];m.last=hi.last;m.streak=hi.streak;
+  if(lo.last&&hi.last){const a=addDays(hi.last,1-hi.streak),c=addDays(lo.last,1-lo.streak);
+    if(lo.last>=addDays(a,-1)&&c<a)m.streak=Math.round((Date.parse(hi.last)-Date.parse(c))/DAY)+1}
+  for(const k of ["tr","ag"]){
+    const x=l[k],y=r[k],z=B&&B[k],pos=o=>[o.ph,o.ci,o.hist.length,o.li];let w;
+    if(z&&same(x,z))w=y;else if(z&&same(y,z))w=x;
+    else{const a=pos(x),c=pos(y),i=a.findIndex((v,n)=>v!==c[n]);w=i<0||a[i]>c[i]?x:y;
+      if(z&&(i<0||i===3)&&z.ph===x.ph&&z.ci===x.ci&&z.hist.length===x.hist.length)
+        w={...w,li:Math.min(LESSONS-1,add(x.li,y.li,z.li)),ok:add(x.ok,y.ok,z.ok),n:add(x.n,y.n,z.n)}}
+    /* a stale copy never moves the path backwards */
+    if(w===y&&z&&!same(y,z)){const a=pos(x),c=pos(y),i=a.findIndex((v,n)=>v!==c[n]);if(i>=0&&a[i]>c[i])w=x}
+    m[k]={...w,hist:grow(x.hist,y.hist,z&&z.hist)};
+  }
+  m.exams=grow(l.exams,r.exams,B&&B.exams);
+  /* mock exam in progress: finished beats unfinished; then the later exam; then the one with more answers */
+  const x=l.exam,y=r.exam,z=B&&B.exam,cnt=e=>Object.keys(e.ans).length;
+  if(B&&same(x,z))m.exam=y;else if(B&&same(y,z))m.exam=x;
+  else if(!x||!y){const e=x||y;m.exam=e&&z&&e.start===z.start?null:B?e:newer.exam}
+  else m.exam=x.start!==y.start?(x.start>y.start?x:y):cnt(y)>cnt(x)?y:x;
+  return m;
+}
+/* S.sync: code, at (last sync), v (server version), base (last common copy), pend (sent, answer not received yet) */
+function takeRemote(data,v){
+  const y=S.sync,live=view==="exam"?S.exam:undefined;
+  if(y.pend){if((data.sids||[]).includes(y.pend.id))y.base=y.pend.data;y.pend=null}
+  const m=mergeProgress(syncPayload(),data,y.base||null),before=sig(S);
+  if(live)m.exam=live; /* never swap an exam that is on screen */
+  S={...fresh(),...m,dev:S.dev,out:S.out,rout:S.rout,qs:S.qs,sync:y,sids:data.sids||[]};
+  y.base=clone(data);y.v=v;save();return sig(S)!==before;
+}
+let syncRun=null,syncAgain=false,casOff=false;
+/* Returns {ok, changed}. Only one sync runs at a time; a call during a sync triggers one more round. */
+function syncNow(){
+  if(!SB_KEY||!S.sync||!S.sync.code)return Promise.resolve({ok:false,changed:false});
+  if(syncRun){syncAgain=true;return syncRun}
+  syncRun=(async()=>{let changed=false,ok=false;
+    try{do{syncAgain=false;const r=await syncOnce();ok=r.ok;changed=r.changed||changed}while(syncAgain&&ok)}catch(e){ok=false}
+    syncRun=null;return {ok,changed}})();
+  return syncRun;
+}
+async function syncOnce(){
+  const code=S.sync.code,mine=()=>S.sync&&S.sync.code===code;let changed=false,load=true;
+  const dirty=()=>!S.sync.base||sig(S)!==sig(S.sync.base);
+  if(S.sync.v&&!S.sync.pend&&!casOff&&dirty())load=false; /* usual case: one request */
+  for(let i=0;i<6;i++){
+    if(load){const r=await rpc("load_progress",{p_code:code});if(!mine())return {ok:false,changed};
+      if(r&&r.data){if(r.updated_at!==S.sync.v||S.sync.pend||!S.sync.base)changed=takeRemote(r.data,r.updated_at)||changed}
+      else{S.sync.v=null;S.sync.base=null;S.sync.pend=null}
+      if(!dirty()){S.sync.at=Date.now();save();return {ok:true,changed}}}
+    const id=newCode()+newCode(),data=syncPayload();data.t=Math.max(Date.now(),data.t||0);data.sids=[...(S.sids||[]),id].slice(-30);
+    S.sync.pend={id,data};save();
+    let r=null;
+    if(!casOff)try{r=await rpc("sync_progress",{p_code:code,p_data:data,p_version:S.sync.v||null})}catch(e){if(e.message==="404")casOff=true;else throw e}
+    if(casOff){ /* supabase-setup-3.sql not installed yet */
+      if(!load){S.sync.pend=null;load=true;continue}
+      const t=await rpc("save_progress",{p_code:code,p_data:data});if(!t)throw new Error("save");r={ok:true,updated_at:t}}
+    if(!mine())return {ok:false,changed};
+    if(!r)throw new Error("save");
+    if(r.ok){S.sync.base=data;S.sync.v=r.updated_at;S.sync.pend=null;S.sids=data.sids;S.sync.at=Date.now();save();return {ok:true,changed}}
+    changed=takeRemote(r.data,r.updated_at)||changed;
+    if(!dirty()){S.sync.at=Date.now();save();return {ok:true,changed}}
+    load=false;
+  }
+  return {ok:false,changed};
+}
+const pushSync=()=>syncNow();
+const pullSync=()=>syncNow().then(r=>{if(r.changed&&(view==="home"||view==="agile"||view==="review"||view==="stats")&&!goalOpen)go(view);return r});
 async function loadStats(force){if(!SB_KEY)return;if(!force&&S.qs&&Date.now()-S.qs.ts<6*3600e3)return;
   try{const rows=await rpc("question_stats");const d={};for(const x of rows)d[x.qid]=[x.n,x.p];S.qs={ts:Date.now(),d};save()}catch(e){}}
 const CALC=/€|\b(CPI|SPI|EAC|ETC|TCPI|PERT|EMV|BAC|IRR|NPV|ROI)\b|payback|story points|velocity of \d|\d+ (days|points)/;
@@ -71,7 +164,7 @@ const card=id=>S.cards[id]||{box:0,due:"",ok:0,n:0};
 const mastery=qs=>qs.length?qs.reduce((s,q)=>s+Math.min(card(q.id).box,4)/4,0)/qs.length:0;
 const dueList=()=>ALL.filter(q=>{const c=S.cards[q.id];return c&&c.n&&c.due<=today()});
 const addXp=n=>{if(S.dd!==today()){S.dd=today();S.dxp=0}S.xp+=n;S.dxp+=n};
-const grade=(q,ok)=>{S.out.push({q:q.id,ok});if(S.out.length>3000)S.out=S.out.slice(-3000);const c=card(q.id);c.n++;if(ok){c.ok++;c.box=Math.min(c.box+1,5)}else c.box=0;c.due=addDays(today(),INT[c.box]);S.cards[q.id]=c};
+const grade=(q,ok)=>{S.out.push({q:q.id,ok});if(S.out.length>3000)S.out=S.out.slice(-3000);const c=card(q.id);c.n++;if(ok){c.ok++;c.box=Math.min(c.box+1,5)}else c.box=0;c.due=addDays(today(),INT[c.box]);c.u=Date.now();S.cards[q.id]=c};
 const bumpStreak=()=>{const t=today();if(S.last===t)return;S.streak=S.last===addDays(t,-1)?S.streak+1:1;S.last=t};
 const weakFirst=qs=>shuffle(qs).map(q=>{const c=card(q.id);return [q,(c.n?c.box+1:0)+Math.random()*1.5]}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
 const trackDone=()=>S.tr.ph>=PHASES.length;
@@ -107,7 +200,7 @@ function planText(d,p){if(!p.L)return `You finished the path. Keep ${p.xp} XP a 
 app.addEventListener("click",e=>{const id=e.target&&e.target.id;
   if(id==="gEdit"){goalOpen=!goalOpen;go(view)}
   else if(id==="gCancel"){goalOpen=false;go(view)}
-  else if(id==="gReset"){S.goal=0;S.examDate="";save();goalOpen=false;go(view)}
+  else if(id==="gReset"){S.goal=0;S.examDate="";touch();save();pushSync();goalOpen=false;go(view)}
   else if(id==="gSave"){const d=Math.max(1,Math.min(730,parseInt(document.getElementById("gDays").value)||60));S.goal=planFor(d).xp;S.examDate=addDays(today(),d);touch();save();pushSync();goalOpen=false;go(view)}});
 app.addEventListener("input",e=>{if(e.target&&e.target.id==="gDays"){const d=Math.max(1,Math.min(730,parseInt(e.target.value)||0));if(!d)return;const p=planFor(d),[y,m,dd]=addDays(today(),d).split("-");
   document.getElementById("gPlan").innerHTML=planText(d,p);document.getElementById("gSave").textContent=`Set goal: ${p.xp} XP/day`;document.getElementById("gDate").textContent=`Exam on ${dd}/${m}/${y}`}});
@@ -347,7 +440,7 @@ function statsView(){
   app.querySelectorAll(".pb[data-t]").forEach(b=>b.onclick=()=>{const t=TASKS.find(x=>x.id===b.dataset.t);startTopic(Q.filter(q=>q.t===t.id),`${t.id} ${t.n}`)});
   app.querySelectorAll(".pb[data-k]").forEach(b=>b.onclick=()=>startTopic(AG.filter(q=>q.k===b.dataset.k),AGT.find(x=>x[0]===b.dataset.k)[1]));
   const b=document.getElementById("rst");let armed=false;
-  b.onclick=()=>{if(!armed){armed=true;b.textContent="Tap again to confirm";return}S={...fresh(),dev:S.dev,qs:S.qs,sync:S.sync};touch();pushSync();save();go("stats")};
+  b.onclick=()=>{if(!armed){armed=true;b.textContent="Tap again to confirm";return}S={...fresh(),ep:Math.max(Date.now(),(S.ep||0)+1),sids:S.sids||[],dev:S.dev,qs:S.qs,sync:S.sync};touch();pushSync();save();go("stats")};
   openX(xopen,true);
 }
 
@@ -358,13 +451,13 @@ function syncCard(msg){
   el.innerHTML=`${c?`<p>Your sync code</p><div class="code">${c}</div><p class="small">Enter this code on your phone or another computer to continue where you left off. Keep it private: anyone with the code can see and change this progress.${S.sync.at?" Last synced "+new Date(S.sync.at).toLocaleString()+".":""}</p><div class="repb"><button class="btn ghost" id="sstop">Stop syncing here</button><button class="btn" id="snow">Sync now</button></div>`
    :`<p class="small">Create a code to keep the same progress on your phone and computer. No account needed.</p><button class="btn" id="smk">Create my sync code</button><div class="codein"><input id="sin" maxlength="6" placeholder="Have a code? e.g. K7PX3Q" autocomplete="off" autocapitalize="characters"><button class="btn ghost" id="sld">Use code</button></div>`}${msg?`<p class="small" style="font-weight:800;color:var(--r)">${esc(msg)}</p>`:""}`;
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
-  on("smk",async()=>{S.sync={code:newCode()};touch();save();await pushSync();syncCard(S.sync.at?"Code created. Use it on your other devices.":"Code created, but the server could not be reached. It will sync later.")});
-  on("snow",async()=>{const got=await pullSync();if(!got){touch();await pushSync()}go("stats")});
+  on("smk",async()=>{let code=newCode();try{while((await rpc("load_progress",{p_code:code}))?.data)code=newCode()}catch(e){}S.sync={code};touch();save();await pushSync();syncCard(S.sync.at?"Code created. Use it on your other devices.":"Code created, but the server could not be reached. It will sync later.")});
+  on("snow",async()=>{const r=await syncNow();if(view==="stats"){go("stats");if(!r.ok)syncCard("Could not reach the server. Your progress is safe here and will sync later.")}});
   let armed=false;on("sstop",()=>{const b=document.getElementById("sstop");if(!armed){armed=true;b.textContent="Tap again to stop";return}S.sync=null;save();syncCard("This device no longer syncs. Your progress stays here.")});
   let armL=false;on("sld",async()=>{const v=(document.getElementById("sin").value||"").toUpperCase().trim();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(v))return syncCard("A code has 6 letters and numbers.");
     if(!armL&&Object.keys(S.cards).length){armL=true;document.getElementById("sld").textContent="Replace this device's progress?";return}
     try{const r=await rpc("load_progress",{p_code:v});if(!r||!r.data)return syncCard("Code not found. Check the letters and try again.");
-      S={...fresh(),...r.data,out:S.out,rout:S.rout,qs:S.qs,sync:{code:v,at:Date.now()}};save();go("stats")}catch(e){syncCard("Could not reach the server. Try again.")}});
+      S={...fresh(),...r.data,out:S.out,rout:S.rout,qs:S.qs,sync:{code:v,at:Date.now(),v:r.updated_at,base:clone(r.data)}};save();go("stats")}catch(e){syncCard("Could not reach the server. Try again.")}});
 }
 /* compact "Compare" and "Keep your progress" buttons with one expandable panel */
 let xopen=null;
@@ -403,6 +496,7 @@ tabs.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{if(view==="play"||view==
 document.addEventListener("keydown",e=>{if(view!=="play"||!run||/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;const k=e.key.toUpperCase(),i=L.indexOf(k);const bs=app.querySelectorAll(".opt");
   if(i>=0&&i<bs.length&&k.length===1)bs[i].click();else if(e.key==="Enter"){const b=document.getElementById("nx")||document.getElementById("chk");if(b&&!b.disabled&&document.activeElement!==b){e.preventDefault();b.click()}}});
 go("home");flush();loadStats().then(()=>{if(view==="home")home()});
-pullSync().then(g=>{if(g&&(view==="home"||view==="stats"))go(view)});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){flush();pushSync()}});
+pullSync();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){flush();pushSync()}else pullSync()});
+window.addEventListener("online",()=>{flush();pullSync()});
 }

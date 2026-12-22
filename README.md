@@ -30,6 +30,7 @@ Gamified PMP exam study app (2026 ECO). Version 2 lives in its own repository; P
 ## Report, sync, mock analysis, admin dashboard
 - **Report this question:** link under every explanation; reports go to Supabase.
 - **Use on other devices:** Progress → "Create my sync code" (6 characters). Enter it on another device to continue there. No account.
+- **How sync works:** each device adds only what changed since its last sync, so answers from two devices are combined instead of overwritten. Setup: run `supabase-setup-3.sql` once in Supabase → SQL Editor.
 - **Mock analysis:** after a full mock, the 5 tasks with most errors (▶ to practice) and the average time per question per section vs. exam pace (80 s).
 - **Admin dashboard:** `dashboard.html` (same site, e.g. `/pmp-prep/dashboard.html`), protected by the password stored in Supabase. Users, activity, accuracy, question levels, reported questions (with "Resolved"), questions to check, mock results, searchable list of all questions.
 - **Maintenance:** `.github/workflows/maintenance.yml` pings Supabase daily (no pausing) and makes a weekly backup kept 90 days (needs the repository secret `ADMIN_SECRET`).
